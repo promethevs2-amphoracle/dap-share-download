@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAP-Share: privacy</title>
+    <meta name="description" content="What DAP-Share's directory shows, what the relay and the cloud keep, and how to leave.">
+    <link rel="icon" href="assets/logo/favicon.ico" sizes="any">
+    <link rel="icon" href="assets/logo/app-icon.svg" type="image/svg+xml">
+    <style>
+        :root { --bg: #0b0c10; --card: #13151c; --accent: #39FF14; --text: #f1f5f9; --muted: #94a3b8; --border: #1e293b; }
+        body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+               margin: 0; padding: 0 20px; line-height: 1.6; }
+        main { max-width: 720px; margin: 0 auto; padding: 48px 0 24px; }
+        h1 { font-size: 2rem; margin: 0 0 6px; }
+        h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--accent); }
+        p, li { color: #cbd5e1; }
+        .lead { color: var(--muted); margin-top: 0; }
+        a { color: var(--accent); }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 4px 20px; margin: 20px 0; }
+        .lang { color: var(--muted); font-size: .95rem; }
+        hr { border: 0; border-top: 1px solid var(--border); margin: 48px 0; }
+        footer { max-width: 720px; margin: 0 auto; padding: 24px 0 48px; color: var(--muted); font-size: .9rem; }
+    </style>
+</head>
+<body>
+<main>
+    <p class="lang"><a href="#sv">På svenska</a> · <a href="./">dapshare.app</a></p>
+    <h1>Privacy</h1>
+    <p class="lead">What DAP-Share's directory shows about you, what the relay keeps, what the cloud keeps if you turn it on, what a phone used as a remote keeps, what a phone or tablet in the cloud keeps, what only a phone keeps, and how to leave. Updated 1 December 2026.</p>
+
+    <h2>Who is responsible</h2>
+    <p>DAP-Share and its relay at relay.dapshare.app are run by Spiridon Iconomou, a sole trader in Sweden.
+       Questions, requests and complaints: <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a>.</p>
+
+    <h2>Your files: we cannot read them</h2>
+    <p>Files go from one person's app to another's, encrypted end to end. The relay passes on encrypted data it cannot
+       read, and keeps none of it. Unless you turn on the cloud (below), nothing you share is stored anywhere but on
+       your computer and your friends' computers.</p>
+
+    <h2>The cloud: only if you turn it on</h2>
+    <p>The cloud is off until you turn it on, on your computer: <strong>Settings</strong>, then <strong>Cloud</strong>.
+       Then your friends can fetch what you share even when your computer is off. Your app keeps a sealed copy of
+       your share folder and your library on our server, the same server as the relay (Oracle Cloud, Stockholm).
+       You can have a cloud only with an invitation: a friend who already has one has said yes to you as a friend,
+       or the person who runs the server has said yes to your app's address.</p>
+    <div class="card">
+        <p>Everything is sealed on your computer before it leaves, with keys that only your own devices and the
+           friends you chose hold. The server cannot read:</p>
+        <ul>
+            <li>your files, their names or what they are about;</li>
+            <li>what friends leave for you while your computer is off;</li>
+            <li>who you have blocked or said no to.</li>
+        </ul>
+        <p>What the server does see, and keeps while your cloud is on:</p>
+        <ul>
+            <li>your app's address, and the address and key of each of your friends and of each person you have asked
+                to be friends;</li>
+            <li>how many files there are, how large each sealed file is, and when it changed;</li>
+            <li>which friend may fetch which sealed file, and until when;</li>
+            <li>who left something for you, how large it is, and until when it waits;</li>
+            <li>your app's card and your friends' cards: their keys, how many phones each has, whether each uses a
+                cloud, and, from the dates on the cards, on which days a computer was on; and the card of someone
+                who left you a friend request there, for up to 30 days after their last one;</li>
+            <li>the names of those of them who are in the directory (it is the same service as the relay);</li>
+            <li>whose cloud invited yours (that friend's app address, or that the person who runs the server said
+                yes), and when your cloud invited others. This is kept so that misuse can be traced: while your
+                cloud exists, and for the 90 days after it is deleted. If your cloud invited someone, your app's
+                address stays in the record of their cloud for as long as their cloud exists, even after yours is
+                deleted. If the person who runs the server said yes to your app's address, that yes is kept until
+                they take it back.</li>
+        </ul>
+        <p>Because it keeps every cloud's list of friends, it can tell who is friends with whom. It also sees who
+           knocks for you and who fetches what, when, and from which internet address. That is not written down.</p>
+        <p>Unless you turn it off (<strong>Settings</strong>, <strong>Cloud</strong>, <em>Friend requests while
+           everything is off</em>), somebody who knows your address can leave a friend request in the cloud while your
+           devices are off. The server keeps who asked and when, and the card they showed, not what they wrote, until one
+           of your devices has taken it or at most 30 days; it counts requests and open attempts per internet address
+           for an hour, and keeps a fingerprint of who left one for at most 30 days so that asking again is counted
+           apart, all in memory only. To leave one, they are shown your card: the keys of your devices and the exact time your
+           computer, or your phone with only a phone, last renewed it, which tells when that device was on. Anybody who
+           knows your address can see it, also somebody you blocked, since showing them anything else would tell them
+           they are blocked. What you answer is kept sealed among your own lists, so every device of yours shows it;
+           the server is never told whom you said no to or blocked (whom you said yes to it sees on your list of
+           friends, as always).</p>
+        <p>When you share a file with several friends whose clouds are on the same server as yours, your device sends it
+           once: the server copies the sealed file from your cloud into each of theirs, and only into the cloud of a friend
+           your own signed list gives it to. It learns nothing new by this (it sees the same sealed file go to each, as
+           before) and opens nothing. Each copy counts in that friend's cloud, not in yours. How much it copied for you in
+           the last 24 hours it keeps in memory only.</p>
+    </div>
+    <ul>
+        <li>Something you remove stays in the cloud for 7 days, given to nobody, so that you can take it back. Then
+            it is deleted.</li>
+        <li>When you turn the cloud off, everything in it is deleted after 7 days. If your devices do not reach it
+            for 180 days, it is deleted the same way. For 90 days after that we keep the cloud's own key and your last
+            card or list of friends, and who invited it and when it invited others, nothing else, so that friends'
+            apps learn that it is gone.</li>
+        <li>The server's disk is backed up daily, and the last five backups are kept, so a deleted thing can stay in
+            a backup for up to five days. A small log of cards and of what was removed or turned off (app addresses
+            and keys, no names, no files) is kept so that putting a backup back cannot undo a removal.</li>
+    </ul>
+    <p>When a friend of yours has the cloud on and their computer is off, your app may fetch from their cloud what
+       they chose for you, and may leave a file you share with them there, sealed for them, for up to 30 days. Your
+       app also gives your card to your friends' apps. The same applies to what their server sees of you.</p>
+
+    <h2>The directory: only if you say yes</h2>
+    <div class="card">
+        <p>The app asks once: <em>Let others find you?</em> Only if you answer yes are you listed. Then the directory holds:</p>
+        <ul>
+            <li>the name you chose in the app, and</li>
+            <li>your app's address (it looks like <code>dap:crypto:…</code>).</li>
+        </ul>
+        <p>Nothing else: no email, no phone number, no location, no list of your friends or files. You are listed only
+           while your app is running and connected. The list is kept in the relay's memory and is never written to
+           disk; when your app disconnects, you are gone from it.</p>
+    </div>
+    <p>Other people with the app can search the directory and send you a friend request. Only friends you accept see
+       anything you share.</p>
+
+    <h2>What the relay sees while you are connected</h2>
+    <ul>
+        <li>Which app addresses are connected, and which of them talk to each other and when. This is needed to connect
+            them. It is not written to disk or to the relay's log.</li>
+        <li>The internet address your connection comes from, as any server does. So that one address cannot crowd
+            everyone else out, the relay counts how many attempts each address has made in the last minute or so and
+            how many connections it has open. The counts are in the relay's memory only, are never written to disk
+            or to the relay's log, and are gone within minutes. If you use the cloud, the relay also remembers, in
+            its memory only and for at most 30 days, the internet addresses from which you and your friends last
+            reached your cloud (at most 16), so that strangers cannot crowd you out of it. The cloud's program on
+            the same server keeps the same list in its memory, to tell the relay again if the relay restarts.
+            They are never written to disk or to the log, and are gone when both have restarted.</li>
+        <li>Counts for the operator, such as how many apps are connected. They never name anyone.</li>
+    </ul>
+
+    <h2>Your phone as a remote</h2>
+    <p>You can make your phone a remote for your own computer, with the page at dapshare.app/remote. Then:</p>
+    <ul>
+        <li>The page keeps three things in your phone's browser: a key that is the phone's own, your computer's
+            address and key, and your computer's name. They stay on the phone. They are never sent to us.</li>
+        <li>Your computer keeps a list of the phones you have said yes to, three at most, with the name each phone
+            gave and when it was last used. The list is on your computer only.</li>
+        <li>What you do from the phone, and files you fetch or send, go between the phone and your computer encrypted
+            end to end. They pass the relay, which cannot read them and keeps none of it.</li>
+    </ul>
+    <p>To undo it: on the computer, <strong>Settings</strong>, then <strong>Remove</strong> next to the phone. On the
+       phone, <strong>Forget this computer</strong> removes what the page kept.</p>
+
+    <h2>Your phone or tablet in the cloud</h2>
+    <p>If you have the cloud on, you can let your phone or tablet work on its own while your computer is off. You say
+       yes to that on your computer. Then:</p>
+    <ul>
+        <li>A phone or tablet you use with the cloud keeps your keys and sealed copies of your lists in its browser.
+            So that it can show them, it also keeps the names, sizes and dates of your files there in plain form,
+            and a file a friend sent you, in plain form, from when the phone has checked it until you let it in or
+            throw it away (or the page is opened again).
+            Deleting the icon or the website's data deletes them there; nothing is lost in the cloud.</li>
+        <li>If one of your devices shuts another out of the cloud, the server keeps which one, and when.</li>
+        <li>A file a friend sent you that you let in on your phone is kept sealed in the cloud until your computer
+            takes it, or, with only a phone, until you remove it. The server knows which friend it came from, as it
+            did while it waited.</li>
+    </ul>
+    <p>The page that holds these keys is fetched from dapshare.app each time you open it. So whoever could change
+       what that site sends could take the keys of every phone that opens it then. The page's code is public, so
+       anyone can read what it should do; a phone cannot itself check that the copy it was sent is that one.</p>
+
+    <h2>Only a phone</h2>
+    <p>You can use DAP-Share with only a phone, without a computer. Your keys are then made on the phone and kept only
+       in its browser (on an iPhone or iPad, in the Home Screen icon's memory). The cloud keeps your files sealed as it
+       does for anyone, and the phone signs what your friends may fetch.</p>
+    <ul>
+        <li>If you have only a phone and make a recovery code, the server keeps a copy of your key that only the code
+            opens. We cannot open it. Whoever has the code can. It keeps at most two such copies, under a number made
+            from the code that says nothing of it, and a new code takes the old copy away (from the server's log as well).</li>
+        <li>Without a recovery code, losing the phone, removing the icon or clearing the website's data means your
+            DAP-Share is gone, and nobody, not us either, can open what lies sealed in the cloud.</li>
+        <li>With only a phone, you can be found and met only while DAP-Share is open on it: while <em>Add a friend</em> or a code you share is in front, for at most ten minutes after your last press, and never while the page is in the background. Only then does the relay know that the phone is reachable at your address; at other times your friends reach the cloud.</li>
+        <li>While it is open, a file a friend gives you is kept in the phone's browser sealed, under a key of its own, until you
+            say yes to it, for about seven days (if DAP-Share is not opened then, it is deleted the next time it is), at most 20 files and 200 MB from one friend, and in all at most 1 GB or half of what the browser gives the page, whichever is less (100 MB when the browser does not say how much it gives); and the files your friends may fetch from the phone itself are kept there unsealed only while
+            DAP-Share is open and visible for them, and are deleted when it closes (or, if the browser ended it first, when it is
+            next opened). A sealed copy of those files stays in the phone's browser, so that they need not be fetched again, until
+            nothing you share names them any more; it is deleted then, the next time DAP-Share is open.</li>
+        <li>If you later type the recovery code on a computer, the computer takes over your DAP-Share with the same
+            address and the same friends, and the phone becomes one of its devices; the phone then deletes the keys it
+            held as yours. The copy the code opened is taken off the server when the computer takes over, and any older copy with it.</li>
+        <li>If a phone takes over from a computer that is gone, the server keeps that your old address became the new
+            one, for as long as your cloud exists. Your computer names that phone on the card it signs; the phone may
+            take over only once the computer has not been heard from for about four months, and each friend is asked,
+            on their own screen, whether they accept the new address. What is in the cloud is copied inside the server
+            to the new address, sealed as before.</li>
+    </ul>
+
+    <h2>The pages at dapshare.app</h2>
+    <p>The download page, this page and the remote's page are delivered by GitHub (GitHub Pages). GitHub sees the
+       internet address of whoever opens them, as any web host does. We do not get those addresses. The pages use no
+       cookies and no visitor statistics.</p>
+
+    <h2>How to leave</h2>
+    <ul>
+        <li>In the app: <strong>Friends</strong>, then <strong>Stop being visible</strong>. You are removed from the directory at once.</li>
+        <li>Quitting the app also takes you out of it, until you open the app again.</li>
+        <li>To stop someone reaching you: <strong>Block</strong> next to their name. They get nothing from you, their
+            requests are not shown, and they are not told.</li>
+        <li>To end the cloud: on your computer, <strong>Settings</strong>, <strong>Cloud</strong>, then
+            <strong>Turn off the cloud</strong>.</li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>The legal basis for the directory is your consent, which you give by answering yes and can take back at any
+       time as above. The cloud is there because you turned it on, and it ends when you turn it off. Without the
+       cloud nothing about you is stored beyond your connection, so there is normally nothing to hand out or delete.
+       With the cloud, what is listed above is stored, sealed where it says so. If you want to know what we hold, or
+       want it deleted, write to <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a>.
+       You may also complain to the Swedish Authority for Privacy Protection (IMY), <a href="https://www.imy.se/">imy.se</a>.</p>
+
+    <h2>If someone misuses the directory</h2>
+    <p>If a name in the directory is offensive or pretends to be someone else, write to
+       <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a> with the name and the <code>dap:crypto:…</code> address.</p>
+
+    <hr id="sv">
+
+    <p class="lang">In English: <a href="#">at the top</a></p>
+    <h1>Integritet</h1>
+    <p class="lead">Vad DAP-Shares katalog visar om dig, vad reläet sparar, vad molnet sparar om du slår på det, vad en telefon som används som fjärrkontroll sparar, vad en telefon eller surfplatta i molnet sparar, vad bara en telefon sparar och hur du går ur. Uppdaterad 1 december 2026.</p>
+
+    <h2>Vem som ansvarar</h2>
+    <p>DAP-Share och reläet på relay.dapshare.app drivs av Spiridon Iconomou (enskild firma, Sverige).
+       Frågor, önskemål och klagomål: <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a>.</p>
+
+    <h2>Dina filer: vi kan inte läsa dem</h2>
+    <p>Filer går från den enas app till den andras, krypterade hela vägen. Reläet skickar vidare krypterad data som det
+       inte kan läsa, och sparar ingenting av det. Om du inte slår på molnet (nedan) finns det du delar bara på din
+       dator och dina vänners datorer.</p>
+
+    <h2>Molnet: bara om du slår på det</h2>
+    <p>Molnet är av tills du slår på det, på din dator: <strong>Inställningar</strong>, sedan <strong>Molnet</strong>.
+       Då kan dina vänner hämta det du delar även när datorn är av. Din app lägger en förseglad kopia av din
+       delningsmapp och ditt bibliotek på vår server, samma server som reläet (Oracle Cloud, Stockholm).
+       Ett moln får du bara med en inbjudan: en vän som redan har ett har sagt ja till dig som vän, eller den som
+       sköter servern har sagt ja till din apps adress.</p>
+    <div class="card">
+        <p>Allt förseglas på din dator innan det lämnar den, med nycklar som bara dina egna enheter och de vänner du
+           valt har. Servern kan inte läsa:</p>
+        <ul>
+            <li>dina filer, deras namn eller vad de handlar om;</li>
+            <li>det vänner lämnar åt dig medan din dator är av;</li>
+            <li>vem du har blockerat eller sagt nej till.</li>
+        </ul>
+        <p>Det här ser servern, och sparar medan ditt moln är på:</p>
+        <ul>
+            <li>din apps adress, och adressen och nyckeln för var och en av dina vänner och för var och en du har
+                frågat om att bli vänner;</li>
+            <li>hur många filer det är, hur stor varje förseglad fil är och när den ändrades;</li>
+            <li>vilken vän som får hämta vilken förseglad fil, och till när;</li>
+            <li>vem som har lämnat något åt dig, hur stort det är och till när det väntar;</li>
+            <li>din apps kort och dina vänners kort: deras nycklar, hur många telefoner var och en har, om var och en
+                använder ett moln, och, av datumen på korten, vilka dagar en dator var på; och kortet från den som
+                lämnat en vänförfrågan till dig där, i upp till 30 dagar efter den senaste;</li>
+            <li>namnen på dem av dem som finns i katalogen (det är samma tjänst som reläet);</li>
+            <li>vems moln som bjöd in ditt (den vännens appadress, eller att den som sköter servern sa ja), och när
+                ditt moln bjöd in andra. Det sparas så att missbruk kan spåras: så länge ditt moln finns, och i 90
+                dagar efter att det raderats. Har ditt moln bjudit in någon står din apps adress kvar hos deras moln
+                så länge deras moln finns, också efter att ditt har raderats. Har den som sköter servern sagt ja till
+                din apps adress sparas det, tills hen tar tillbaka sitt ja.</li>
+        </ul>
+        <p>Eftersom den har varje molns vänlista kan den se vem som är vän med vem. Den ser också vem som knackar på
+           hos dig och vem som hämtar vad, när och från vilken internetadress. Det skrivs inte ner.</p>
+        <p>Om du inte stänger av det (<strong>Inställningar</strong>, <strong>Molnet</strong>, <em>Vänförfrågningar
+           när allt är av</em>) kan den som vet din adress lämna en vänförfrågan i molnet medan dina enheter är av.
+           Servern sparar vem som frågade och när, och kortet de visade, inte vad de skrev, tills en av dina enheter har
+           tagit den eller som längst 30 dagar; den räknar förfrågningar och öppna försök per internetadress i en
+           timme, och sparar ett fingeravtryck av den som lämnat en i som längst 30 dagar så att en ny fråga räknas
+           för sig, allt bara i minnet.
+           För att lämna den får de se ditt kort: dina enheters nycklar och exakt när din dator, eller med bara en
+           telefon din telefon, senast förnyade det, vilket visar när den enheten var på. Alla som vet din adress kan
+           se det, också den du har blockerat, eftersom något annat skulle tala om för dem att de är blockerade. Det du
+           svarar sparas förseglat bland dina egna listor, så att alla dina enheter visar det; servern får aldrig veta
+           vem du sa nej till eller blockerade (vem du sa ja till ser den på din vänlista, som alltid).</p>
+        <p>När du delar en fil med flera vänner vars moln finns på samma server som ditt skickar din enhet den en gång:
+           servern kopierar den förseglade filen från ditt moln till var och en av deras, och bara till molnet hos en vän
+           som din egen undertecknade lista ger den till. Den får inte veta något nytt av det (den ser samma förseglade fil
+           gå till var och en, som förut) och öppnar ingenting. Varje kopia räknas i den vännens moln, inte i ditt. Hur
+           mycket den har kopierat åt dig de senaste 24 timmarna sparar den bara i minnet.</p>
+    </div>
+    <ul>
+        <li>Det du tar bort ligger kvar i molnet i 7 dagar, utan att ges till någon, så att du kan ta tillbaka det.
+            Sedan raderas det.</li>
+        <li>När du stänger av molnet raderas allt i det efter 7 dagar. Når dina enheter det inte på 180 dagar raderas
+            det på samma sätt. I 90 dagar efter det sparar vi molnets egen nyckel och ditt senaste kort eller din senaste
+            vänlista, och vem som bjöd in det och när det bjöd in andra, inget annat, så att vännernas appar får
+            veta att det är borta.</li>
+        <li>Serverns disk säkerhetskopieras varje dag, och de fem senaste kopiorna sparas, så något raderat kan finnas
+            kvar i en kopia i upp till fem dagar. En liten logg över kort och över det som tagits bort eller stängts av
+            (appadresser och nycklar, inga namn, inga filer) sparas, så att en återlagd kopia inte kan ångra en
+            borttagning.</li>
+    </ul>
+    <p>När en vän till dig har molnet på och sin dator av kan din app hämta det vännen valt åt dig ur vännens moln,
+       och lämna en fil du delar med vännen där, förseglad åt vännen, i upp till 30 dagar. Din app ger också ditt kort
+       till dina vänners appar. Detsamma gäller för vad deras server ser av dig.</p>
+
+    <h2>Katalogen: bara om du säger ja</h2>
+    <div class="card">
+        <p>Appen frågar en gång: <em>Ska andra kunna hitta dig?</em> Bara om du svarar ja står du med. Då innehåller katalogen:</p>
+        <ul>
+            <li>namnet du valt i appen, och</li>
+            <li>din apps adress (den ser ut som <code>dap:crypto:…</code>).</li>
+        </ul>
+        <p>Inget annat: ingen e-post, inget telefonnummer, ingen plats, ingen lista över dina vänner eller filer. Du står
+           med bara medan din app är igång och ansluten. Listan finns i reläets minne och skrivs aldrig till disk; när
+           din app kopplar ner är du borta ur den.</p>
+    </div>
+    <p>Andra som har appen kan söka i katalogen och skicka en vänförfrågan. Bara vänner du accepterar ser något du delar.</p>
+
+    <h2>Vad reläet ser medan du är ansluten</h2>
+    <ul>
+        <li>Vilka appadresser som är anslutna, och vilka som pratar med varandra och när. Det behövs för att koppla ihop
+            dem. Det skrivs inte till disk eller till reläets logg.</li>
+        <li>Internetadressen din anslutning kommer från, som för alla servrar. För att en adress inte ska kunna tränga
+            undan alla andra räknar reläet hur många försök varje adress har gjort den senaste minuten ungefär, och
+            hur många anslutningar den har öppna. Siffrorna finns bara i reläets minne, skrivs aldrig till disk
+            eller till reläets logg, och är borta inom några minuter. Använder du molnet minns reläet också, bara i
+            sitt minne och i högst 30 dagar, de internetadresser du och dina vänner senast nådde ditt moln från
+            (högst 16), så att främlingar inte kan tränga undan er. Molnets program på samma server håller samma
+            lista i sitt minne, för att säga den till reläet igen om reläet startas om. De skrivs aldrig till disk
+            eller till loggen, och är borta när båda har startats om.</li>
+        <li>Siffror för den som driver reläet, till exempel hur många appar som är anslutna. De namnger aldrig någon.</li>
+    </ul>
+
+    <h2>Din telefon som fjärrkontroll</h2>
+    <p>Du kan göra din telefon till en fjärrkontroll för din egen dator, med sidan på dapshare.app/remote. Då gäller:</p>
+    <ul>
+        <li>Sidan sparar tre saker i telefonens webbläsare: en nyckel som är telefonens egen, din dators adress och
+            nyckel, och din dators namn. De stannar på telefonen. De skickas aldrig till oss.</li>
+        <li>Din dator har en lista över de telefoner du har sagt ja till, högst tre, med namnet varje telefon uppgav
+            och när den senast användes. Listan finns bara på din dator.</li>
+        <li>Det du gör från telefonen, och filer du hämtar eller skickar, går mellan telefonen och din dator
+            krypterat hela vägen. Det passerar reläet, som inte kan läsa det och inte sparar något av det.</li>
+    </ul>
+    <p>För att ångra: på datorn, <strong>Inställningar</strong>, sedan <strong>Ta bort</strong> vid telefonen. På
+       telefonen tar <strong>Glöm den här datorn</strong> bort det sidan sparade.</p>
+
+    <h2>Din telefon eller surfplatta i molnet</h2>
+    <p>Har du molnet på kan du låta din telefon eller surfplatta fungera på egen hand medan datorn är av. Det säger
+       du ja till på datorn. Då gäller:</p>
+    <ul>
+        <li>En telefon eller surfplatta som du använder med molnet sparar dina nycklar och förseglade kopior av dina
+            listor i webbläsaren. För att kunna visa dem sparar den där också dina filers namn, storlek och datum i
+            klartext, och en fil som en vän skickade, i klartext, från det att telefonen har granskat den tills du
+            släpper in den eller kastar den (eller sidan öppnas igen). Tar du bort ikonen eller webbplatsdata försvinner de där; inget försvinner i
+            molnet.</li>
+        <li>Stänger en av dina enheter ute en annan ur molnet sparar servern vilken och när.</li>
+        <li>En fil som en vän skickade och som du släppte in på telefonen sparas förseglad i molnet tills din dator
+            tar den, eller, med bara en telefon, tills du tar bort den. Servern vet vilken vän den kom från, som den
+            visste medan den väntade.</li>
+    </ul>
+    <p>Sidan som har de här nycklarna hämtas från dapshare.app varje gång du öppnar den. Den som kunde ändra det
+       webbplatsen skickar kunde alltså ta nycklarna från varje telefon som öppnar sidan då. Sidans kod är
+       offentlig, så vem som helst kan läsa vad den ska göra; en telefon kan inte själv kontrollera att den kopia
+       den fick är just den.</p>
+
+    <h2>Bara en telefon</h2>
+    <p>Du kan använda DAP-Share med bara en telefon, utan dator. Dina nycklar görs då i telefonen och finns bara i dess
+       webbläsare (på en iPhone eller iPad i hemskärmsikonens minne). Molnet håller dina filer förseglade som för alla,
+       och telefonen skriver under vad dina vänner får hämta.</p>
+    <ul>
+        <li>Har du bara en telefon och gör en återställningskod sparar servern en kopia av din nyckel som bara koden
+            öppnar. Vi kan inte öppna den. Den som har koden kan. Den sparar högst två sådana kopior, under ett nummer
+            som görs av koden men inte säger något om den, och en ny kod tar bort den gamla kopian (också ur serverns logg).</li>
+        <li>Utan återställningskod är din DAP-Share borta om du tappar telefonen, tar bort ikonen eller rensar
+            webbplatsdata, och ingen, inte heller vi, kan öppna det som ligger förseglat i molnet.</li>
+        <li>Med bara en telefon kan du hittas och träffas bara medan DAP-Share är öppet i den: medan <em>Lägg till vän</em> eller en kod som du delar är framme, högst tio minuter efter ditt senaste tryck, och aldrig medan sidan ligger i bakgrunden. Bara då vet reläet att telefonen nås på din adress; annars når dina vänner molnet.</li>
+        <li>Medan det är öppet sparas en fil som en vän ger dig förseglad i telefonens webbläsare, under en egen nyckel, tills
+            du säger ja till den, i ungefär sju dagar (är DAP-Share inte öppet då raderas den nästa gång det är det), högst 20 filer och 200 MB från en vän, och sammanlagt högst 1 GB eller hälften av vad webbläsaren ger sidan, det som är minst (100 MB när webbläsaren inte säger hur mycket den ger); och de filer dina vänner får hämta från själva telefonen sparas där oförseglade bara medan
+            DAP-Share är öppet och synligt för dem, och raderas när det stängs (eller, om webbläsaren avslutade det först, när det
+            öppnas nästa gång). En förseglad kopia av de filerna ligger kvar i telefonens webbläsare, så att de inte behöver hämtas igen,
+            tills inget du delar nämner dem längre; då raderas den, nästa gång DAP-Share är öppet.</li>
+        <li>Skriver du senare in återställningskoden på en dator tar datorn över din DAP-Share med samma adress och
+            samma vänner, och telefonen blir en av dess enheter; telefonen raderar då nycklarna den hade som din. Kopian
+            som koden öppnade tas bort från servern när datorn tar över, och en äldre kopia med den.</li>
+        <li>Tar en telefon över efter en dator som är borta sparar servern att din gamla adress blev den nya, så länge
+            ditt moln finns. Datorn namnger den telefonen på kortet den skriver under; telefonen får ta över först när
+            datorn inte har hörts av på ungefär fyra månader, och varje vän får frågan, på sin egen skärm, om de godtar
+            den nya adressen. Det som finns i molnet kopieras inne i servern till den nya adressen, förseglat som förut.</li>
+    </ul>
+
+    <h2>Sidorna på dapshare.app</h2>
+    <p>Nedladdningssidan, den här sidan och fjärrkontrollens sida levereras av GitHub (GitHub Pages). GitHub ser
+       internetadressen hos den som öppnar dem, som alla webbhotell gör. Vi får inte de adresserna. Sidorna använder
+       inga kakor och ingen besöksstatistik.</p>
+
+    <h2>Så går du ur</h2>
+    <ul>
+        <li>I appen: <strong>Vänner</strong>, sedan <strong>Sluta synas</strong>. Du försvinner ur katalogen direkt.</li>
+        <li>Stänger du appen försvinner du också, tills du öppnar den igen.</li>
+        <li>För att stoppa någon: <strong>Blockera</strong> vid deras namn. De får inget från dig, deras förfrågningar
+            visas inte, och de får inte veta det.</li>
+        <li>För att avsluta molnet: på din dator, <strong>Inställningar</strong>, <strong>Molnet</strong>, sedan
+            <strong>Stäng av molnet</strong>.</li>
+    </ul>
+
+    <h2>Dina rättigheter</h2>
+    <p>Den rättsliga grunden för katalogen är ditt samtycke, som du ger genom att svara ja och kan ta tillbaka när som
+       helst enligt ovan. Molnet finns för att du slog på det, och det upphör när du stänger av det. Utan molnet sparas
+       inget om dig utöver din anslutning, så det finns normalt inget att lämna ut eller radera. Med molnet sparas det
+       som står ovan, förseglat där det står så. Vill du veta vad vi har, eller vill du att det raderas, skriv till
+       <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a>.
+       Du kan också klaga till Integritetsskyddsmyndigheten (IMY), <a href="https://www.imy.se/">imy.se</a>.</p>
+
+    <h2>Om någon missbrukar katalogen</h2>
+    <p>Om ett namn i katalogen är kränkande eller utger sig för att vara någon annan, skriv till
+       <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a> med namnet och adressen <code>dap:crypto:…</code>.</p>
+</main>
+<footer>&copy; 2026 Spiridon Iconomou. All rights reserved.</footer>
+</body>
+</html>
