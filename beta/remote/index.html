@@ -222,6 +222,37 @@
   .projBtns { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
   .projPeek img { max-width: 100%; height: auto; display: block; border-radius: 8px; }
   #projectForm label.fld { margin-bottom: 12px; } #projectForm textarea { min-height: 70px; }
+  /* Home's two tiles, the feed, and the two flows (docs/SCREEN.md §2) */
+  .homeStart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  @media (max-width: 560px) { .homeStart { grid-template-columns: 1fr; } }
+  .tile { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .tile h3 { margin: 0; font-size: 1.05rem; } .tile p { margin: 0; color: #94a3b8; font-size: .9rem; }
+  .tile .tileBtns { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tile .on { color: var(--accent); }
+  #feed { margin-top: 8px; } .feedHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .feedHead h3 { margin: 8px 0; font-size: 1rem; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  button.chip { background: transparent; color: #94a3b8; border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px; font-size: .8rem; font-weight: 500; }
+  button.chip.on { color: #052e16; background: var(--accent); border-color: var(--accent); }
+  .fItem { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); }
+  .fItem .av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1e293b; color: var(--text); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
+  .fItem .av.me { background: rgba(57,255,20,.15); color: var(--accent); } .fItem .av.soon { background: rgba(251,191,36,.15); color: var(--amber); }
+  .fItem .fBody { flex: 1; min-width: 0; } .fItem .fWhat { overflow-wrap: anywhere; } .fItem .fDetail { color: #94a3b8; font-size: .85rem; overflow-wrap: anywhere; }
+  .fItem .fWhen { color: #94a3b8; font-size: .8rem; flex: none; }
+  .fItem .projChip { font-size: .75rem; color: #94a3b8; border: 1px solid var(--border); border-radius: 10px; padding: 1px 7px; margin-left: 6px; }
+  .flow { max-width: 620px; margin: 0 auto; }
+  .flowTop { color: #94a3b8; font-size: .85rem; margin-bottom: 6px; }
+  .flowBar { height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 18px; } .flowBar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+  .flow h2.t { margin: 0 0 10px; } .flow p { color: #94a3b8; } .flow a { color: var(--accent); }
+  .flow ol.how { padding-left: 20px; color: var(--text); } .flow ol.how li { margin: 6px 0; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  @media (max-width: 560px) { .pick { grid-template-columns: 1fr; } }
+  button.pickBtn { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: left; display: flex; gap: 10px; align-items: center; font-weight: 600; }
+  button.pickBtn.on, button.pickBtn:hover { border-color: var(--accent); } button.pickBtn .small { display: block; font-weight: 400; color: #94a3b8; }
+  button.pickBtn svg.brand { width: 26px; height: 26px; flex: none; }
+  .bigCode { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(1.6rem, 6vw, 2.4rem); letter-spacing: .1em; color: var(--accent); text-align: center; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px 10px; margin: 12px 0; user-select: all; overflow-wrap: anywhere; }
+  .flowBtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .sumGrid { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 12px 0; } .sumGrid span:nth-child(odd) { color: #94a3b8; }
   .levelAsk { border: 1px solid rgba(248,113,113,.6); background: rgba(248,113,113,.08); border-radius: 12px; padding: 12px 14px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   #journalFilter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; } #journalFilter button { padding: 6px 12px; font-size: .85rem; } #journalFilter button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   .lic { margin-top: 14px; line-height: 1.6; }
@@ -275,6 +306,11 @@
       <p class="small"><span class="whenBar">Vänner, Dela och Inställningar finns i raden längst ner.</span><span class="whenRail">Vänner, Dela och Inställningar finns i raden till vänster.</span></p>
     </div>
     <div class="soft" id="softLine" hidden></div>
+    <!-- Two ways to begin (docs/SCREEN.md §2.6): connect an AI, and a new project, each a flow in steps. -->
+    <div class="homeStart" id="homeStart" hidden><div class="tile" id="homeAi"></div><div class="tile" id="homeProject"></div></div>
+    <!-- What the agents are doing (docs/SCREEN.md §2.6): the projects' events, newest first; or three steps for a new owner. -->
+    <div id="homeFirst" hidden></div>
+    <section id="feed" hidden><div class="feedHead"><h3>Vad som händer</h3><div class="chips" id="feedChips"></div></div><div id="feedList"></div></section>
   </section>
 
   <!-- What waits for the owner's yes (docs/SCREEN.md §3): the phone that asks, the sealed deliveries, the requests, the proposals. -->
@@ -604,6 +640,11 @@
       <button class="sbtn" id="rowAiHelp" data-go="aihelp" hidden><span>Hjälp för min AI</span><span class="small">Din AI-agent i Claude eller Codex</span></button>
     </div>
   </section>
+
+  <!-- Connect an AI, in steps (docs/SCREEN.md §2.7): which AI, the address, where to add it, the code, the four digits, hello. -->
+  <section class="view" data-view="aiflow" hidden><div class="flow" id="aiFlow"></div></section>
+  <!-- A new project, in steps (docs/SCREEN.md §2.8): who, the idea, files, deadline, AI and level, then send. -->
+  <section class="view" data-view="newproj" hidden><div class="flow" id="npFlow"></div></section>
 
   <!-- One local projects line (ai/connect_local): shown once, on its own page (docs/AGENTS.md §1.1 item 3). -->
   <section class="view" data-view="ailocal" hidden>

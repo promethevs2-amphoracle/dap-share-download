@@ -1028,7 +1028,133 @@
       "Projektet behöver ett namn": "The project needs a name",
       "Skickat. {name} svarar Godta eller Nej.": "Sent. {name} answers Accept or No.",
       "Skickat till {name}": "Sent to {name}",
-      "Välj ett datum": "Choose a date"
+      "Välj ett datum": "Choose a date",
+      "{ai} är kopplad": "{ai} is connected",
+      "och {n} till": "and {n} more",
+      "Inget projekt än": "No project yet",
+      "Koppla en AI till": "Connect another AI",
+      "Hantera": "Manage",
+      "Låt din egen AI, Claude eller Codex, arbeta i projekten med dina vänners AI. Sex korta steg vid datorn.": "Let your own AI, Claude or Codex, work in projects with your friends' AI. Six short steps at the computer.",
+      "Börja": "Start",
+      "Nytt projekt": "New project",
+      "En idé, en vän, en deadline. Era AI:er arbetar tillsammans i en egen mapp tills deadline.": "An idea, a friend, a deadline. Your AIs work together in a folder of their own until the deadline.",
+      "Alla projekt": "All projects",
+      "Så kommer du igång": "How to get started",
+      "Koppla din AI": "Connect your AI",
+      "Lägg till en vän": "Add a friend",
+      "Starta ett projekt tillsammans": "Start a project together",
+      "Din AI": "Your AI",
+      "{name}s AI": "{name}'s AI",
+      "Du skickade projektet (runda {n})": "You sent the project (round {n})",
+      "{name} skickade projektet tillbaka (runda {n})": "{name} sent the project back (round {n})",
+      "Du och {name} startade samarbetet": "You and {name} pressed Start",
+      "{who} skrev en anteckning": "{who} wrote a note",
+      "{who} skrev sin rapport": "{who} wrote its report",
+      "Uppdraget ändrades": "The brief changed",
+      "{name} ändrade uppdraget": "{name} changed the brief",
+      "Projektet nådde sin deadline": "The project reached its deadline",
+      "Agenterna är klara": "The agents are done",
+      "Projektet blev inte av": "The project did not happen",
+      "Du": "You",
+      "Deadline {when}": "Deadline {when}",
+      "Rapport väntas {when}": "Report due {when}",
+      "Inget har hänt än.": "Nothing has happened yet.",
+      "Steg {n} av {m} · vid datorn": "Step {n} of {m} · at this computer",
+      "Till Hem": "Back to Home",
+      "Den här datorn har ingen AI-dörr. Koppla en AI med en rad i stället.": "This computer has no AI door. Connect an AI with a line instead.",
+      "Gör en rad": "Make a line",
+      "Vilken AI vill du koppla?": "Which AI do you want to connect?",
+      "Din AI når bara de projekt du väljer den för, när ni båda startat dem.": "Your AI reaches only the projects you choose it for, once you have both started them.",
+      "Kopiera den här adressen": "Copy this address",
+      "Det är adressen till DAP-Share i molnet. Du klistrar in den i din AI i nästa steg.": "It is DAP-Share's address in the cloud. You paste it into your AI in the next step.",
+      "Kör den här raden i Terminal:": "Run this line in Terminal:",
+      "Starta Claude Code och skriv /mcp.": "Start Claude Code and type /mcp.",
+      "Välj dap-share-cloud. Tryck inte Authenticate än.": "Choose dap-share-cloud. Don't press Authenticate yet.",
+      "Lägg till i filen ~/.codex/config.toml och spara:": "Add to the file ~/.codex/config.toml and save:",
+      "I nästa steg kör du i Terminal:": "In the next step you run in Terminal:",
+      "Öppna claude.ai i webbläsaren:": "Open claude.ai in your browser:",
+      "Öppna Connectors i claude.ai": "Open Connectors in claude.ai",
+      "Tryck Add custom connector.": "Press Add custom connector.",
+      "Name: DAP-Share": "Name: DAP-Share",
+      "URL: klistra in adressen (Cmd+V).": "URL: paste the address (Cmd+V).",
+      "Lämna Advanced settings tomt. Tryck Add.": "Leave Advanced settings empty. Press Add.",
+      "Tryck inte Connect än.": "Don't press Connect yet.",
+      "Claude-appen på datorn får kopplingen från claude.ai: lägg till den där en gång.": "The Claude app on the computer gets the connector from claude.ai: add it there once.",
+      "Lägg till DAP-Share i Claude Code": "Add DAP-Share to Claude Code",
+      "Lägg till DAP-Share i Codex": "Add DAP-Share to Codex",
+      "Lägg till DAP-Share i claude.ai": "Add DAP-Share in claude.ai",
+      "Klart, nästa": "Done, next",
+      "I Claude Code: välj dap-share-cloud i /mcp och tryck Authenticate.": "In Claude Code: choose dap-share-cloud in /mcp and press Authenticate.",
+      "Kör codex mcp login dap-share-cloud i Terminal.": "Run codex mcp login dap-share-cloud in Terminal.",
+      "Tryck nu Connect bredvid DAP-Share i claude.ai.": "Now press Connect next to DAP-Share in claude.ai.",
+      "Tryck Connect och skriv koden": "Press Connect and type the code",
+      "En flik öppnas och frågar efter en kod. Skriv den här:": "A tab opens and asks for a code. Type this one:",
+      "Väntar på fliken … Koden gäller till {time}, två försök.": "Waiting for the tab … The code is good until {time}, two tries.",
+      "Öppnas ingen flik? Tillåt popup-fönster för claude.ai och tryck Connect igen.": "No tab opens? Allow pop-ups for claude.ai and press Connect again.",
+      "Kopiera koden": "Copy the code",
+      "Stämmer siffrorna?": "Do the digits match?",
+      "Fliken visar fyra siffror. Är det samma som här?": "The tab shows four digits. Are they the same as here?",
+      "Har någon bett dig om det här? Tryck Nej.": "Did someone ask you to do this? Then press No.",
+      "Väntar på fliken … Gick tiden ut? Gå tillbaka och visa en ny kod.": "Waiting for the tab … Did the time run out? Go back and show a new code.",
+      "Säg hej": "Say hello",
+      "Skriv det här i din AI:": "Type this in your AI:",
+      "Frågar den om lov: välj Tillåt alltid för DAP-Share.": "If it asks for permission: choose Always allow for DAP-Share.",
+      "Sa den {word}?": "Did it say {word}?",
+      "Väntar på din AI …": "Waiting for your AI …",
+      "Starta ett projekt": "Start a project",
+      "Steg {n} av {m}": "Step {n} of {m}",
+      "Vem gör du det med?": "Who is it with?",
+      "Nivå {n}": "Level {n}",
+      "Ett projekt görs med en vän. Lägg till en vän först.": "A project is done with a friend. Add a friend first.",
+      "+ Lägg till en vän först": "+ Add a friend first",
+      "Namn och idé": "Name and idea",
+      "Till exempel: Resplan för Lissabon": "For example: Lisbon trip plan",
+      "Idén: vad ska era AI:er göra?": "The idea: what should your AIs do?",
+      "Idén blir projektets uppdrag (BRIEF). {name} kan lägga till innan ni startar.": "The idea becomes the project's brief (BRIEF). {name} can add to it before you start.",
+      "Filer (om du vill)": "Files (if you like)",
+      "Kryssa i filer från ditt bibliotek eller den delade mappen. De följer med till {name}.": "Tick files from your library or the share folder. They go along to {name}.",
+      "Hoppa över": "Skip",
+      "Deadline och rapporter": "Deadline and reports",
+      "Deadline": "Deadline",
+      "Hur ofta skriver era AI:er en rapport? Så vet ni båda vad din AI:s krediter går till.": "How often do your AIs write a report? So you both know what your AI's credits go to.",
+      "{name}s nivå": "{name}'s level",
+      "Nivå 2": "Level 2",
+      "Gröna filer går rakt in. Annat väntar på ditt ja.": "Green files go straight in. The rest waits for your yes.",
+      "Nivå 3": "Level 3",
+      "Allt går rakt in i projektet. AI:erna arbetar fritt.": "Everything goes straight into the project. The AIs work freely.",
+      "Ingen AI än": "No AI yet",
+      "Välj på projektets sida senare": "Choose on the project's page later",
+      "Ingen AI kopplad än. Projektet kan skickas ändå; välj AI före start.": "No AI connected yet. The project can be sent anyway; choose an AI before Start.",
+      "Skicka till {name}?": "Send to {name}?",
+      "Med": "With",
+      "Idé": "Idea",
+      "Filer": "Files",
+      "inga": "none",
+      "Inget startar förrän ni båda trycker Starta samarbetet. {name} kan lägga till eller säga nej tack.": "Nothing starts until you both press Start collaboration. {name} can add to it or say no thanks.",
+      "{name} ser: Nytt projekt från {me}. Du ser det under Väntar när {name} svarar.": "{name} sees: New project from {me}. You see it under Waiting when {name} answers.",
+      "Öppna projektet": "Open the project",
+      "Välj en deadline inom 30 dagar": "Choose a deadline within 30 days",
+      "Välj AI på projektets sida": "Choose the AI on the project's page",
+      "Arbetar i {n} projekt": "Works in {n} project(s)",
+      "{who} skrev {n} fil": "{who} wrote {n} file",
+      "{who} skrev {n} filer": "{who} wrote {n} files",
+      "Du lade till {n} fil": "You added {n} file",
+      "Du lade till {n} filer": "You added {n} files",
+      "{name} lade till {n} fil": "{name} added {n} file",
+      "{name} lade till {n} filer": "{name} added {n} files",
+      "{name} pausade projektet": "{name} paused the project",
+      "Du pausade projektet": "You paused the project",
+      "{name} stoppade projektet": "{name} stopped the project",
+      "Du stoppade projektet": "You stopped the project",
+      "Kontinuerligt": "Continuous",
+      "Webben, och Claude-appen i telefonen": "The web, and the Claude app on the phone",
+      "På datorn": "On the computer",
+      "I Terminal": "In Terminal",
+      "Vad som händer": "What's happening",
+      "claude.ai": "claude.ai",
+      "Claude Code": "Claude Code",
+      "Codex": "Codex",
+      "Din AI når aldrig knappen, slussen, vännerna eller innehållet, utom i de projekt du väljer den för, när ni båda startat dem.": "Your AI never reaches the button, the airlock, your friends or the content, except in the projects you choose it for, once you have both started them.",
   };
   const tr = (sv, vars) => {
     let out = LANG === "en" && EN[sv] !== undefined ? EN[sv] : sv;
@@ -2437,13 +2563,17 @@
       + `<div class="small">${esc(c.name)} · ${esc(c.vendor_label)}</div><div class="small">${esc(tr("Säger någon åt dig vad du ska svara? Tryck Nej."))}</div></div>`
       + `<div><button data-ai="confirm" data-ai-id="${esc(c.id)}" data-yes="1">${esc(tr("Ja, den sa {word}", { word: c.word || "" }))}</button> <button class="quiet" data-ai="confirm" data-ai-id="${esc(c.id)}" data-yes="0">${esc(tr("Nej"))}</button></div></div>`;
   }
+  // The address to paste in the AI: the door's plain one. A code made for one project carries its own
+  // address; any other code's address is the plain one too (a /p/<id>/ address only works for a project
+  // the door already holds: the owner's first try with it failed, 2026-12-10).
+  const aiDoorUrl = (c) => (c && c.project && c.url) || (state.ai && state.ai.door && state.ai.door.url) || (c && c.url) || "";
   // The AI door's code (§1.3): the code, where to type it, the address to paste, and Avbryt.
   function aiCodeHtml(c) {
     return `<div class="meeting" id="aiCodeBox"><div><b class="mono" id="aiCodeText">${esc(c.code)}</b>`
       + `<div class="small">${esc(tr("Skriv koden i din AI:s flik. Den gäller till {time}, två försök.", { time: projTime(c.expires_at, null) }))}</div>`
       + `<div class="small"><b>${esc(tr("Bara om du själv just lade till DAP-Share i din egen AI."))}</b></div>`
       + `<div class="small">${esc(tr("Görs vid datorn: ha den framför dig."))}</div>`
-      + `<div class="small">${esc(tr("Adress att klistra in i din AI"))}</div><pre class="qr" id="aiDoorUrl">${esc(c.url)}</pre></div>`
+      + `<div class="small">${esc(tr("Adress att klistra in i din AI"))}</div><pre class="qr" id="aiDoorUrl">${esc(aiDoorUrl(c))}</pre></div>`
       + `<div><button data-ai="copy_url">${esc(tr("Kopiera adressen"))}</button> <button class="quiet" data-ai="code_cancel">${esc(tr("Avbryt"))}</button></div></div>`;
   }
   // The connect question (§1.3 step 4): white, first, on the computer's own screen only. The AI's label
@@ -2598,6 +2728,356 @@
     }
     return refresh();
   }
+  // ---- Home's two tiles and the feed (docs/SCREEN.md §2.6) ----
+  // The brand logos already on the help page (Simple Icons), reused by the flows: never a generic symbol.
+  const brandSvg = (id) => { const el = document.querySelector("#" + id + " svg.brand"); return el ? el.outerHTML : ""; };
+  let feedFilter = "";          // the project whose chip is on in the feed ("" = all)
+  function renderStart(far) {
+    const hasAi = !!state.ai, hasProj = Array.isArray(state.projects) && !state.me.lan && !state.me.device;
+    $("homeStart").hidden = !hasAi && !hasProj;
+    const own = hasAi && aiOwn(far);
+    const ok = aiConfirmed();
+    let ai = "";
+    if (hasAi) {
+      ai = `<h3>${esc(tr("Koppla en AI"))}</h3>`;
+      if (ok.length) {
+        const c = ok[0];
+        ai += `<p><span class="on">●</span> ${esc(tr("{ai} är kopplad", { ai: c.name }))}${ok.length > 1 ? " " + esc(tr("och {n} till", { n: ok.length - 1 })) : ""}</p>`
+          + `<p>${esc([(c.projects || []).length ? tr("Arbetar i {n} projekt", { n: c.projects.length }) : tr("Inget projekt än"), c.last_call_at ? tr("senast {when}", { when: aiWhen(c.last_call_at) }) : tr("inget anrop än")].join(" · "))}</p>`
+          + `<div class="tileBtns">${own && aiConns().length < (state.ai.max || 6) ? `<button class="quiet" id="homeAiMore" data-af="start">${esc(tr("Koppla en AI till"))}</button>` : ""}<button class="quiet" data-go="connect">${esc(tr("Hantera"))}</button></div>`;
+      } else {
+        ai += `<p>${esc(tr("Låt din egen AI, Claude eller Codex, arbeta i projekten med dina vänners AI. Sex korta steg vid datorn."))}</p>`
+          + `<div class="tileBtns">${own ? `<button id="homeAiStart" data-af="start">${esc(tr("Börja"))}</button>` : `<span class="small">${esc(tr("Görs vid datorn: ha den framför dig."))}</span>`}</div>`;
+      }
+    }
+    setHtml($("homeAi"), ai);
+    $("homeAi").hidden = !hasAi;
+    const friends = state.contacts.filter((c) => c.lane === "friend" && !c.blocked);
+    setHtml($("homeProject"), hasProj ? `<h3>${esc(tr("Nytt projekt"))}</h3><p>${esc(tr("En idé, en vän, en deadline. Era AI:er arbetar tillsammans i en egen mapp tills deadline."))}</p>`
+      + `<div class="tileBtns"><button id="homeProjStart" data-np="start">${esc(tr("Börja"))}</button>${(state.projects || []).length ? `<button class="quiet" data-go="projects">${esc(tr("Alla projekt"))}</button>` : ""}</div>` : "");
+    $("homeProject").hidden = !hasProj;
+    // A new owner: three steps, each ticked when done (no project yet).
+    const first = hasProj && !(state.projects || []).length;
+    $("homeFirst").hidden = !first;
+    if (first) {
+      const done = (x) => (x ? `<span class="on">✓</span>` : "○");
+      setHtml($("homeFirst"), `<div class="tile"><h3>${esc(tr("Så kommer du igång"))}</h3>`
+        + `<p>${done(ok.length)} ${esc(tr("Koppla din AI"))}</p><p>${done(friends.length)} ${esc(tr("Lägg till en vän"))}${friends.length ? "" : ` <button class="quiet tiny" data-go="meet">${esc(tr("Lägg till vän"))}</button>`}</p>`
+        + `<p>○ ${esc(tr("Starta ett projekt tillsammans"))}</p></div>`);
+    }
+    renderFeed(first);
+  }
+  // One line of the feed for one event of a project row's `feed` (dap_projects._feed).
+  function feedLine(p, e) {
+    const name = p.friend_name;
+    const mine = e.who === "me";
+    const whoAi = mine ? tr("Din AI") : tr("{name}s AI", { name });
+    const n = e.n || 1;
+    let what = "", detail = "";
+    if (e.kind === "round") what = mine ? tr("Du skickade projektet (runda {n})", { n: e.n }) : e.n === 1 ? tr("Nytt projekt från {name}", { name }) : tr("{name} skickade projektet tillbaka (runda {n})", { name, n: e.n });
+    else if (e.kind === "start") what = tr("Du och {name} startade samarbetet", { name });
+    else if (e.kind === "note") what = tr("{who} skrev en anteckning", { who: whoAi });
+    else if (e.kind === "report") what = tr("{who} skrev sin rapport", { who: whoAi });
+    else if (e.kind === "brief") what = mine ? tr("Uppdraget ändrades") : tr("{name} ändrade uppdraget", { name });
+    else if (e.kind === "file") {
+      what = e.ai ? tr(n === 1 ? "{who} skrev {n} fil" : "{who} skrev {n} filer", { who: whoAi, n }) : mine ? tr(n === 1 ? "Du lade till {n} fil" : "Du lade till {n} filer", { n }) : tr(n === 1 ? "{name} lade till {n} fil" : "{name} lade till {n} filer", { name, n });
+      detail = (e.paths || []).map((x) => x.replace(/^(files|results)\//, "")).join(", ") + (n > (e.paths || []).length ? " …" : "");
+    }
+    else if (e.kind === "paused") what = tr(e.who === "friend" ? "{name} pausade projektet" : "Du pausade projektet", { name });
+    else if (e.kind === "stopped") what = tr(e.who === "friend" ? "{name} stoppade projektet" : "Du stoppade projektet", { name });
+    else if (e.kind === "ended") what = tr("Projektet nådde sin deadline");
+    else if (e.kind === "done") what = tr("Agenterna är klara");
+    else if (e.kind === "declined") what = tr("Projektet blev inte av");
+    else return null;
+    const av = e.kind === "start" || e.kind === "ended" || e.kind === "done" ? "★" : mine ? tr("Du") : (name || "?").slice(0, 1).toUpperCase();
+    return { at: e.at, pid: p.id, html: `<div class="fItem" data-feed-kind="${esc(e.kind)}"><span class="av${mine ? " me" : ""}">${esc(av)}</span><div class="fBody"><div class="fWhat">${esc(what)}<span class="projChip">${esc(p.name || "")}</span></div>${detail ? `<div class="fDetail">${esc(detail)}</div>` : ""}</div><span class="fWhen">${esc(aiWhen(e.at))}</span></div>` };
+  }
+  // What is coming: a report due within a report time, a deadline within a day (started projects).
+  function feedSoon(p) {
+    const out = [];
+    if (p.state !== "started") return out;
+    const now = Date.now();
+    const dl = Date.parse(p.my_deadline || p.deadline);
+    if (!isNaN(dl) && dl > now && dl - now < 86400000) out.push({ at: new Date(dl).toISOString(), pid: p.id, soon: true, html: `<div class="fItem" data-feed-kind="deadline"><span class="av soon">!</span><div class="fBody"><div class="fWhat">${esc(tr("Deadline {when}", { when: aiWhen(new Date(dl).toISOString()) }))}<span class="projChip">${esc(p.name || "")}</span></div></div><button class="quiet tiny" data-proj="go" data-proj-id="${esc(p.id)}">${esc(tr("Ändra deadline"))}</button></div>` });
+    const every = Number(p.report_every), from = Date.parse(p.started_at);
+    if (every > 0 && !isNaN(from)) {
+      const step = every * 3600000;
+      const next = from + Math.ceil((now - from) / step) * step;
+      if (next > now && (isNaN(dl) || next <= dl)) out.push({ at: new Date(next).toISOString(), pid: p.id, soon: true, html: `<div class="fItem" data-feed-kind="due"><span class="av soon">◷</span><div class="fBody"><div class="fWhat">${esc(tr("Rapport väntas {when}", { when: aiWhen(new Date(next).toISOString()) }))}<span class="projChip">${esc(p.name || "")}</span></div></div></div>` });
+    }
+    return out;
+  }
+  function renderFeed(first) {
+    const rows = Array.isArray(state.projects) ? state.projects : [];
+    const withFeed = rows.filter((p) => (p.feed || []).length);
+    if (feedFilter && !rows.filter((p) => p.id === feedFilter).length) feedFilter = "";
+    let items = [], soon = [];
+    rows.forEach((p) => {
+      if (feedFilter && p.id !== feedFilter) return;
+      (p.feed || []).forEach((e) => { const l = feedLine(p, e); if (l) items.push(l); });
+      soon = soon.concat(feedSoon(p));
+    });
+    items.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
+    soon.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
+    const show = !first && (items.length || soon.length || withFeed.length);
+    $("feed").hidden = !show;
+    if (!show) return;
+    setHtml($("feedChips"), withFeed.length > 1 ? `<button class="chip${feedFilter ? "" : " on"}" data-feed-filter="">${esc(tr("Alla"))}</button>` + withFeed.map((p) => `<button class="chip${feedFilter === p.id ? " on" : ""}" data-feed-filter="${esc(p.id)}">${esc(p.name || "")}</button>`).join("") : "");
+    setHtml($("feedList"), soon.concat(items.slice(0, 30)).map((x) => x.html).join("") || `<div class="empty">${esc(tr("Inget har hänt än."))}</div>`);
+  }
+
+  // ---- Koppla en AI, in steps (docs/SCREEN.md §2.7). The steps use the same names as the connect page:
+  // ai/code, ai/answer, ai/confirm; nothing new on the agent's side. ----
+  let af = null; // { step, app (which AI app the owner picked: only which steps to show), known: confirmed ids when it began, conn, drawn }
+  const AF_STEPS = 6;
+  const AF_APPS = [
+    { v: "claude", name: "claude.ai", sub: "Webben, och Claude-appen i telefonen", logo: "aiHowClaude" },
+    { v: "claude-app", name: "Claude-appen", sub: "På datorn", logo: "aiHowClaude" },
+    { v: "claude-code", name: "Claude Code", sub: "I Terminal", logo: "aiHowClaude" },
+    { v: "codex", name: "Codex", sub: "I Terminal", logo: "aiHowCodex" }];
+  function afStart() {
+    if (!state || !state.ai || !aiOwn(!!state.me.remote)) return toast(tr("Görs vid datorn: ha den framför dig."));
+    af = { step: 1, app: null, known: aiConfirmed().map((c) => c.id), conn: null, drawn: "" };
+    go("aiflow");
+  }
+  function afUrl() { return (state.ai && state.ai.door && state.ai.door.url) || ""; }
+  function afFrame(n, title, body, btns) {
+    return `<div class="flowTop">${esc(tr("Steg {n} av {m} · vid datorn", { n: Math.min(n, AF_STEPS), m: AF_STEPS }))}</div><div class="flowBar"><i style="width:${Math.round(Math.min(n, AF_STEPS) / AF_STEPS * 100)}%"></i></div>`
+      + `<h2 class="t">${esc(title)}</h2>${body}<div class="flowBtns">${btns || ""}${n > 1 && n < 7 ? `<button class="quiet" data-af="back">${esc(tr("Tillbaka"))}</button>` : ""}<button class="quiet" data-af="close">${esc(n >= 7 ? tr("Till Hem") : tr("Avbryt"))}</button></div>`;
+  }
+  function renderAiFlow(far) {
+    if (view !== "aiflow") return;
+    if (!af || !state.ai || !aiOwn(far)) { af = null; return go("home"); }
+    const door = state.ai.door;
+    const ask = door && door.ask && !door.ask.project ? door.ask : null;
+    const code = door && door.code && !door.code.project ? door.code : null;
+    // The flow follows the agent: the tab opened (the digits are here), the AI said hello, the yes was given.
+    const fresh = aiConns().filter((c) => af.known.indexOf(c.id) < 0);
+    const done = fresh.filter((c) => c.confirmed)[0];
+    const hello = fresh.filter((c) => !c.confirmed && c.heard && c.word)[0];
+    if (done) af.step = 7;
+    else if (hello && af.step < 6) af.step = 6;
+    else if (ask && af.step < 5) af.step = 5;
+    const sig = [af.step, af.app, code ? code.code : "", ask ? ask.id : "", hello ? hello.id + hello.word : "", done ? done.id : "", door && door.available ? 1 : 0].join("|");
+    if (sig === af.drawn) return;
+    af.drawn = sig;
+    const url = afUrl();
+    let html = "";
+    if (!door) html = afFrame(1, tr("Koppla en AI"), `<p>${esc(tr("Den här datorn har ingen AI-dörr. Koppla en AI med en rad i stället."))}</p>`, `<button data-go="ailocal">${esc(tr("Gör en rad"))}</button>`);
+    else if (af.step === 1) {
+      html = afFrame(1, tr("Vilken AI vill du koppla?"), `<div class="pick">${AF_APPS.map((a) => `<button class="pickBtn${af.app === a.v ? " on" : ""}" data-af="vendor" data-v="${esc(a.v)}">${brandSvg(a.logo)}<span>${esc(tr(a.name))}<span class="small">${esc(tr(a.sub))}</span></span></button>`).join("")}</div>`
+        + (door.available ? "" : `<p>${esc(tr("AI-dörren nås inte just nu. Koden kan visas när datorn når reläet igen."))}</p>`)
+        + `<p class="small">${esc(tr("Din AI når bara de projekt du väljer den för, när ni båda startat dem."))}</p>`);
+    } else if (af.step === 2) {
+      html = afFrame(2, tr("Kopiera den här adressen"), `<p>${esc(tr("Det är adressen till DAP-Share i molnet. Du klistrar in den i din AI i nästa steg."))}</p><pre class="qr" id="afUrl">${esc(url)}</pre>`,
+        `<button data-af="copy_url">${esc(tr("Kopiera adressen"))}</button><button class="quiet" data-af="next">${esc(tr("Nästa"))}</button>`);
+    } else if (af.step === 3) {
+      let how = "";
+      const cmd = af.app === "codex" ? "[mcp_servers.dap-share-cloud]\nurl = " + JSON.stringify(url) + "\n" : "claude mcp add --scope user --transport http dap-share-cloud " + url;
+      const cmdBox = `<pre class="qr" id="afCmd">${esc(cmd)}</pre>`;
+      if (af.app === "claude-code") how = `<p>${esc(tr("Kör den här raden i Terminal:"))}</p>${cmdBox}<ol class="how"><li>${esc(tr("Starta Claude Code och skriv /mcp."))}</li><li>${esc(tr("Välj dap-share-cloud. Tryck inte Authenticate än."))}</li></ol>`;
+      else if (af.app === "codex") how = `<p>${esc(tr("Lägg till i filen ~/.codex/config.toml och spara:"))}</p>${cmdBox}<p>${esc(tr("I nästa steg kör du i Terminal:"))}</p><pre class="qr">codex mcp login dap-share-cloud</pre>`;
+      else how = `<ol class="how"><li>${esc(tr("Öppna claude.ai i webbläsaren:"))} <a href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">${esc(tr("Öppna Connectors i claude.ai"))}</a></li>`
+        + `<li>${esc(tr("Tryck Add custom connector."))}</li><li>${esc(tr("Name: DAP-Share"))}</li><li>${esc(tr("URL: klistra in adressen (Cmd+V)."))}</li><li>${esc(tr("Lämna Advanced settings tomt. Tryck Add."))}</li>`
+        + `<li><b>${esc(tr("Tryck inte Connect än."))}</b></li></ol>` + (af.app === "claude-app" ? `<p class="small">${esc(tr("Claude-appen på datorn får kopplingen från claude.ai: lägg till den där en gång."))}</p>` : "");
+      html = afFrame(3, af.app === "claude-code" ? tr("Lägg till DAP-Share i Claude Code") : af.app === "codex" ? tr("Lägg till DAP-Share i Codex") : tr("Lägg till DAP-Share i claude.ai"), how,
+        (af.app === "claude-code" || af.app === "codex" ? `<button class="quiet" data-af="copy_cmd">${esc(tr("Kopiera"))}</button>` : "") + `<button data-af="next">${esc(tr("Klart, nästa"))}</button>`);
+    } else if (af.step === 4) {
+      const where = af.app === "claude-code" ? tr("I Claude Code: välj dap-share-cloud i /mcp och tryck Authenticate.") : af.app === "codex" ? tr("Kör codex mcp login dap-share-cloud i Terminal.") : tr("Tryck nu Connect bredvid DAP-Share i claude.ai.");
+      html = afFrame(4, tr("Tryck Connect och skriv koden"), `<p>${esc(where)} ${esc(tr("En flik öppnas och frågar efter en kod. Skriv den här:"))}</p>`
+        + (code ? `<div class="bigCode" id="afCode">${esc(code.code)}</div><p class="small">${esc(tr("Väntar på fliken … Koden gäller till {time}, två försök.", { time: projTime(code.expires_at, null) }))}</p>`
+          : door.available ? `<p class="small">${esc(tr("hämtar …"))}</p>` : `<p>${esc(tr("AI-dörren nås inte just nu. Koden kan visas när datorn når reläet igen."))}</p>`)
+        + `<p class="small">${esc(tr("Öppnas ingen flik? Tillåt popup-fönster för claude.ai och tryck Connect igen."))}</p>`,
+        code ? `<button class="quiet" data-af="copy_code">${esc(tr("Kopiera koden"))}</button>` : "");
+      if (!code && door.available && !af.asked) { af.asked = true; post("ai/code", {}).then((r) => { if (r && r.error) toast(tr("Gick inte: ") + trServer(r.error)); refresh(); }, () => {}); }
+    } else if (af.step === 5) {
+      html = ask ? afFrame(5, tr("Stämmer siffrorna?"), `<p>${esc(tr("Fliken visar fyra siffror. Är det samma som här?"))}</p><div class="bigCode" id="afDigits">${esc(String(ask.digits).split("").join(" "))}</div>`
+        + `<label class="fld"><span class="small">${esc(tr("Namn"))}</span><input id="afName" maxlength="40" value="${esc(ask.name || "")}"></label>`
+        + `<p><b>${esc(tr("Har någon bett dig om det här? Tryck Nej."))}</b></p>`,
+        `<button id="afYes" data-af="answer" data-ask="${esc(ask.id)}" data-yes="1">${esc(tr("Ja, koppla"))}</button><button class="quiet" data-af="answer" data-ask="${esc(ask.id)}" data-yes="0">${esc(tr("Nej"))}</button>`)
+        : afFrame(5, tr("Stämmer siffrorna?"), `<p>${esc(tr("Väntar på fliken … Gick tiden ut? Gå tillbaka och visa en ny kod."))}</p>`);
+    } else if (af.step === 6) {
+      html = afFrame(6, tr("Säg hej"), `<p>${esc(tr("Skriv det här i din AI:"))}</p><pre class="qr" id="afHello">Run dap_whoami</pre><p class="small">${esc(tr("Frågar den om lov: välj Tillåt alltid för DAP-Share."))}</p>`
+        + (hello ? `<div class="bigCode" id="afWord">${esc(hello.word)}</div><p><b>${esc(tr("Sa den {word}?", { word: hello.word }))}</b></p><p class="small">${esc(tr("Säger någon åt dig vad du ska svara? Tryck Nej."))}</p>` : `<p class="small">${esc(tr("Väntar på din AI …"))}</p>`),
+        (hello ? `<button id="afConfirm" data-ai="confirm" data-ai-id="${esc(hello.id)}" data-yes="1">${esc(tr("Ja, den sa {word}", { word: hello.word }))}</button><button class="quiet" data-ai="confirm" data-ai-id="${esc(hello.id)}" data-yes="0">${esc(tr("Nej"))}</button>` : "")
+        + `<button class="quiet" data-af="copy_hello">${esc(tr("Kopiera"))}</button>`);
+    } else {
+      html = afFrame(7, tr("{ai} är kopplad", { ai: done ? done.name : "" }), `<p>${esc(tr("Din AI når aldrig knappen, slussen, vännerna eller innehållet, utom i de projekt du väljer den för, när ni båda startat dem."))}</p>`,
+        Array.isArray(state.projects) ? `<button data-np="start">${esc(tr("Starta ett projekt"))}</button>` : "");
+    }
+    setHtml($("aiFlow"), html);
+  }
+  async function afPress(b, d) {
+    if (!af && d.af !== "start") return;
+    switch (d.af) {
+      case "start": return afStart();
+      case "close": af = null; return go("home");
+      case "back": af.step = Math.max(1, af.step - 1); af.asked = false; break;
+      case "vendor": af.app = d.v; af.step = 2; break;
+      case "next": af.step += 1; break;
+      case "copy_url": { const ok = await copyText(afUrl()); toast(tr(ok ? "Kopierat." : "Markera raderna och kopiera dem själv")); if (ok) af.step = 3; break; }
+      case "copy_cmd": case "copy_code": case "copy_hello": { const el = $(d.af === "copy_cmd" ? "afCmd" : d.af === "copy_code" ? "afCode" : "afHello"); const ok = el ? await copyText(el.textContent) : false; toast(tr(ok ? "Kopierat." : "Markera raderna och kopiera dem själv")); return; }
+      case "answer": {
+        let r = null;
+        try { r = await post("ai/answer", { id: d.ask, yes: d.yes === "1", name: ($("afName") ? $("afName").value : "").trim() }); } catch (e) { r = { error: tr("datorn svarar inte") }; }
+        if (r && r.error) toast(tr("Gick inte: ") + trServer(r.error));
+        else if (d.yes === "1") af.step = 6;
+        else { af = null; return go("home"); }
+        break;
+      }
+      default: return;
+    }
+    if (af) af.drawn = "";
+    return refresh();
+  }
+
+  // ---- Nytt projekt, in steps (docs/SCREEN.md §2.8): the same projects/new as the form on a friend's
+  // page, then projects/ai for the AI chosen, and friends/level for the friend's level. ----
+  let np = null; // { step, friend, name, idea, files: {"place/name": true}, deadline (ms), report, conn, lv3, list, drawn }
+  const NP_STEPS = 6;
+  function npStart(friend) {
+    np = { step: friend ? 2 : 1, friend: friend || null, name: "", idea: "", files: {}, deadline: Date.now() + 7 * 86400000, report: 24, conn: null, lv3: false, list: null, drawn: "" };
+    const ok = aiConfirmed();
+    if (ok.length === 1) np.conn = ok[0].id;
+    go("newproj");
+  }
+  // Keeps what was typed before a step is drawn again.
+  function npKeep() {
+    if (!np) return;
+    if ($("npName")) np.name = $("npName").value;
+    if ($("npIdea")) np.idea = $("npIdea").value;
+    if ($("npDeadline")) { const t = Date.parse(inputIso($("npDeadline").value) || ""); if (!isNaN(t)) np.deadline = t; }
+    [].forEach.call(document.querySelectorAll("#npFiles input"), (i) => { const k = i.getAttribute("data-np-file"); if (i.checked) np.files[k] = true; else delete np.files[k]; });
+  }
+  function npFrame(n, title, body, btns) {
+    return `<div class="flowTop">${esc(tr("Steg {n} av {m}", { n: Math.min(n, NP_STEPS), m: NP_STEPS }))}</div><div class="flowBar"><i style="width:${Math.round(Math.min(n, NP_STEPS) / NP_STEPS * 100)}%"></i></div>`
+      + `<h2 class="t">${esc(title)}</h2>${body}<div class="flowBtns">${btns || ""}${n > 1 && n < 7 ? `<button class="quiet" data-np="back">${esc(tr("Tillbaka"))}</button>` : ""}<button class="quiet" data-np="close">${esc(n >= 7 ? tr("Till Hem") : tr("Avbryt"))}</button></div>`;
+  }
+  async function npList() {
+    const out = [];
+    for (const place of ["library", "share"]) {
+      let r = null;
+      try { r = await api("GET", "files", { place }); } catch (e) { r = null; }
+      ((r && r.files) || []).forEach((f) => out.push({ place, name: f.name, size: f.size }));
+    }
+    if (!np) return;
+    np.list = out;
+    np.drawn = "";
+    renderNp();
+  }
+  function renderNp() {
+    if (view !== "newproj") return;
+    if (!np || !Array.isArray(state.projects)) { np = null; return go("home"); }
+    const friends = state.contacts.filter((c) => c.lane === "friend" && !c.blocked);
+    const c = friends.filter((x) => x.dap_id === np.friend)[0];
+    const fname = c ? c.display_name : "";
+    const ok = aiConfirmed();
+    const sig = [np.step, np.friend, np.list ? np.list.length : -1, np.report, np.conn, np.lv3, c ? levelNow(c) : "", ok.map((x) => x.id).join(","), friends.length].join("|");
+    if (sig === np.drawn) return;
+    npKeep(); // what was typed stays when the step is drawn again
+    np.drawn = sig;
+    let html = "";
+    if (np.step === 1) {
+      html = npFrame(1, tr("Vem gör du det med?"), friends.length
+        ? `<div class="pick">${friends.map((f) => `<button class="pickBtn${np.friend === f.dap_id ? " on" : ""}" data-np="friend" data-who="${esc(f.dap_id)}"><span class="av">${esc((f.display_name || "?").slice(0, 1).toUpperCase())}</span><span>${esc(f.display_name)}<span class="small">${esc(tr("Nivå {n}", { n: levelNow(f) }))}</span></span></button>`).join("")}</div>`
+        : `<p>${esc(tr("Ett projekt görs med en vän. Lägg till en vän först."))}</p>`,
+        `<button class="quiet" data-go="meet">${esc(tr("+ Lägg till en vän först"))}</button>`);
+    } else if (np.step === 2) {
+      html = npFrame(2, tr("Namn och idé"), `<label class="fld"><span class="small">${esc(tr("Namn"))}</span><input id="npName" maxlength="80" value="${esc(np.name)}" placeholder="${esc(tr("Till exempel: Resplan för Lissabon"))}"></label>`
+        + `<label class="fld"><span class="small">${esc(tr("Idén: vad ska era AI:er göra?"))}</span><textarea id="npIdea" rows="7" maxlength="65536">${esc(np.idea)}</textarea></label>`
+        + `<p class="small">${esc(tr("Idén blir projektets uppdrag (BRIEF). {name} kan lägga till innan ni startar.", { name: fname }))}</p>`,
+        `<button id="npNext2" data-np="next">${esc(tr("Nästa"))}</button>`);
+    } else if (np.step === 3) {
+      if (!np.list) npList();
+      const WHERE = { library: tr("Bibliotek"), share: tr("Delat") };
+      html = npFrame(3, tr("Filer (om du vill)"), `<p>${esc(tr("Kryssa i filer från ditt bibliotek eller den delade mappen. De följer med till {name}.", { name: fname }))}</p>`
+        + `<div id="npFiles">${!np.list ? esc(tr("hämtar …")) : np.list.length ? np.list.map((f) => { const k = f.place + "/" + f.name; return `<label class="chk"><input type="checkbox" data-np-file="${esc(k)}"${np.files[k] ? " checked" : ""}> ${esc(f.name)} <span class="small">${esc(WHERE[f.place])} · ${esc(kb(f.size || 0))}</span></label>`; }).join("") : esc(tr("Inget i biblioteket eller den delade mappen."))}</div>`,
+        `<button data-np="next">${esc(Object.keys(np.files).length ? tr("Nästa") : tr("Hoppa över"))}</button>`);
+    } else if (np.step === 4) {
+      const every = np.report === "continuous" ? 1 : np.report;
+      const wakes = Math.max(0, Math.floor((np.deadline - Date.now()) / (every * 3600000)));
+      html = npFrame(4, tr("Deadline och rapporter"), `<label class="fld"><span class="small">${esc(tr("Deadline"))}</span><input type="datetime-local" id="npDeadline" value="${esc(localInput(np.deadline))}" max="${esc(localInput(Date.now() + 30 * 86400000))}"></label>`
+        + `<p class="small">${esc(tr("Hur ofta skriver era AI:er en rapport? Så vet ni båda vad din AI:s krediter går till."))}</p>`
+        + `<div class="chips">${REPORT_EVERY.map((x) => `<button class="chip${String(np.report) === String(x) ? " on" : ""}" data-np="report" data-every="${esc(String(x))}">${esc(tr(x === "continuous" ? "Kontinuerligt" : REPORT_WORD[x]))}</button>`).join("")}</div>`
+        + `<p class="small" id="npWakes">${esc(tr("ungefär {n} väckningar av din AI till {date}", { n: wakes, date: projDay(new Date(np.deadline).toISOString()) }))}</p>`,
+        `<button data-np="next">${esc(tr("Nästa"))}</button>`);
+    } else if (np.step === 5) {
+      const lv = c ? levelNow(c) : 1;
+      const levels = c && hasLevel(c) ? `<h3 class="how">${esc(tr("{name}s nivå", { name: fname }))}</h3><div class="pick">`
+        + `<button class="pickBtn${lv === 2 ? " on" : ""}" data-np="level" data-lv="2"><span>${esc(tr("Nivå 2"))}<span class="small">${esc(tr("Gröna filer går rakt in. Annat väntar på ditt ja."))}</span></span></button>`
+        + `<button class="pickBtn${lv === 3 ? " on" : ""}" data-np="level" data-lv="3"><span>${esc(tr("Nivå 3"))}<span class="small">${esc(tr("Allt går rakt in i projektet. AI:erna arbetar fritt."))}</span></span></button></div>`
+        + (np.lv3 && lv !== 3 ? `<div class="levelAsk" id="npLevelAsk"><span>${esc(tr("Nivå 3 för {name}? Allt {name} skickar går rakt in, även program i era projekt. Du blir inte tillfrågad igen förrän du sänker nivån.", { name: fname }))}</span><span><button class="danger" data-np="level3">${esc(tr("Ja, nivå 3"))}</button> <button class="quiet" data-np="level_no">${esc(tr("Nej"))}</button></span></div>` : "") : "";
+      html = npFrame(5, tr("Din AI"), (ok.length ? `<div class="pick">${ok.map((x) => `<button class="pickBtn${np.conn === x.id ? " on" : ""}" data-np="ai" data-conn="${esc(x.id)}"><span>${esc(x.name)}<span class="small">${esc(x.vendor_label || "")}</span></span></button>`).join("")}<button class="pickBtn${np.conn ? "" : " on"}" data-np="ai" data-conn=""><span>${esc(tr("Ingen AI än"))}<span class="small">${esc(tr("Välj på projektets sida senare"))}</span></span></button></div>`
+        : `<p>${esc(tr("Ingen AI kopplad än. Projektet kan skickas ändå; välj AI före start."))}</p>` + (state.ai && aiOwn(!!state.me.remote) ? `<button class="quiet" data-af="start">${esc(tr("Koppla en AI"))}</button>` : ""))
+        + levels, `<button data-np="next">${esc(tr("Nästa"))}</button>`);
+    } else if (np.step === 6) {
+      const conn = np.conn ? aiById(np.conn) : null;
+      const n = Object.keys(np.files).length;
+      html = npFrame(6, tr("Skicka till {name}?", { name: fname }), `<div class="sumGrid">`
+        + `<span>${esc(tr("Med"))}</span><span>${esc(fname)}${c ? " · " + esc(tr("Nivå {n}", { n: levelNow(c) })) : ""}</span>`
+        + `<span>${esc(tr("Namn"))}</span><span>${esc(np.name)}</span>`
+        + `<span>${esc(tr("Idé"))}</span><span>${esc(np.idea.length > 160 ? np.idea.slice(0, 160) + " …" : np.idea)}</span>`
+        + `<span>${esc(tr("Filer"))}</span><span>${esc(n ? tr(n === 1 ? "{n} fil" : "{n} filer", { n }) : tr("inga"))}</span>`
+        + `<span>${esc(tr("Deadline"))}</span><span>${esc(projDay(new Date(np.deadline).toISOString()) + " " + projTime(new Date(np.deadline).toISOString(), null))}</span>`
+        + `<span>${esc(tr("Rapport"))}</span><span>${esc(tr(REPORT_WORD[np.report]))}</span>`
+        + `<span>${esc(tr("Din AI"))}</span><span>${esc(conn ? conn.name : tr("Ingen AI än"))}</span></div>`
+        + `<p class="small">${esc(tr("Inget startar förrän ni båda trycker Starta samarbetet. {name} kan lägga till eller säga nej tack.", { name: fname }))}</p>`,
+        `<button id="npSend" data-np="send">${esc(tr("Skicka till {name}", { name: fname }))}</button>`);
+    } else {
+      html = npFrame(7, tr("Skickat till {name}", { name: fname }), `<p>${esc(tr("{name} ser: Nytt projekt från {me}. Du ser det under Väntar när {name} svarar.", { name: fname, me: state.me.display_name }))}</p>`,
+        `<button data-proj="go" data-proj-id="${esc(np.made || "")}">${esc(tr("Öppna projektet"))}</button>`);
+    }
+    setHtml($("npFlow"), html);
+  }
+  async function npPress(b, d) {
+    if (d.np === "start") return npStart(d.who || null);
+    if (!np) return;
+    npKeep();
+    const c = state.contacts.filter((x) => x.dap_id === np.friend)[0];
+    switch (d.np) {
+      case "close": np = null; return go("home");
+      case "back": np.step = Math.max(1, np.step - 1); break;
+      case "friend": np.friend = d.who; np.step = 2; break;
+      case "next":
+        if (np.step === 2 && !np.name.trim()) return toast(tr("Projektet behöver ett namn"));
+        if (np.step === 4 && (np.deadline <= Date.now() || np.deadline > Date.now() + 30 * 86400000 + 60000)) return toast(tr("Välj en deadline inom 30 dagar"));
+        np.step += 1; break;
+      case "report": np.report = d.every === "continuous" ? "continuous" : Number(d.every); break;
+      case "ai": np.conn = d.conn || null; break;
+      case "level": if (!c) return; if (Number(d.lv) === 3) { if (levelNow(c) !== 3) np.lv3 = true; } else { np.lv3 = false; await setLevel(c.dap_id, 2); } break;
+      case "level_no": np.lv3 = false; break;
+      case "level3": np.lv3 = false; if (c) await setLevel(c.dap_id, 3); break;
+      case "send": {
+        const body = { friend: np.friend, name: np.name.trim(), description: (np.idea.split("\n")[0] || "").slice(0, 200), brief: np.idea,
+          files: Object.keys(np.files).map((k) => { const i = k.indexOf("/"); return { place: k.slice(0, i), name: k.slice(i + 1) }; }),
+          deadline: inputIso(localInput(np.deadline)), tz: myTz(), report_every: np.report };
+        let r = null;
+        try { r = await post("projects/new", body); } catch (e) { r = { error: tr("datorn svarar inte") }; }
+        if (r && (r.error || r.ok === false)) return toast(tr("Gick inte: ") + trServer(r.error || r.reason || ""));
+        const id = r && r.project ? r.project.id : null;
+        np.made = id;
+        if (id && np.conn) {
+          let a = null;
+          try { a = await post("projects/ai", { id, conn: np.conn }); } catch (e) { a = null; }
+          if (a && a.ask === "other_friend") { projAiWarn = { id, conn: a.conn, other: a.other, friend: a.friend }; projAiOpen = id; toast(tr("Välj AI på projektets sida")); }
+          else if (a && a.error) toast(tr("Gick inte: ") + trServer(a.error));
+        }
+        np.step = 7;
+        break;
+      }
+      default: return;
+    }
+    np.drawn = "";
+    return refresh();
+  }
+  document.addEventListener("input", (e) => {
+    if (!np || !e.target || e.target.id !== "npDeadline") return;
+    const t = Date.parse(inputIso(e.target.value) || "");
+    if (isNaN(t)) return;
+    np.deadline = t;
+    const every = np.report === "continuous" ? 1 : np.report;
+    if ($("npWakes")) $("npWakes").textContent = tr("ungefär {n} väckningar av din AI till {date}", { n: Math.max(0, Math.floor((t - Date.now()) / (every * 3600000))), date: projDay(new Date(t).toISOString()) });
+  });
   // [Välj AI] (§4.4): the confirmed connections by the names the owner gave them, or Ingen AI.
   function projAiPickHtml(p) {
     const id = esc(p.id);
@@ -3081,6 +3561,9 @@
     const w = waitingNow();
     renderDevice(dev);
     renderHome(far, w);
+    renderStart(far);
+    renderAiFlow(far);
+    renderNp();
     renderWaiting(far, w, (askList ? questionList() : "") + (askLive ? questionLive() : ""));
     renderFriends(far, w);
     renderPerson(far);
@@ -3185,8 +3668,8 @@
   };
 
   // ---- the views (docs/SCREEN.md §1): four reached with the icons, the places under them one tap away ----
-  const PARENT = { waiting: "home", person: "friends", meet: "friends", send: "share", receive: "share", projects: "share", project: "share", advisor: "settings", likes: "settings", allow: "settings", phone: "settings", connect: "settings", ailocal: "connect", aihelp: "connect", computer: "settings", cloud: "settings", journal: "settings", about: "settings" };
-  const VIEWS = ["home", "waiting", "friends", "person", "meet", "share", "send", "receive", "settings", "advisor", "likes", "allow", "phone", "connect", "computer", "cloud", "journal", "about", "projects", "project", "ailocal", "aihelp"];
+  const PARENT = { waiting: "home", aiflow: "home", newproj: "home", person: "friends", meet: "friends", send: "share", receive: "share", projects: "share", project: "share", advisor: "settings", likes: "settings", allow: "settings", phone: "settings", connect: "settings", ailocal: "connect", aihelp: "connect", computer: "settings", cloud: "settings", journal: "settings", about: "settings" };
+  const VIEWS = ["home", "waiting", "friends", "person", "meet", "share", "send", "receive", "settings", "advisor", "likes", "allow", "phone", "connect", "computer", "cloud", "journal", "about", "projects", "project", "ailocal", "aihelp", "aiflow", "newproj"];
   let view = "home";
   let step = 1;
   // What is in front, for a page around the screen that is only met while it shows it (docs/CLOUD.md
@@ -3359,6 +3842,9 @@
     if (d.go) return go(d.go);
     if (d.proj) return projectPress(b, d); // docs/AGENTS.md §7: every project press
     if (d.ai) return aiPress(b, d); // docs/AGENTS.md §1.3: the owner's AI connections
+    if (d.af) return afPress(b, d); // docs/SCREEN.md §2.7: Koppla en AI, in steps
+    if (d.np) return npPress(b, d); // docs/SCREEN.md §2.8: Nytt projekt, in steps
+    if (d.feedFilter !== undefined) { feedFilter = d.feedFilter; return refresh(true); }
     if (d.folder) return openFolder(d.folder);
     if (d.stepGo) return setStep(Number(d.stepGo));
     if (d.fold) { const body = $(d.fold); body.hidden = !body.hidden; b.classList.toggle("open", !body.hidden); return; }
