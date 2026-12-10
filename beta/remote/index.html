@@ -53,7 +53,7 @@
   .grow { flex: 1 1 auto; align-self: center; }
   details.opts { margin: 4px 0 10px; } details.opts summary, details.more > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
   /* What needs the owner's answer stands out: a friend request, a proposal from the AI agent, the two questions. */
-  #requests .meeting, #asks .meeting, #liveAsk .meeting, #listAsk .meeting, #waitAsk .meeting, #pairAsk .meeting { border-color: rgba(57,255,20,.5); background: rgba(57,255,20,.07); border-radius: 12px; padding: 14px 16px; font-size: 1.02rem; }
+  #requests .meeting, #waitProjects .meeting, #asks .meeting, #liveAsk .meeting, #listAsk .meeting, #waitAsk .meeting, #pairAsk .meeting { border-color: rgba(57,255,20,.5); background: rgba(57,255,20,.07); border-radius: 12px; padding: 14px 16px; font-size: 1.02rem; }
   button.folderTile { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: rgba(57,255,20,.06); color: var(--text); border: 1px solid rgba(57,255,20,.35); border-radius: 12px; padding: 10px 14px; margin: 2px 0 12px; font-weight: 400; }
   button.folderTile:hover:not(:disabled) { background: rgba(57,255,20,.12); border-color: var(--accent); }
   button.folderTile:disabled { opacity: 1; cursor: default; border-color: var(--border); background: transparent; }
@@ -117,6 +117,7 @@
   .scard select { padding: 12px; font-size: 1rem; border-radius: 10px; }
   .agents { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 6px; } @media (max-width: 600px) { .agents { grid-template-columns: 1fr; } }
   .agent .small { margin: 8px 2px 0; line-height: 1.5; }
+  .aiHow { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--border); min-width: 0; } .aiHow > div { min-width: 0; flex: 1; } .aiHow svg.brand { flex: none; width: 26px; height: 26px; } .aiHow .small { margin: 4px 0 0; line-height: 1.5; }
   button.agentBtn { width: 100%; flex-direction: row; justify-content: center; gap: 12px; padding: 16px; font-size: 1rem; font-weight: 600; }
   .srow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
   .srow > span:first-child { color: var(--text); }
@@ -210,6 +211,18 @@
   button.sbtn { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; color: var(--text); border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 14px 2px; font-weight: 500; }
   button.sbtn .small { text-align: right; flex: none; max-width: 50%; overflow-wrap: anywhere; } button.sbtn:after { content: "›"; color: var(--muted); font-size: 1.3rem; }
   .slist { margin-top: 8px; } .slist .srow { padding: 14px 2px; }
+  /* A friend's level (docs/AGENTS.md §2): the three levels as buttons, the one set filled; the question before level 3 in red. */
+  .levelRow { margin-top: 14px; } .levelRow .levels { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .levelRow .levels button.on { background: var(--text); color: var(--bg); border-color: var(--text); opacity: 1; }
+  /* Projects (docs/AGENTS.md §7.1): the friend's text always as text, in a box that wraps and never widens the page. */
+  .projText { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font: inherit; font-size: .9rem; max-height: 320px; overflow-y: auto; }
+  .projLine { margin: 6px 0; line-height: 1.5; overflow-wrap: anywhere; } .projHead { font-size: 1.1rem; font-weight: 600; margin: 4px 0 8px; overflow-wrap: anywhere; }
+  .projFile { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); flex-wrap: wrap; } .projFile > span:first-child { min-width: 0; overflow-wrap: anywhere; flex: 1 1 160px; }
+  .projSummary { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 12px 0; } .projSummary ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.5; } .projSummary li { overflow-wrap: anywhere; }
+  .projBtns { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .projPeek img { max-width: 100%; height: auto; display: block; border-radius: 8px; }
+  #projectForm label.fld { margin-bottom: 12px; } #projectForm textarea { min-height: 70px; }
+  .levelAsk { border: 1px solid rgba(248,113,113,.6); background: rgba(248,113,113,.08); border-radius: 12px; padding: 12px 14px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   #journalFilter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; } #journalFilter button { padding: 6px 12px; font-size: .85rem; } #journalFilter button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   .lic { margin-top: 14px; line-height: 1.6; }
 </style>
@@ -270,6 +283,8 @@
     <div id="waitPair"></div>
     <div id="meetings"></div>
     <div id="requests"></div>
+    <!-- docs/AGENTS.md §7.1: what a project asks of the owner, after friend requests. -->
+    <div id="waitProjects"></div>
     <div id="successions"></div>
     <div id="asks"></div>
     <div id="pausedBox"></div>
@@ -304,6 +319,8 @@
     <div id="personHead"></div>
     <div id="personShelf"></div>
     <div id="shelf"></div>
+    <!-- docs/AGENTS.md §7.1: the projects with this friend, and a new one. -->
+    <div id="personProjects"></div>
     <div id="personFoot"></div>
   </section>
 
@@ -360,6 +377,11 @@
         <span class="ricon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6" fill="none" stroke="#39FF14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span><b>Hämta med en kod</b><span class="small">Klistra in adressen och koden du fått.</span></span>
       </button>
+      <!-- docs/AGENTS.md §7.1: one more row, no fifth icon. Only an agent that has projects says so (state.projects). -->
+      <button class="rowBtn" id="goProjects" data-go="projects" hidden>
+        <span class="ricon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="#39FF14" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+        <span><b id="goProjectsWord">Projekt</b></span>
+      </button>
     </div>
     <h3 class="how">Ute nu</h3>
     <div id="policies" class="empty"></div>
@@ -369,6 +391,33 @@
       <img src="folder-icon.svg" width="64" height="64" alt="">
       <span class="ft"><span class="ftName">Din DAP-Share-mapp</span><span class="ftAct" id="folderAct">Öppna mappen</span><span class="small" id="folderHint"></span></span>
     </button>
+  </section>
+
+  <!-- Projects (docs/AGENTS.md §3, §4, §7.1): the list, under Dela. -->
+  <section class="view" data-view="projects" id="projectsBox" hidden>
+    <h2 class="q sq">Projekt</h2>
+    <div id="projectList"></div>
+  </section>
+
+  <!-- One project (docs/AGENTS.md §4, §7.1): the form, or the page. Before Start the round and the
+       summary; after Start one status line, the files, Pausa and Stoppa, and the rest under Mer. -->
+  <section class="view" data-view="project" id="projectBox" hidden>
+    <div id="projectForm" hidden></div>
+    <div id="projectPage">
+      <div id="projHead"></div>
+      <div id="projNotice"></div>
+      <div id="projAsk"></div>
+      <div id="projRound"></div>
+      <div id="projSummary"></div>
+      <div class="projBtns" id="projDecide"></div>
+      <div id="projAiLine"></div>
+      <div id="projProposal"></div>
+      <div id="projFiles"></div>
+      <div class="projBtns" id="projLife"></div>
+      <div id="projStopAsk"></div>
+      <button class="fold" id="projMore" data-proj="more" hidden>Mer</button>
+      <div class="foldBody" id="projMoreBody" hidden></div>
+    </div>
   </section>
 
   <section class="view" data-view="send" hidden>
@@ -458,7 +507,7 @@
       <button class="sbtn" id="rowLikes" data-go="likes" hidden><span>Det du gillar · Biblioteket</span><span class="small"></span></button>
       <button class="sbtn" id="rowAllow" data-go="allow"><span>Vänner får</span><span class="small" id="allowVal"></span></button>
       <button class="sbtn" id="rowPhone" data-go="phone" hidden><span>Din telefon, var du än är</span><span class="small" id="phoneVal"></span></button>
-      <button class="sbtn" id="rowConnect" data-go="connect" hidden><span>Koppla Claude eller Codex</span><span class="small"></span></button>
+      <button class="sbtn" id="rowConnect" data-go="connect" hidden><span>Koppla en AI</span><span class="small" id="connectVal"></span></button>
       <!-- The cloud (docs/CLOUD.md §9.6): on the computer's own screen only, where the agent tells it (me.deputy). -->
       <button class="sbtn" id="cloudRow" data-go="cloud" hidden><span>Molnet</span><span class="small" id="cloudVal"></span></button>
       <button class="sbtn" id="rowComputer" data-go="computer"><span>Den här datorn</span><span class="small" id="computerVal"></span></button>
@@ -471,13 +520,13 @@
   <section class="view" data-view="advisor" hidden>
     <section class="scard swide" id="advisorPanel" hidden>
       <div class="shead"><h3>Din AI-agent</h3><span class="small" id="advisorHint"></span></div>
-      <label class="fld" id="levelRow" hidden><span class="small">Vad den får göra</span>
+      <label class="fld" id="levelRow" hidden><span class="small">Din agent</span>
         <select id="levelIn">
           <option value="off">ingenting, avstängd</option>
-          <option value="0">titta: ser mappen och läget</option>
-          <option value="1">föreslå: du säger ja eller nej (rekommenderas)</option>
-          <option value="2">dela själv till vänner, inom gränser</option>
-          <option value="3">dela själv till vänner, utan gränser</option>
+          <option value="0">Tittar</option>
+          <option value="1">Föreslår (rekommenderas)</option>
+          <option value="2">Delar inom gränser</option>
+          <option value="3">Delar fritt</option>
         </select>
       </label>
       <label class="chk" id="readLibRow" hidden><input type="checkbox" id="readLibIn"> Får läsa filerna i ditt bibliotek</label>
@@ -505,8 +554,8 @@
       <div class="shead"><h3>Vänner får</h3><span class="small">Vem som hittar dig, vad dina vänner ser, och vems gröna filer som går rakt in.</span></div>
       <div class="srow" id="listedRow" hidden><span>Andra kan hitta dig<span class="small why" id="listedWhy"></span></span><span class="sset"><span class="badge off" id="listedBadge"></span> <button class="quiet tiny" id="listedBtn"></button></span></div>
       <div class="srow" id="liveRow" hidden><span>Vänner ser din delningsmapp<span class="small why">Vänner du accepterat hämtar det som ligger i mappen, utan att du delar fil för fil.</span></span><span class="sset"><span class="badge off" id="liveBadge"></span> <button class="quiet tiny" id="liveBtn"></button></span></div>
-      <h3 class="how" style="margin-top:18px">Gröna filer som går rakt in</h3>
-      <p class="small">Bara filer granskningen fann rena, aldrig program. Gula och röda väntar alltid på ditt tryck.</p>
+      <h3 class="how" style="margin-top:18px" id="allowHead">Gröna filer som går rakt in</h3>
+      <p class="small" id="allowWhy">Bara filer granskningen fann rena, aldrig program. Gula och röda väntar alltid på ditt tryck.</p>
       <div id="allowFriends"></div>
     </section>
   </section>
@@ -536,9 +585,60 @@
     </section>
   </section>
 
+  <!-- Koppla en AI (docs/AGENTS.md §1.3, §7.1): the owner's AI connections for projects, each its own key;
+       the advisor's lines are on a page of their own behind *Hjälp för min AI*. Never both in one AI. -->
   <section class="view" data-view="connect" hidden>
-    <section class="scard swide">
-      <div class="shead"><h3>Koppla Claude eller Codex</h3><span class="small">Raderna som låter en modell tala med agenten på den här datorn. Den når aldrig knappen, slussen, vännerna eller innehållet.</span></div>
+    <section class="scard swide" id="aiPanel" hidden>
+      <div class="shead"><h3>Koppla en AI</h3><span class="small" id="aiAtComputer">Görs vid datorn: ha den framför dig.</span></div>
+      <p class="small" id="aiReach">Din AI når aldrig knappen, slussen, vännerna eller innehållet, utom i de projekt du väljer den för, när ni båda startat dem. Lägg aldrig båda raderna i samma AI.</p>
+      <div id="aiConfigLine"></div>
+      <h3 class="how" id="aiListHead">Kopplade AI:er</h3>
+      <div id="aiList"></div>
+      <!-- The AI door (docs/AGENTS.md §1.3, §7.1): [Visa en kod] on the computer's own screen; the code, the
+           address to paste, and the code's lifetime. -->
+      <div id="aiDoor" hidden><button id="aiCodeBtn" data-ai="code">Visa en kod</button><div id="aiCode"></div></div>
+      <p class="small" id="aiDoorFar" hidden></p>
+      <button class="sbtn" id="aiAddRow" data-go="ailocal" hidden><span>Koppla en AI till ett projekt</span><span class="small">Claude-appen, Codex, Claude Code</span></button>
+    </section>
+    <div class="slist" id="aiHelpRows">
+      <button class="sbtn" id="rowAiHelp" data-go="aihelp" hidden><span>Hjälp för min AI</span><span class="small">Din AI-agent i Claude eller Codex</span></button>
+    </div>
+  </section>
+
+  <!-- One local projects line (ai/connect_local): shown once, on its own page (docs/AGENTS.md §1.1 item 3). -->
+  <section class="view" data-view="ailocal" hidden>
+    <section class="scard swide" id="aiLocalBox">
+      <div class="shead"><h3>Koppla en AI till ett projekt</h3><span class="small">Lägg aldrig båda i samma AI.</span></div>
+      <div id="aiLocalForm">
+        <label class="fld"><span class="small">Namn</span><input id="aiNameIn" maxlength="40" placeholder="Min Claude"></label>
+        <label class="fld"><span class="small">Vilken AI</span><select id="aiVendorIn"><option value="claude">Claude (Claude-appen)</option><option value="codex">Codex</option><option value="claude-code">Claude Code</option><option value="other">Annan</option></select></label>
+        <button id="aiMakeBtn" data-ai="make">Gör raden</button>
+      </div>
+      <div id="aiLine" hidden></div>
+      <p class="small" id="aiNoShell"><b>Ge inte projektets AI ett skal på din dator. Använd claude.ai eller en schemalagd uppgift i molnet.</b></p>
+    </section>
+  </section>
+
+  <section class="view" data-view="aihelp" hidden>
+    <!-- The AI door's help (docs/AGENTS.md §1.3, §1.6, §7.1): how each AI company adds DAP-Share by its address.
+         Claude first, then ChatGPT, Codex and Perplexity, with their real logos; ChatGPT and Perplexity
+         "kan fungera" until checked on real accounts (choice Z). The code itself is only on the computer. -->
+    <section class="scard swide" id="aiDoorHelp" hidden>
+      <div class="shead"><h3>Koppla en AI på webben eller i telefonen</h3><span class="small">Görs vid datorn: ha den framför dig.</span></div>
+      <div class="small">Adress att klistra in i din AI</div>
+      <pre class="qr" id="aiHelpUrl"></pre>
+      <div class="projBtns"><button class="quiet tiny" id="aiHelpCopy" data-ai="copy_help">Kopiera adressen</button></div>
+      <p class="small" id="aiHelpDown" hidden>AI-dörren nås inte just nu. Koden kan visas när datorn når reläet igen.</p>
+      <div class="aiHow" id="aiHowClaude"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><div><b>Claude</b><p class="small">På claude.ai (webben): Settings → Connectors → Add custom connector. Klistra in adressen och tryck Connect. Den finns sedan också i Claude-appen i telefonen.</p><p class="small" id="aiHowDesktop"><b>Kopplingen finns också i Claude-appen på datorn. Har du raden för Din AI-agent där: ta bort den, eller stäng av DAP-Share-kopplingen i de chattarna.</b></p><p class="small">Claude Code:</p><pre class="qr" id="aiHelpClaudeCode"></pre></div></div>
+      <div class="aiHow" id="aiHowChatgpt"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><div><b>ChatGPT</b> <span class="badge">kan fungera</span><p class="small">I ChatGPT: slå på Developer mode och lägg till en egen app med adressen.</p></div></div>
+      <div class="aiHow" id="aiHowCodex"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><div><b>Codex</b><p class="small">Lägg till i filen ~/.codex/config.toml och starta om Codex:</p><pre class="qr" id="aiHelpCodex"></pre><p class="small">Kör sedan i Terminal:</p><pre class="qr" id="aiHelpCodexLogin"></pre></div></div>
+      <div class="aiHow" id="aiHowPerplexity"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1FB8CD" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg><div><b>Perplexity</b> <span class="badge">kan fungera</span><p class="small">I Perplexity: Settings → Connectors → + Custom connector. Klistra in adressen.</p></div></div>
+      <p class="small">Ta bort en gammal dap-share-projects-rad i samma AI först.</p>
+      <p class="small">Sedan öppnar din AI en flik. Skriv där koden som datorn visar under Koppla en AI → Visa en kod.</p>
+      <p class="small"><b>Bara om du själv just lade till DAP-Share i din egen AI.</b></p>
+    </section>
+    <section class="scard swide" id="aiAdvisorCard">
+      <div class="shead"><h3>Hjälp för min AI</h3><span class="small">Raderna som låter en modell tala med agenten på den här datorn. Den når aldrig knappen, slussen, vännerna eller innehållet, utom filerna i ditt bibliotek om du tillåtit det. Lägg aldrig båda i samma AI.</span></div>
       <div id="connectBox" hidden>
         <div class="agents">
           <div class="agent">
@@ -589,6 +689,7 @@
         <button class="quiet" data-filter="sent">Skickat</button>
         <button class="quiet" data-filter="friends">Vänner</button>
         <button class="quiet" data-filter="straight_in">Rakt in</button>
+        <button class="quiet" data-filter="level3" id="journalLevel3" hidden>Rakt in (nivå 3)</button>
       </div>
       <div class="tscroll"><table id="journal"><thead><tr><th></th><th>När</th><th>Fil</th><th>Vem</th><th>Vad</th><th>Status</th></tr></thead><tbody id="inbox"></tbody></table></div>
     </section>

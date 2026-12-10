@@ -236,6 +236,8 @@ export function memoryContacts({ data = null, save = () => {}, now = () => Date.
       const same = isObject(was) && (was.public_key || null) === (publicKey || null);
       d.friends[id] = { display_name: cleanName(displayName, 64, id), public_key: publicKey || null, receive_without_button: same ? was.receive_without_button === true : true, added_at: same && was.added_at ? was.added_at : iso(now()) };
       if (same && was.paused !== undefined) d.friends[id].paused = was.paused;
+      // The level kept for the same key; a new friend is 2 (docs/AGENTS.md §2.5).
+      d.friends[id].level = same && (was.level === 1 || was.level === 2 || was.level === 3) ? was.level : d.friends[id].receive_without_button ? 2 : 1;
       delete d.requests[id];
       d.asked = d.asked.filter((x) => x !== id);
       delete d.asked_names[id];
@@ -842,7 +844,7 @@ export function createAgent({ identity, name, contacts, cards = null, shares = (
    * length, then exactly that many bytes, then the SHA-256 checked; only then is it handed to the
    * airlock (`onReceived`). Gives { item_id, status, reason?, ... } as the agents do.
    */
-  async function fetchOne(session, offered, self = null, ctl = null) {
+  async function fetchOne(session, offered, self = null, ctl = null, pressed = false) {
     const item = {};
     for (const k of ["id", "title", "kind", "filename", "size_bytes", "sha256", "summary"]) if (k in offered) item[k] = offered[k];
     const peerId = session.peer.dap_id;
@@ -893,7 +895,8 @@ export function createAgent({ identity, name, contacts, cards = null, shares = (
     }
     if (ctl && ctl.ended) return failed("stoppad");
     try {
-      const r = await onReceived({ peer: Object.assign({}, session.peer), item, bytes, session: Object.assign({}, session) });
+      // `pressed`: the owner chose it (Hämta); a limit then never pauses the friend (honest-M1).
+      const r = await onReceived({ peer: Object.assign({}, session.peer), item, bytes, session: Object.assign({}, session), pressed });
       if (isObject(r) && r.skipped) return { item_id: item.id, status: "skipped", reason: String(r.why || "airlock") };
       tell({ event: "received", from: peerId, item_id: item.id });
       return Object.assign({ item_id: item.id, status: "received" }, isObject(r) ? r : {});
@@ -928,7 +931,7 @@ export function createAgent({ identity, name, contacts, cards = null, shares = (
         results.push(shelf.done[id]);
         continue;
       }
-      const r = await fetchOne(session, offered);
+      const r = await fetchOne(session, offered, null, null, true);
       if (r.status === "failed") {
         // Its one-time capability may be spent: the next *Hämta* looks again (the friend's agent, or their deputy when it is gone).
         shelf.items = shelf.items.filter((i) => i.id !== id);

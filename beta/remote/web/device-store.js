@@ -305,7 +305,7 @@ export function openDeviceStore({ indexedDB: idb = typeof indexedDB !== "undefin
     async wipe(keep = []) {
       for (const k of await recordKeys()) if (keep.indexOf(k) === -1 && k !== "bytes_in") await deleteRecord(k);
       await viaBytes(async (b) => {
-        for (const prefix of ["sealing/", "held/", "serving/", "fetching/", "leaving/"]) for (const n of await b.list(prefix)) await b.remove(n);
+        for (const prefix of ["sealing/", "held/", "serving/", "fetching/", "leaving/", "project/"]) for (const n of await b.list(prefix)) await b.remove(n);
       });
     },
   };

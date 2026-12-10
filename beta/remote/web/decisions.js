@@ -19,11 +19,19 @@
  *                                                  { yes, waiting, answered, take, refused, requests, seen }
  *                                                  (part 3b-4, §11.12, 1.5 and 1.8: `waiting_requests`)
  *
+ * Build step 5 (docs/AGENTS.md §4.5, THE TABLE OF STEP 5 in §3.4): the project decisions
+ * (`project-pause`, `-stop`, `-decline` narrow and act at once; `-resume`, `-start`, `-extend`,
+ * `-round`, `-change-answer` widen and wait for the owner key's turn) and `ai-remove` (narrow), and,
+ * for a state that has a `projects` list, `projects` and `ai_removed` in effectiveState's answer.
+ *
  * The time function is handed in (src/share/seal.js's or src/share/web/seal.js's), so this module
- * imports nothing and runs in the page and in Node alike. It is in /remote/
+ * imports only ./levels.js and ./grants.js (whose imports import nothing) and runs in the page and in Node alike. It is in /remote/
  * (scripts/build-remote.py) since step 3a-5, for the page as a device. No lookbehind and no RegExp flag
  * an older WebKit lacks (§10.10's port rules).
  */
+
+import { friendLevel } from "./levels.js";
+import { PROJECT_DAYS, PROJECT_FINAL, PROJECT_ROW_MEMBERS, stateProjects } from "./grants.js";
 
 export const DECISION_MAX = 16384;
 export const DECISION_ITEMS = 40;
@@ -43,6 +51,10 @@ export const DECISION_KINDS = Object.freeze({
   unblock: ["wide", ["dap_id"]],
   remove: ["narrow", ["dap_id"]],
   "standing-off": ["narrow", ["dap_id", "paused"]],
+  // Levels per friend (docs/AGENTS.md §2.5): a friend's level lowered to 1 or 2, by any device, at
+  // once. No `level-up`: raising is the owner key's alone (§2.6). `standing-off` is read as a
+  // `level-down` to 1 that also carries the pause mark.
+  "level-down": ["narrow", ["dap_id", "level"]],
   unask: ["narrow", ["dap_id"]],
   ask: ["wide", ["dap_id", "display_name"]],
   // From part 3b-4 (§11.12, 1.6): the owner's yes to a request, and a no.
@@ -54,7 +66,20 @@ export const DECISION_KINDS = Object.freeze({
   "let-in": ["wide", ["slot", "note", "colour"]],
   discard: ["narrow", ["slot", "note"]],
   shut: ["record", ["key"]],
+  // Projects through the cloud (docs/AGENTS.md §4.5, build step 5). `id` is the project's local id.
+  "project-pause": ["narrow", ["id"]],
+  "project-stop": ["narrow", ["id"]],
+  "project-decline": ["narrow", ["id"]],
+  "project-resume": ["wide", ["id"]],
+  "project-start": ["wide", ["id", "round", "round_hash"]],
+  "project-extend": ["wide", ["id", "deadline"]],
+  "project-round": ["wide", ["id", "round", "round_hash", "blob"]],
+  "project-change-answer": ["wide", ["id", "change_hash", "yes"]],
+  "ai-remove": ["narrow", ["conn"]],
 });
+export const PROJECT_DECISIONS = Object.freeze(Object.keys(DECISION_KINDS).filter((k) => k.startsWith("project-")));
+const isProjectKind = (kind) => PROJECT_DECISIONS.includes(kind) || kind === "ai-remove";
+const DAY_MS = 24 * 3600 * 1000;
 
 const RE_HEX16 = /^[0-9a-f]{16}$/;
 const RE_HEX32 = /^[0-9a-f]{32}$/;
@@ -115,6 +140,7 @@ export function readDecision(d, { parseTime }) {
     const p = d.paused;
     if (p !== null && !(isObject(p) && Object.keys(p).length === 2 && own(p, "colour") && own(p, "at") && (p.colour === "red" || p.colour === "yellow") && timeOk(p.at, parseTime))) return null;
   }
+  if (kind === "level-down" && d.level !== 1 && d.level !== 2) return null;
   if (kind === "ask" || kind === "accept") {
     if (typeof d.display_name !== "string" || codePoints(d.display_name) < 1 || codePoints(d.display_name) > DECISION_NAME_CHARS) return null;
   }
@@ -138,6 +164,13 @@ export function readDecision(d, { parseTime }) {
     if (kind === "let-in" && d.colour !== "green" && d.colour !== "yellow") return null;
   }
   if (kind === "shut" && !isHex64(d.key)) return null;
+  if (kind === "project-start" || kind === "project-round") {
+    const round = whole(d.round);
+    if (round === null || round < 1 || !isHex64(d.round_hash) || (kind === "project-round" && !isHex64(d.blob))) return null;
+  }
+  if (kind === "project-extend" && !timeOk(d.deadline, parseTime)) return null;
+  if (kind === "project-change-answer" && (!isHex64(d.change_hash) || typeof d.yes !== "boolean")) return null;
+  if (kind === "ai-remove" && !(typeof d.conn === "string" && RE_HEX16.test(d.conn))) return null;
   if (decisionBytes(d) > DECISION_MAX) return null;
   return d;
 }
@@ -145,6 +178,8 @@ export function readDecision(d, { parseTime }) {
 export function decisionSubject(d) {
   if (d.kind === "let-in" || d.kind === "discard") return `note:${d.note}`;
   if (d.kind === "share" || d.kind === "stop-share" || d.kind === "stop-share-for") return `share:${d.id}`;
+  if (PROJECT_DECISIONS.includes(d.kind)) return `project:${d.id}`;
+  if (d.kind === "ai-remove") return `ai:${d.conn}`;
   if (own(d, "dap_id")) return `friend:${d.dap_id}`;
   return null;
 }
@@ -221,14 +256,126 @@ function working(state, parseTime) {
     // Part 3b-4 (§11.12, 1.5, 1.8): the owner key's noes, and the requests that wait for its answer.
     declined: Array.isArray(s.declined) ? s.declined.filter(isDapId) : [],
     requests: stateRequests(s.requests, parseTime),
+    // Build step 5 (docs/AGENTS.md §3.4): the state's projects, and the AI connections a device took away.
+    projects: stateProjects(s.projects, { parseTime }),
+    ai_removed: [],
   };
+}
+
+/** A friend's level as a state list's entry holds it (docs/AGENTS.md §2.5; dap_cloud.state_level). */
+export const stateLevel = (f) => friendLevel(f);
+
+/**
+ * A state list's friend entry with its level lowered to `level` (never raised), the pause mark kept,
+ * and `receive_without_button` written beside it as the computer writes it: level 2 or 3 and not
+ * paused (dap_cloud.state_level_down).
+ */
+export function stateLevelDown(f, level) {
+  const lv = Math.min(friendLevel(f), level);
+  const paused = isObject(f.paused) ? f.paused : null;
+  return { ...f, level: lv, paused, receive_without_button: lv >= 2 && paused === null };
 }
 
 const sameTo = (to, who) => Array.isArray(to) && to.length === 1 && to[0] === who;
 const addSorted = (list, x) => (list.includes(x) ? list : [...list, x].sort(cmp));
 
-function apply(eff, d) {
+/** A friend blocked or removed: every project with them is stopped on this side (docs/AGENTS.md §4.1). */
+function stopProjectsOf(eff, who) {
+  for (const [lid, r] of eff.projects) if (r.friend === who && !PROJECT_FINAL.includes(r.state)) eff.projects.set(lid, { ...r, state: "stopped", keep: null });
+}
+
+/** A project decision applied to the working copy's `projects` (dap_cloud._project_apply). */
+function projectApply(eff, d, parseTime) {
+  if (projectAlready(eff, d, parseTime) !== false) return; // only a change that fits the row now: a narrowing position acts at once, but never on a row it does not fit
+  if (d.kind === "ai-remove") {
+    eff.ai_removed = addSorted(eff.ai_removed, d.conn);
+    return;
+  }
+  let r = eff.projects.get(d.id);
+  if (d.kind === "project-round") {
+    if (r === undefined) {
+      // A new project from a device: who it is with is in the sealed round, which the computer opens.
+      r = Object.fromEntries(PROJECT_ROW_MEMBERS.map((k) => [k, null]));
+      Object.assign(r, { id: d.id, serial: 0 });
+    }
+    eff.projects.set(d.id, { ...r, state: "sent", round: d.round, round_hash: d.round_hash, round_from: "me" });
+    return;
+  }
+  if (r === undefined) return;
+  switch (d.kind) {
+    case "project-pause":
+      r = { ...r, state: "paused", paused_by: "me" };
+      break;
+    case "project-stop":
+      r = { ...r, state: "stopped", keep: null };
+      break;
+    case "project-decline":
+      r = { ...r, state: "declined", keep: null };
+      break;
+    case "project-resume":
+      r = { ...r, state: "started", paused_by: null };
+      break;
+    case "project-start":
+      r = { ...r, state: "starting", start: d.round_hash };
+      break;
+    case "project-extend":
+      r = { ...r, deadline: d.deadline, state: r.state === "done" || r.state === "ended" ? "started" : r.state };
+      break;
+    case "project-change-answer":
+      r = { ...r, change: null, agreed: d.yes ? d.change_hash : r.agreed };
+      break;
+  }
+  eff.projects.set(d.id, r);
+}
+
+/** already() for the project kinds and ai-remove (dap_cloud._project_already). */
+function projectAlready(eff, d, parseTime) {
+  if (d.kind === "ai-remove") return eff.ai_removed.includes(d.conn);
+  const r = eff.projects.get(d.id);
+  if (d.kind === "project-round") {
+    if (r === undefined) return false;
+    if (r.state !== "sent" || r.round === null) return "gone";
+    if (r.round_from === "friend") return d.round === r.round + 1 ? false : "gone";
+    if (d.round !== r.round) return "gone";
+    return r.round_hash === d.round_hash; // the same round again is done; another hash replaces it (*Ändra*)
+  }
+  if (r === undefined) return "gone";
+  const st = r.state;
+  const after = ["started", "paused", "done", "ended"];
+  switch (d.kind) {
+    case "project-pause":
+      return st === "paused" ? true : st === "started" ? false : "gone";
+    case "project-stop":
+      return PROJECT_FINAL.includes(st) ? true : ["starting", ...after].includes(st) ? false : "gone";
+    case "project-decline":
+      return PROJECT_FINAL.includes(st) ? true : st === "sent" || st === "starting" ? false : "gone";
+    case "project-resume":
+      return st === "started" ? true : st === "paused" && r.paused_by === "me" ? false : "gone";
+    case "project-start":
+      if (["starting", ...after].includes(st) && r.start === d.round_hash) return true;
+      return st === "sent" && r.round_from === "friend" && r.round === d.round && r.round_hash === d.round_hash ? false : "gone";
+    case "project-extend": {
+      if (!after.includes(st)) return "gone";
+      const old = parseTime(r.deadline);
+      const neu = parseTime(d.deadline);
+      if (neu <= old) return true;
+      return neu > old + PROJECT_DAYS * DAY_MS ? "gone" : false;
+    }
+    case "project-change-answer":
+      if (r.change === d.change_hash && after.includes(st)) return false;
+      if (r.agreed === d.change_hash) return d.yes ? true : "gone";
+      return d.yes ? "gone" : true;
+  }
+  return false;
+}
+
+function apply(eff, d, parseTime) {
   const who = d.dap_id;
+  if (isProjectKind(d.kind)) {
+    projectApply(eff, d, parseTime);
+    return;
+  }
+  if (d.kind === "block" || d.kind === "remove") stopProjectsOf(eff, who);
   switch (d.kind) {
     case "block":
       delete eff.friends[who];
@@ -243,7 +390,13 @@ function apply(eff, d) {
       delete eff.friends[who];
       break;
     case "standing-off":
+      // Read as a `level-down` to 1 with the pause mark (docs/AGENTS.md §2.5): the standing yes off
+      // is level 1 by friendLevel (or paused, which letIn reads as 1), so no member is added and the
+      // cases written before levels stay as they were.
       if (isObject(eff.friends[who])) eff.friends[who] = { ...eff.friends[who], receive_without_button: false, paused: d.paused };
+      break;
+    case "level-down":
+      if (isObject(eff.friends[who])) eff.friends[who] = stateLevelDown(eff.friends[who], d.level);
       break;
     case "unask":
       delete eff.asked[who];
@@ -253,7 +406,7 @@ function apply(eff, d) {
       break;
     case "accept":
       // §11.12, 1.6: done as `friends`, with the standing yes on as today's accept.
-      eff.friends[who] = { public_key: d.key, display_name: d.display_name, receive_without_button: true, paused: null };
+      eff.friends[who] = { public_key: d.key, display_name: d.display_name, receive_without_button: true, paused: null }; // level 2 by friendLevel
       delete eff.asked[who];
       eff.requests.delete(who);
       break;
@@ -282,7 +435,8 @@ function apply(eff, d) {
   }
 }
 
-function already(eff, d) {
+function already(eff, d, parseTime) {
+  if (isProjectKind(d.kind)) return projectAlready(eff, d, parseTime);
   const who = d.dap_id;
   const share = own(d, "id") ? eff.shares.find((s) => s.id === d.id) ?? null : null;
   switch (d.kind) {
@@ -298,6 +452,9 @@ function already(eff, d) {
       return share === null || !sameTo(share.to, who);
     case "standing-off":
       return own(eff.friends, who) ? false : "gone";
+    case "level-down":
+      // Only lower than the friend's level now (docs/AGENTS.md §2.5): at or below it already is done.
+      return own(eff.friends, who) ? friendLevel(eff.friends[who]) <= d.level : "gone";
     case "unblock":
       return eff.blocked.includes(who) ? false : "gone";
     case "ask":
@@ -341,7 +498,12 @@ function positionsOf(rows, card, shut, floor, parseTime) {
 
 export function effectiveState(state, documents, shut, card, { parseTime }) {
   const { eff, waiting, pending } = effective(state, documents, shut, card, parseTime);
-  return { friends: eff.friends, blocked: eff.blocked, asked: eff.asked, shares: eff.shares, discarded: eff.discarded, let_in: eff.let_in, waiting, pending };
+  const out = { friends: eff.friends, blocked: eff.blocked, asked: eff.asked, shares: eff.shares, discarded: eff.discarded, let_in: eff.let_in, waiting, pending };
+  // A state written since build step 5 (one with a `projects` list) also gives its project rows,
+  // every narrowing project decision and every block and remove done, and the AI connections a
+  // device took away; a state without one gives neither, as before (dap_cloud.effective_state).
+  if (isObject(state) && Array.isArray(state.projects)) Object.assign(out, { projects: [...eff.projects.values()], ai_removed: eff.ai_removed });
+  return out;
 }
 
 function effective(state, documents, shut, card, parseTime) {
@@ -358,11 +520,11 @@ function effective(state, documents, shut, card, parseTime) {
   for (const subject of [...positions.keys()].sort(cmp)) {
     const pos = positions.get(subject);
     const narrow = pos.filter(([, d]) => way(d) === "narrow");
-    for (const [, d] of narrow) apply(eff, d);
+    for (const [, d] of narrow) apply(eff, d, parseTime);
     for (const [k, d] of pos) {
       if (way(d) !== "wide") continue;
       if (narrow.length) waiting.push({ by: k, n: d.n, kind: d.kind, why: "conflict" });
-      else if (d.kind === "share" || d.kind === "let-in") apply(eff, d);
+      else if (d.kind === "share" || d.kind === "let-in") apply(eff, d, parseTime);
       else waiting.push({ by: k, n: d.n, kind: d.kind, why: "computer" });
     }
   }
@@ -410,12 +572,12 @@ export function decisionPlan(state, documents, shut, card, stateSerial, subjects
   };
   for (const [row, r] of narrowFirst) {
     if (!own(row, "do")) {
-      const got = already(eff, r);
+      const got = already(eff, r, parseTime);
       if (got === "gone") row.do = "gone";
       else if (got) row.do = "done";
       else {
         row.do = "do";
-        apply(eff, r);
+        apply(eff, r, parseTime);
         did(decisionSubject(r), row.by, r.kind);
       }
     }
@@ -426,7 +588,7 @@ export function decisionPlan(state, documents, shut, card, stateSerial, subjects
     const pos = positions.get(subject) ?? [];
     const mine = pos.filter(([k]) => k === row.by).map(([, d]) => d);
     const others = pos.filter(([k]) => k !== row.by).map(([, d]) => d);
-    const got = already(eff, r);
+    const got = already(eff, r, parseTime);
     const was = own(subj, subject) ? subj[subject] : [0, null, null];
     const stale = was[0] > r.basis && was[1] !== row.by;
     const nowBy = [...(turn.get(subject) ?? new Map())].filter(([k]) => k !== row.by).map(([, kind]) => kind);
@@ -442,7 +604,7 @@ export function decisionPlan(state, documents, shut, card, stateSerial, subjects
     else if (got) row.do = "done";
     else {
       row.do = "do";
-      apply(eff, r);
+      apply(eff, r, parseTime);
       did(subject, row.by, r.kind);
     }
     out.push(row);

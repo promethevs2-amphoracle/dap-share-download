@@ -646,7 +646,7 @@ export async function openOwner({ storage, door, service = null, web = null, Web
     lastCarry = now();
     const old = createDevice({ storage: cs, identity, owner: { dap_id: of.dap_id, public_key: of.public_key }, door, WebSocketImpl, openLink, now, limits: lower, role: "device", airlock: airlock || undefined });
     try {
-      const got = await old.carryInbox((x) => core.takeFetched(x));
+      const got = await old.carryInbox((x) => core.takeFetched(Object.assign({}, x, { pushed: false })));  // carried, not pushed: never a pause
       if (rec.refused) await storage.put("carry", { refused: 0, done: false });
       return got;
     } catch (e) {

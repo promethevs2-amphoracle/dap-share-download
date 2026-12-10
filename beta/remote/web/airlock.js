@@ -27,6 +27,9 @@
  *   decideColour(findings, verdict)                    the colour, decided closed
  *   cleanName(value, limit, fallback)                  dap_remote.clean_name
  *   sniff(bytes, filename)        { kinds: [...], executable, label }   dap_share.sniff
+ *   nameExt(filename)             the extension a name promises          dap_share.name_ext
+ *   programName(filename)         a name that promises to run things     dap_share.program_name
+ *   programByNameOnly(result, bytes)  a program only by its name            dap_share.program_by_name_only
  *   create(env)                   the engine for another global environment (tests), or null
  *
  * Port rules (§10.10): every pattern is the string of dap_share.py, a RegExp with the flag u and
@@ -38,7 +41,7 @@
  * a device.
  */
 
-export const AIRLOCK_RULES = 3;
+export const AIRLOCK_RULES = 4;
 export const FINDING_CODES = Object.freeze(["sha256", "size", "program", "kind"]);
 export const NOTE_CODES = Object.freeze(["ai", "hidden", "links", "summary", "no-text", "text", "error"]);
 
@@ -62,9 +65,25 @@ const TAG_FLAG = "\u{1f3f4}";
 const TAG_CANCEL = 0xe007f;
 
 const KINDS = ["DOCUMENT", "IMAGE", "VIDEO", "AUDIO", "ARCHIVE", "CONTACT_CARD", "LINK"];
-const EXECUTABLE_EXT = ["exe", "dll", "com", "scr", "msi", "bat", "cmd", "ps1", "vbs", "vbe", "wsf", "js", "jse", "sh", "bash", "zsh", "command", "app", "dmg", "pkg", "deb", "rpm", "apk", "jar", "run", "bin", "elf", "hta", "lnk", "reg", "py",
+// The names that were programs before AIRLOCK_RULES 4 (PROGRAMS_BEFORE_4 in dap_share.py): such a file pauses the standing yes whatever its bytes.
+const PROGRAMS_BEFORE_4 = ["exe", "dll", "com", "scr", "msi", "bat", "cmd", "ps1", "vbs", "vbe", "wsf", "js", "jse", "sh", "bash", "zsh", "command", "app", "dmg", "pkg", "deb", "rpm", "apk", "jar", "run", "bin", "elf", "hta", "lnk", "reg", "py",
   "tool", "terminal", "scpt", "applescript", "workflow", "fileloc", "webloc", "inetloc", "csh", "ksh", "fish", "pl", "rb", "php", "mobileconfig"];
-const OFFICE_EXT = ["docx", "xlsx", "pptx", "docm", "xlsm", "pptm", "odt", "ods", "odp", "epub"];
+const EXECUTABLE_EXT = PROGRAMS_BEFORE_4.concat([
+  // AIRLOCK_RULES 4: what a double-click on a Mac, Windows or Linux sets off (each group's reason: EXECUTABLE_EXT in dap_share.py)
+  "shortcut", "action", "scptd", "prefpane", "saver", "osax", "mpkg", "plugin", "bundle", "kext", "qlgenerator", "mdimporter", "webarchive", "afploc", "ftploc", "mailloc", "newsloc", "atloc", "url", "website", "rdp", "desktop", "jnlp", "docm", "dotm", "xlsm", "xltm", "xlam", "pptm", "potm", "ppsm", "ppam", "sldm", "xlsb", "xll", "xla", "xlm", "ppa", "slk", "iqy", "accdb", "accde", "mdb", "mde", "ade", "adp", "mda", "msc", "cpl", "gadget", "inf", "scf", "pif", "application", "appref-ms", "msp", "msu", "msix", "msixbundle", "appx", "appxbundle", "appinstaller", "diagcab", "chm", "settingcontent-ms", "library-ms", "searchconnector-ms", "ps1xml", "psm1", "psd1", "ws", "wsh", "wsc", "sct", "vb", "pyw", "pyz", "pyzw", "pyc", "pyo", "iso", "img", "vhd", "vhdx", "sparseimage",
+  // AIRLOCK_RULES 4, after its review (each group's reason: EXECUTABLE_EXT in dap_share.py)
+  "wiz", "pub", "vsd", "vsdm", "vstm", "vssm", "theme", "themepack", "deskthemepack", "one", "onepkg", "dqy", "oqy", "rqy", "vsto", "wsb", "xbap", "ins", "isp", "its", "mst", "vsmacros", "cdr", "smi", "dmgpart",
+  // AIRLOCK_RULES 4, the rarer names (each group's reason: EXECUTABLE_EXT in dap_share.py)
+  "mjs", "cjs", "lua", "tcl", "configprofile", "mobileprovision", "provisionprofile", "automator", "wflow", "appex", "xpc", "framework", "systemextension", "service", "mailbundle", "dylib", "so", "crx", "xpi", "safariextz", "appimage", "snap", "flatpak", "flatpakref", "flatpakrepo", "msh", "msh1", "msh2", "mshxml", "msh1xml", "msh2xml", "ps2", "psc1", "psc2", "ocx", "sys", "drv", "hlp", "job", "shb", "shs", "xnk", "ipa", "xapk", "apks", "aab", "class", "vsix", "ahk", "au3"]);
+const OFFICE_EXT = ["docx", "xlsx", "pptx", "odt", "ods", "odp", "epub"];
+// AIRLOCK_RULES 4: MACRO_OFFICE_EXT, BUNDLE_EXT, OLE_SIGNATURE, ZIP_NAME_MAX, ZIP_TYPES_MAX in dap_share.py
+const MACRO_OFFICE_EXT = ["docm", "dotm", "xlsm", "xltm", "xlam", "pptm", "potm", "ppsm", "ppam", "sldm", "xlsb"];
+const BUNDLE_EXT = ["app", "prefpane", "action", "saver", "plugin", "bundle", "kext", "workflow", "scptd", "qlgenerator", "mdimporter", "osax", "appex", "xpc", "framework", "systemextension", "service", "mailbundle"];
+const OLE_SIGNATURE = [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1];
+const OLE_LABEL = "Office-fil i gammalt format (kan ha makron)";
+const MACRO_LABEL = "Office-dokument med makron";
+const ZIP_NAME_MAX = 1024;
+const ZIP_TYPES_MAX = 1 << 20;
 const JS_TRIM_LATIN1 = " \t\n\x0b\x0c\r\xa0";
 const BINARY_SIGNATURES = [
   [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
@@ -197,6 +216,48 @@ function foldTable(spec) {
 }
 const FOLD_ASCII_MAP = foldTable(FOLD_ASCII);
 const FOLD_ASCII_CLASS = "[" + Array.from(FOLD_ASCII_MAP.keys(), (c) => "\\u{" + c.toString(16) + "}").join("") + "]";
+
+const isAscii = (s) => {
+  for (let i = 0; i < s.length; i++) if (s.charCodeAt(i) > 0x7f) return false;
+  return true;
+};
+const asciiLower = (s) => {
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    out += c >= 0x41 && c <= 0x5a ? String.fromCharCode(c + 32) : s[i];
+  }
+  return out;
+};
+const trimDotsSpaces = (s) => {
+  let b = s.length;
+  while (b > 0 && (s[b - 1] === "." || s[b - 1] === " ")) b--;
+  return s.slice(0, b);
+};
+const afterDot = (s) => (s.indexOf(".") === -1 ? null : s.slice(s.lastIndexOf(".") + 1));
+
+/**
+ * The extension a name promises (name_ext in dap_share.py, AIRLOCK_RULES 4): after the last dot,
+ * once dots and spaces at the end are taken off; one that is not ASCII is read through FOLD_ASCII,
+ * NFKC and CASE_FOLD, and is that ASCII extension when the reading is ASCII. In small ASCII letters.
+ */
+export function nameExt(filename) {
+  let e = afterDot(trimDotsSpaces(String(filename)));
+  if (e === null) return "";
+  if (isAscii(e)) return asciiLower(e);
+  e = Array.from(e, (c) => (FOLD_ASCII_MAP.has(c.codePointAt(0)) ? FOLD_ASCII_MAP.get(c.codePointAt(0)) : c)).join("");
+  if (typeof e.normalize === "function") e = e.normalize("NFKC");
+  for (const pair of CASE_FOLD) e = e.split(pair[0]).join(pair[1]);
+  e = trimDotsSpaces(e);
+  const last = afterDot(e);
+  if (last !== null) e = last;
+  return isAscii(e) ? asciiLower(e) : e;
+}
+
+/** True when a file name promises to run things (program_name in dap_share.py). */
+export function programName(filename) {
+  return typeof filename === "string" && EXECUTABLE_EXT.indexOf(nameExt(filename)) !== -1;
+}
 
 const isHigh = (u) => u >= 0xd800 && u <= 0xdbff;
 const isLow = (u) => u >= 0xdc00 && u <= 0xdfff;
@@ -347,15 +408,86 @@ function build(env) {
 
   // ------------------------------------------------------------------------ sniff and check_rules
 
+  /** What a ZIP's entries say (zip_verdict in dap_share.py): a label when it is a program, else null. */
+  function zipVerdict(bytes, e) {
+    const u16 = (at) => bytes[at] | (bytes[at + 1] << 8);
+    const u32 = (at) => (bytes[at] | (bytes[at + 1] << 8) | (bytes[at + 2] << 16)) + bytes[at + 3] * 0x1000000;
+    const has = (b, word) => {
+      // `word` (small ASCII letters) in b, its ASCII letters read in either case (VBA in dap_share.py)
+      const w = Array.from(word, (c) => c.charCodeAt(0));
+      const leads = [w[0], w[0] - 32];
+      for (let k = 0; k < 2; k++) {
+        for (let at = b.indexOf(leads[k]); at !== -1 && at + w.length <= b.length; at = b.indexOf(leads[k], at + 1)) {
+          let j = 1;
+          while (j < w.length && (b[at + j] === w[j] || b[at + j] === w[j] - 32)) j++;
+          if (j === w.length) return true;
+        }
+      }
+      return false;
+    };
+    let macros = has(bytes, "vbaproject");
+    let odf = false;
+    let ooxml = false;
+    let odfCode = false;
+    let typesRead = false;
+    let first = null;
+    let firstBin = null;
+    const n = bytes.length;
+    const utf8 = fatal();
+    for (let at = bytes.indexOf(0x50); at !== -1 && at + 3 < n; at = bytes.indexOf(0x50, at + 1)) {
+      if (bytes[at + 1] !== 0x4b) continue;
+      const local = bytes[at + 2] === 3 && bytes[at + 3] === 4;
+      if (!local && !(bytes[at + 2] === 1 && bytes[at + 3] === 2)) continue;
+      const head = local ? 30 : 46;
+      if (at + head > n) continue;
+      const size = u16(at + (local ? 26 : 28));
+      if (size > ZIP_NAME_MAX || at + head + size > n) continue;
+      const raw = bytes.subarray(at + head, at + head + size);
+      let name;
+      try {
+        name = utf8.decode(raw);
+      } catch (err) {
+        name = latin1(raw);
+      }
+      name = name.split("\\").join("/");
+      if (name === "mimetype") odf = true;
+      if (name.indexOf("Basic/") === 0 || name.indexOf("Scripts/") === 0) odfCode = true;
+      if (name === "[Content_Types].xml") {
+        ooxml = true;
+        if (local && !typesRead) {
+          typesRead = true;
+          if (u16(at + 8) === 0) {
+            const start = at + head + size + u16(at + 28);
+            const body = bytes.subarray(start, start + Math.min(u32(at + 18), ZIP_TYPES_MAX));
+            if (has(body, "macroenabled")) macros = true;
+          }
+        }
+      }
+      const exts = name.split("/").filter((p) => p).map(nameExt);
+      for (let i = 0; first === null && i < exts.length - 1; i++) if (BUNDLE_EXT.indexOf(exts[i]) !== -1) first = [at, exts[i]];
+      const last = exts.length ? exts[exts.length - 1] : null;
+      if (last !== null && EXECUTABLE_EXT.indexOf(last) !== -1) {
+        if (last !== "bin") {
+          if (first === null) first = [at, last];
+        } else if (firstBin === null) firstBin = [at, "bin"];
+      }
+    }
+    if (macros || (odf && odfCode)) return MACRO_LABEL + (e && isAscii(e) ? " (." + e + ")" : "");
+    const found = [first, ooxml ? null : firstBin].filter((f) => f !== null).sort((a, b) => a[0] - b[0]);
+    return found.length ? "ZIP med ett program i (." + found[0][1] + ")" : null;
+  }
+
   function sniff(bytes, filename) {
     const name = filename || "";
-    const dot = name.lastIndexOf(".");
-    const ext = dot !== -1 ? name.slice(dot + 1).toLowerCase() : "";
+    const ext = nameExt(name);
     let kinds = [];
     let executable = false;
     let label = "okänt format";
     const any = (sigs) => sigs.some((s) => hasPrefix(bytes, s, 0));
-    if (ascii(bytes, "\x7fELF") || ascii(bytes, "MZ") || any([[0xfe, 0xed, 0xfa, 0xce], [0xfe, 0xed, 0xfa, 0xcf], [0xce, 0xfa, 0xed, 0xfe], [0xcf, 0xfa, 0xed, 0xfe], [0xca, 0xfe, 0xba, 0xbe]])) {
+    if (hasPrefix(bytes, OLE_SIGNATURE, 0)) {
+      executable = true;
+      label = OLE_LABEL;
+    } else if (ascii(bytes, "\x7fELF") || ascii(bytes, "MZ") || any([[0xfe, 0xed, 0xfa, 0xce], [0xfe, 0xed, 0xfa, 0xcf], [0xce, 0xfa, 0xed, 0xfe], [0xcf, 0xfa, 0xed, 0xfe], [0xca, 0xfe, 0xba, 0xbe]])) {
       executable = true;
       label = "ett program (binärt)";
     } else if (ascii(bytes, "#!")) {
@@ -377,6 +509,11 @@ function build(env) {
       [kinds, label] = [["ARCHIVE"], "ZIP"];
       if (OFFICE_EXT.indexOf(ext) !== -1) [kinds, label] = [["ARCHIVE", "DOCUMENT"], "Office/ODF-dokument (" + ext + ")"];
       if (ext === "jar" || ext === "apk" || ext === "xpi") [executable, label] = [true, "ett program (" + ext + ")"];
+      else if (MACRO_OFFICE_EXT.indexOf(ext) !== -1) [executable, label] = [true, MACRO_LABEL + " (." + ext + ")"];
+      else {
+        const inside = zipVerdict(bytes, ext);
+        if (inside !== null) [executable, label] = [true, inside];
+      }
     } else if (hasPrefix(bytes, BINARY_SIGNATURES[2], 0) || hasPrefix(bytes, BINARY_SIGNATURES[3], 0) || ascii(bytes, "Rar!") || hasPrefix(bytes, BINARY_SIGNATURES[4], 0) || ascii(bytes, "BZh") || ascii(bytes, "ustar", 257)) {
       [kinds, label] = [["ARCHIVE"], "arkiv"];
     } else if (bytes.subarray(0, SNIFF_BYTES).indexOf(0) === -1) {
@@ -1045,5 +1182,18 @@ export function sniff(bytes, filename) {
   return ENGINE.sniff(bytes, filename);
 }
 
+/**
+ * True when checkFile's word on a file says a program only because of its name (program_by_name_only
+ * in dap_share.py): the one finding is `program`, the name promises to run things, and the bytes
+ * without that name are a kind the airlock knows and no program. It waits at level 2 without
+ * pausing the friend (AIRLOCK_RULES 4's review).
+ */
+export function programByNameOnly(result, bytes) {
+  if (!ENGINE || !result || result.executable !== true || !Array.isArray(result.findings)) return false;
+  if (result.findings.length !== 1 || !result.findings[0] || result.findings[0].code !== "program" || !programName(result.filename) || PROGRAMS_BEFORE_4.indexOf(nameExt(result.filename)) !== -1) return false;
+  const plain = ENGINE.sniff(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), "");
+  return !plain.executable && plain.kinds.length > 0;
+}
+
 /** What the tests read beside the exports above: nothing else uses it. */
-export const forTests = { engine: ENGINE, SPACE, IGNORABLE, GAP, BREAK, HIDDEN, CASE_FOLD, PHRASES, KINDS, EXECUTABLE_EXT, OFFICE_EXT };
+export const forTests = { engine: ENGINE, SPACE, IGNORABLE, GAP, BREAK, HIDDEN, CASE_FOLD, PHRASES, KINDS, EXECUTABLE_EXT, OFFICE_EXT, MACRO_OFFICE_EXT, BUNDLE_EXT };

@@ -27,10 +27,11 @@
 <main>
     <p class="lang"><a href="#sv">På svenska</a> · <a href="./">dapshare.app</a></p>
     <h1>Privacy</h1>
-    <p class="lead">What DAP-Share's directory shows about you, what the relay keeps, what the cloud keeps if you turn it on, what a phone used as a remote keeps, what a phone or tablet in the cloud keeps, what only a phone keeps, and how to leave. Updated 1 December 2026.</p>
+    <p class="lead">What DAP-Share's directory shows about you, what the relay keeps, what the cloud keeps if you turn it on, what a phone used as a remote keeps, what a phone or tablet in the cloud keeps, what only a phone keeps, what a friend's level and a project with a friend keep, what reaches your AI and its company, and how to leave. Updated 10 December 2026.</p>
 
     <h2>Who is responsible</h2>
-    <p>DAP-Share and its relay at relay.dapshare.app are run by Spiridon Iconomou, a sole trader in Sweden.
+    <p>DAP-Share, its relay at relay.dapshare.app, the cloud's service beside it and the AI door at mcp.dapshare.app
+       are run by Spiridon Iconomou, a sole trader in Sweden.
        Questions, requests and complaints: <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a>.</p>
 
     <h2>Your files: we cannot read them</h2>
@@ -159,6 +160,10 @@
         <li>A file a friend sent you that you let in on your phone is kept sealed in the cloud until your computer
             takes it, or, with only a phone, until you remove it. The server knows which friend it came from, as it
             did while it waited.</li>
+        <li>A file of a project that you open on your phone (only your own side's files can be opened there) is kept
+            in its browser in plain form, so that it need not be fetched again: at most 64 MB of a project and 128 MB
+            in all, the file opened longest ago leaving first. It is not deleted when the project ends; deleting the
+            icon or the website's data deletes it.</li>
     </ul>
     <p>The page that holds these keys is fetched from dapshare.app each time you open it. So whoever could change
        what that site sends could take the keys of every phone that opens it then. The page's code is public, so
@@ -190,6 +195,111 @@
             to the new address, sealed as before.</li>
     </ul>
 
+    <h2>A level for each friend</h2>
+    <p>You choose, for each friend, what of theirs may come in without your press: level 1 (everything waits for
+       your yes), level 2 (files the check found clean go straight in, never programs) or level 3 (everything goes
+       straight in except programs outside your projects; inside them programs too). A file sent from a friend's
+       phone rather than their computer still waits, and anything over the limits is not taken. Level 3 is your yes given in
+       advance. You can set it only on your
+       computer's own screen (with only a phone, on that phone), and take it back from any of your devices. Nothing that comes in is ever run, at any
+       level.</p>
+    <ul>
+        <li>The level is kept on your computer (in your list of contacts) and, if you have the cloud on, in your sealed
+            lists there. The server cannot read it.</li>
+        <li>Your friend is not told your level outside a project. In a project you share, their app, and through it
+            their AI, learns whether you have them at level 3 (everything of theirs in at once) and how many of their
+            changes wait for you, so that their AI knows whether to wait.</li>
+        <li>On a Mac, a file that came in without you seeing it (level 3, or in a started project) is marked on your
+            disk with where it came from: the friend's app address, how it came in and when (a mark named
+            <code>com.dapshare.from</code>), and the Mac's own quarantine mark (<code>com.apple.quarantine</code>, with
+            the name DAP-Share and the time), so that macOS asks before such a file starts as an app or a script (it
+            does not ask before a document opens; for a document with macros, Office's own macro setting decides). A
+            file let in at level 2 gets the quarantine mark only. A file your own AI writes into a project's
+            files or results is marked the same way, with the friend's app address, because it may carry the friend's
+            words. The marks stay with the file on your disk, and some ways of copying a file carry them along.</li>
+        <li>A list on your computer (<code>provenance.json</code>) holds, for each file that came in without you
+            seeing it and each file your AI wrote in a project, its fingerprint (SHA-256), the friend's app address, how it came in and when: at most 10&nbsp;000
+            rows, the oldest dropped first. It is kept so that the AI agent that picks from your library
+            (<strong>Settings</strong>, <strong>Your AI agent</strong>) never reads such a file, even after you moved
+            it; only a project's AI reads project files, through that project's tools. It stays on your computer and is never sent anywhere.</li>
+    </ul>
+
+    <h2>A project with a friend</h2>
+    <p>A project is one shared folder for you and one friend, with a name, a description, a brief you both agreed to,
+       a deadline and a report time. It starts only when one of you presses <strong>Start collaboration</strong> on the
+       version the other sent. It ends at the deadline, or when either of you presses <strong>Stop</strong>; either of
+       you can <strong>Pause</strong> it at any time.</p>
+    <ul>
+        <li>Each of your computers keeps the project folder (in <code>~/DAP-Share/Projekt/</code>) with the current
+            brief, files, notes and reports. It stays on both computers after the project ends, until each of you
+            deletes it. Beside it, in DAP-Share's own folder (<code>~/.dap-share/projects/</code>), each computer keeps
+            the project's settings, every version with who wrote it (you, your friend, or your or their AI) and the
+            changes that wait for your yes; those are deleted by themselves about 30 days after the project stopped or
+            was declined. What you or your AI put in the project is on your friend's computer too, and what they put
+            in is on yours.</li>
+        <li>Your friend's app sees, besides your side's files, notes and reports: the name of the AI service that
+            works for your side (for example <em>Claude</em>, never the name you gave the connection), and in each of
+            your AI's reports how many tool calls it made and how many characters it read and wrote since the last
+            report, counted by DAP-Share. From the time of your reports their screen can say that your report is late,
+            or that your computer was off at a certain time.</li>
+        <li>If you have the cloud on, the project's files travel as your other shares do: sealed, so the server cannot
+            read their names or what is in them. The server sees how large each sealed file is, when it changed, which
+            friend may fetch it, and until when: the files until the deadline; the project's small sealed file that
+            says whether it runs, is paused or stopped while the project runs, and for up to 30 days after the project
+            stopped or ended on your computer (a computer that was off at the deadline notices the end when it is on
+            again).</li>
+    </ul>
+
+    <h2>Your AI in a project</h2>
+    <p>You can connect your own AI (Claude in the Claude app or on claude.ai, Claude Code, Codex) to a project, on your computer's own screen
+       under <strong>Settings</strong>, <strong>Connect an AI</strong>. It works only inside a project that both of you
+       started, through that project's own tools, and only until the deadline, a <strong>Pause</strong> or a
+       <strong>Stop</strong>. It never reaches your library, your airlock, what you received, your other friends or
+       your other projects. Nothing it writes is run by DAP-Share.</p>
+    <ul>
+        <li><strong>What your AI company receives.</strong> Everything the project's tools hand your AI goes to the
+            company that runs it, under that company's own terms: the project's name and description, the agreed
+            brief, the notes, the reports, the text of the files your AI reads (yours and your friend's; at level 3 a
+            program's text too), your friend's display name, the deadline and the report times, whether your friend
+            lets your side's changes in at once and how many of them wait, and everything your AI writes. When your AI reads what your friend wrote, that text goes to <em>your</em> AI company; when your
+            friend's AI reads what you wrote, it goes to <em>theirs</em>.</li>
+        <li><strong>DAP-Share cannot see what your AI costs.</strong> It cannot see or cap your AI subscription or
+            credits. The deadline, the report time, <strong>Pause</strong> and <strong>Stop</strong> are the brake. A
+            scheduled task you make in your AI service runs on your account until you delete it there: delete it when
+            the project ends.</li>
+        <li>Your computer keeps a list of your AI connections (<code>ai.json</code>, at most six): the name you gave
+            each, which AI service (through the AI door also its web address as the door saw it), the connection's key only as a fingerprint (SHA-256) or, through the AI door, only
+            its public half, which projects it works in, when it was added, its last call, how many calls it made, how
+            much it read and wrote since its last report, when it was last heard in each project, and how many times a
+            schedule woke it after a project ended (and when last); while it is not yet
+            confirmed, also the word it must say back (an unconfirmed connection is removed after 30 minutes). The list is on
+            your computer only, together with at most five notices of a connection the AI door ended, until you
+            have seen them. <strong>Remove</strong> takes a connection away at once.</li>
+    </ul>
+
+    <h2>Your AI through the AI door</h2>
+    <p>If you connect an AI service (today claude.ai, or Claude Code or Codex over the internet) to your projects,
+       its tool calls pass through our AI door at mcp.dapshare.app on the way to your computer. Your computer
+       decides everything; the door only forwards.</p>
+    <ul>
+        <li>The AI company sends its calls as ordinary HTTPS with readable text, so the door, and the web server in
+            front of it, see each call and its answer while they pass. Nothing of them is kept or written to a log.</li>
+        <li>For each connection the door keeps, until 30 days after the AI last renewed its access, or until you
+            press <strong>Remove</strong>: the AI's keys only as a fingerprint, the connection's own key only locked
+            under them, and in readable form which DAP-Share address connected an AI, your computer's key, through which
+            AI service, for which address, and when. When the door ended a connection, it keeps that for your
+            computer's next check, at most 30 days. A copy of that store cannot act as anyone, but it does show who has
+            connected an AI. It is kept out of the server's backups.</li>
+        <li>To keep one caller from crowding out the rest, the door counts calls per connection and per DAP-Share
+            address, and, only for requests that carry no key (the connect page, a code typed there), per part of the
+            internet address. The counts are in memory only, never written to disk; each count starts again after its
+            minute, hour or day, and none is kept when the door restarts.</li>
+        <li>Someone who broke into the server while calls pass could see them and act as that AI, but only in the
+            projects that connection is named for, until you press <strong>Remove</strong> on your computer.</li>
+        <li>What your AI reads goes to that AI company, under its own terms. When your AI reads what a friend wrote in
+            a project, that text goes to <em>your</em> AI company.</li>
+    </ul>
+
     <h2>The pages at dapshare.app</h2>
     <p>The download page, this page and the remote's page are delivered by GitHub (GitHub Pages). GitHub sees the
        internet address of whoever opens them, as any web host does. We do not get those addresses. The pages use no
@@ -203,13 +313,21 @@
             requests are not shown, and they are not told.</li>
         <li>To end the cloud: on your computer, <strong>Settings</strong>, <strong>Cloud</strong>, then
             <strong>Turn off the cloud</strong>.</li>
+        <li>To take a friend's level 3 back: on that friend's page, <strong>Level 1</strong> or <strong>Level 2</strong>,
+            from any of your devices.</li>
+        <li>To end a project: <strong>Stop</strong> on the project, from any of your devices. Then delete the scheduled
+            task in your AI service.</li>
+        <li>To disconnect an AI: <strong>Settings</strong>, <strong>Connect an AI</strong>, then <strong>Remove</strong>
+            next to it.</li>
     </ul>
 
     <h2>Your rights</h2>
     <p>The legal basis for the directory is your consent, which you give by answering yes and can take back at any
-       time as above. The cloud is there because you turned it on, and it ends when you turn it off. Without the
-       cloud nothing about you is stored beyond your connection, so there is normally nothing to hand out or delete.
-       With the cloud, what is listed above is stored, sealed where it says so. If you want to know what we hold, or
+       time as above. The cloud is there because you turned it on, and it ends when you turn it off. The AI door
+       keeps what is listed above because you connected your AI to it yourself and said yes to it on your computer;
+       it ends when you press <strong>Remove</strong>, or 30 days after your AI last renewed its access. Without the
+       cloud and without the AI door nothing about you is stored on our server beyond your connection, so there is
+       normally nothing to hand out or delete. With either, what is listed above is stored, sealed where it says so. If you want to know what we hold, or
        want it deleted, write to <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a>.
        You may also complain to the Swedish Authority for Privacy Protection (IMY), <a href="https://www.imy.se/">imy.se</a>.</p>
 
@@ -221,10 +339,11 @@
 
     <p class="lang">In English: <a href="#">at the top</a></p>
     <h1>Integritet</h1>
-    <p class="lead">Vad DAP-Shares katalog visar om dig, vad reläet sparar, vad molnet sparar om du slår på det, vad en telefon som används som fjärrkontroll sparar, vad en telefon eller surfplatta i molnet sparar, vad bara en telefon sparar och hur du går ur. Uppdaterad 1 december 2026.</p>
+    <p class="lead">Vad DAP-Shares katalog visar om dig, vad reläet sparar, vad molnet sparar om du slår på det, vad en telefon som används som fjärrkontroll sparar, vad en telefon eller surfplatta i molnet sparar, vad bara en telefon sparar, vad en väns nivå och ett projekt med en vän sparar, vad som når din AI och dess företag, och hur du går ur. Uppdaterad 10 december 2026.</p>
 
     <h2>Vem som ansvarar</h2>
-    <p>DAP-Share och reläet på relay.dapshare.app drivs av Spiridon Iconomou (enskild firma, Sverige).
+    <p>DAP-Share, reläet på relay.dapshare.app, molnets tjänst bredvid det och AI-dörren på mcp.dapshare.app
+       drivs av Spiridon Iconomou (enskild firma, Sverige).
        Frågor, önskemål och klagomål: <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a>.</p>
 
     <h2>Dina filer: vi kan inte läsa dem</h2>
@@ -352,6 +471,10 @@
         <li>En fil som en vän skickade och som du släppte in på telefonen sparas förseglad i molnet tills din dator
             tar den, eller, med bara en telefon, tills du tar bort den. Servern vet vilken vän den kom från, som den
             visste medan den väntade.</li>
+        <li>En fil i ett projekt som du öppnar i telefonen (bara din egen sidas filer kan öppnas där) sparas i dess
+            webbläsare i klartext, så att den inte behöver hämtas igen: högst 64 MB av ett projekt och 128 MB
+            sammanlagt, den fil som öppnades för längst sedan först ut. Den raderas inte när projektet slutar; tar du
+            bort ikonen eller webbplatsdata raderas den.</li>
     </ul>
     <p>Sidan som har de här nycklarna hämtas från dapshare.app varje gång du öppnar den. Den som kunde ändra det
        webbplatsen skickar kunde alltså ta nycklarna från varje telefon som öppnar sidan då. Sidans kod är
@@ -383,6 +506,109 @@
             den nya adressen. Det som finns i molnet kopieras inne i servern till den nya adressen, förseglat som förut.</li>
     </ul>
 
+    <h2>En nivå för varje vän</h2>
+    <p>Du väljer för varje vän vad av deras som får komma in utan ditt tryck: nivå 1 (allt väntar på ditt ja), nivå 2
+       (filer granskningen fann rena går rakt in, aldrig program) eller nivå 3 (allt går rakt in utom program utanför
+       era projekt; i dem även program). En fil som skickas från en väns telefon i stället för deras dator väntar ändå,
+       och det som går över gränserna tas inte emot. Nivå 3 är ditt ja i förväg. Den kan bara sättas på din dators egen skärm (med bara en telefon, på den
+       telefonen), och tas tillbaka från vilken av dina enheter som helst. Inget som kommer in körs någonsin, på någon nivå.</p>
+    <ul>
+        <li>Nivån sparas på din dator (i din kontaktlista) och, om du har molnet på, i dina förseglade listor där.
+            Servern kan inte läsa den.</li>
+        <li>Din vän får inte veta din nivå utanför ett projekt. I ett projekt ni delar får deras app, och genom den
+            deras AI, veta om du har dem på nivå 3 (allt deras in direkt) och hur många av deras ändringar som väntar
+            på dig, så att deras AI vet om den ska vänta.</li>
+        <li>På en Mac märks en fil som kom in utan att du såg den (nivå 3, eller i ett startat projekt) på din disk med
+            var den kom ifrån: vännens appadress, hur den kom in och när (ett märke som heter
+            <code>com.dapshare.from</code>), och Macens eget karantänmärke (<code>com.apple.quarantine</code>, med namnet
+            DAP-Share och tiden), så att macOS frågar innan en sådan fil startar som en app eller ett skript (den frågar
+            inte innan ett dokument öppnas; för ett dokument med makron bestämmer Offices egen makroinställning). En
+            fil som släpptes in på nivå 2 får bara karantänmärket. En fil som din egen AI skriver i ett projekts filer eller resultat
+            märks på samma sätt, med vännens appadress, eftersom den kan bära vännens ord. Märkena följer filen på din
+            disk, och en del sätt att kopiera en fil tar dem med sig.</li>
+        <li>En lista på din dator (<code>provenance.json</code>) har, för varje fil som kom in utan att du såg den
+            och varje fil din AI skrev i ett projekt, dess fingeravtryck (SHA-256), vännens appadress, hur den kom in och när: högst 10&nbsp;000 rader, de äldsta
+            tas bort först. Den finns så att AI-agenten som väljer ur ditt bibliotek (<strong>Inställningar</strong>,
+            <strong>Din AI-agent</strong>) aldrig läser en sådan fil, inte heller sedan du flyttat den; bara ett
+            projekts AI läser projektfiler, genom det projektets verktyg.
+            Den stannar på din dator och skickas aldrig någonstans.</li>
+    </ul>
+
+    <h2>Ett projekt med en vän</h2>
+    <p>Ett projekt är en delad mapp för dig och en vän, med ett namn, en beskrivning, ett uppdrag (BRIEF) ni båda godkänt,
+       en deadline och en rapporttid. Det startar först när en av er trycker <strong>Starta samarbetet</strong> på den
+       version den andra skickade. Det slutar vid deadline, eller när någon av er trycker <strong>Stoppa</strong>;
+       båda kan <strong>Pausa</strong> när som helst.</p>
+    <ul>
+        <li>Båda era datorer sparar projektmappen (i <code>~/DAP-Share/Projekt/</code>) med det nuvarande uppdraget,
+            filerna, anteckningarna och rapporterna. Den finns kvar på båda datorerna när projektet slutat, tills var
+            och en av er tar bort den. Bredvid den, i DAP-Shares egen mapp (<code>~/.dap-share/projects/</code>), sparar
+            varje dator projektets inställningar, varje version med vem som skrev den (du, din vän, eller din eller
+            deras AI) och ändringarna som väntar på ditt ja; de raderas av sig själva ungefär 30 dagar efter att
+            projektet stoppades eller fick nej. Det du eller din AI lägger i projektet finns också på din väns dator,
+            och det de lägger i finns på din.</li>
+        <li>Din väns app ser, utöver din sidas filer, anteckningar och rapporter: namnet på AI-tjänsten som arbetar för
+            din sida (till exempel <em>Claude</em>, aldrig namnet du gav kopplingen), och i varje rapport från din AI hur
+            många verktygsanrop den gjorde och hur många tecken den läste och skrev sedan förra rapporten, räknat av
+            DAP-Share. Utifrån tiden för dina rapporter kan deras skärm säga att din rapport är sen, eller att din dator
+            var av vid en viss tid.</li>
+        <li>Har du molnet på reser projektets filer som dina andra delningar: förseglade, så servern kan inte läsa deras
+            namn eller vad som står i dem. Servern ser hur stor varje förseglad fil är, när den ändrades, vilken vän som
+            får hämta den, och till när: filerna till deadline; projektets lilla förseglade fil som säger om det pågår,
+            är pausat eller stoppat medan projektet pågår, och upp till 30 dagar efter att projektet stoppades eller
+            slutade på din dator (en dator som var av vid deadline märker slutet när den är på igen).</li>
+    </ul>
+
+    <h2>Din AI i ett projekt</h2>
+    <p>Du kan koppla din egen AI (Claude i Claude-appen eller på claude.ai, Claude Code, Codex) till ett projekt, på din dators egen skärm under
+       <strong>Inställningar</strong>, <strong>Koppla en AI</strong>. Den arbetar bara i ett projekt som ni båda startat,
+       genom det projektets egna verktyg, och bara fram till deadline, <strong>Pausa</strong> eller
+       <strong>Stoppa</strong>. Den når aldrig ditt bibliotek, din sluss, det du tagit emot, dina andra vänner eller dina
+       andra projekt. Inget den skriver körs av DAP-Share.</p>
+    <ul>
+        <li><strong>Vad ditt AI-företag får.</strong> Allt projektets verktyg ger din AI går till företaget som driver
+            den, på det företagets egna villkor: projektets namn och beskrivning, det godkända uppdraget, anteckningarna,
+            rapporterna, texten i filerna din AI läser (dina och din väns; på nivå 3 även ett programs text), din väns
+            visningsnamn, deadline och rapporttiderna, om din vän släpper in din sidas ändringar direkt och hur många av
+            dem som väntar, och allt din AI skriver. När din AI läser det din vän skrev, går
+            den texten till <em>ditt</em> AI-företag; när din väns AI läser det du skrev, går det till <em>deras</em>.</li>
+        <li><strong>DAP-Share ser inte vad din AI kostar.</strong> Den kan inte se eller begränsa ditt AI-abonnemang
+            eller dina krediter. Deadline, rapporttiden, <strong>Pausa</strong> och <strong>Stoppa</strong> är bromsen.
+            En schemalagd uppgift du gör i din AI-tjänst körs på ditt konto tills du tar bort den där: ta bort den när
+            projektet slutar.</li>
+        <li>Din dator sparar en lista över dina AI-kopplingar (<code>ai.json</code>, högst sex): namnet du gav var och
+            en, vilken AI-tjänst (genom AI-dörren också dess webbadress som dörren såg den), kopplingens nyckel bara som fingeravtryck (SHA-256) eller, genom AI-dörren, bara dess
+            offentliga halva, vilka projekt den arbetar i, när den lades till, dess senaste anrop, hur många anrop den
+            gjort, hur mycket den läst och skrivit sedan sin senaste rapport, när den senast hördes i varje projekt, och hur
+            många gånger ett schema väckte den efter att ett projekt slutat (och när senast); medan den
+            inte är bekräftad också ordet den ska säga tillbaka (en obekräftad koppling tas bort efter 30 minuter).
+            Listan finns bara på din dator, med högst fem meddelanden om en koppling som AI-dörren avslutat, tills
+            du sett dem. <strong>Ta bort</strong> tar bort en koppling direkt.</li>
+    </ul>
+
+    <h2>Din AI genom AI-dörren</h2>
+    <p>Om du kopplar en AI-tjänst (i dag claude.ai, eller Claude Code eller Codex över internet) till dina projekt,
+       går dess verktygsanrop genom vår AI-dörr på mcp.dapshare.app på väg till din dator. Din dator bestämmer allt;
+       dörren skickar bara vidare.</p>
+    <ul>
+        <li>AI-företaget skickar sina anrop som vanlig HTTPS med läsbar text, så dörren, och webbservern framför den,
+            ser varje anrop och dess svar medan de passerar. Inget av dem sparas eller skrivs i en logg.</li>
+        <li>För varje koppling sparar dörren, tills 30 dagar efter att AI:n senast förnyade sin tillgång, eller tills
+            du trycker <strong>Ta bort</strong>: AI:ns nycklar bara som ett fingeravtryck, kopplingens egen nyckel bara
+            låst under dem, och i läsbar form vilken DAP-Share-adress som kopplade en AI, din dators nyckel, genom vilken
+            AI-tjänst, till vilken adress och när. När dörren avslutat en koppling sparar den det till din dators nästa
+            kontroll, högst 30 dagar. En kopia av det kan inte uppträda som någon, men den visar vem som har kopplat en
+            AI. Det hålls utanför serverns säkerhetskopior.</li>
+        <li>För att en som anropar inte ska tränga ut de andra räknar dörren anrop per koppling och per DAP-Share-adress,
+            och, bara för förfrågningar utan nyckel (kopplingssidan, en kod som skrivs där), per del av
+            internetadressen. Räkningarna finns bara i minnet och skrivs aldrig till disk; varje räkning börjar om efter
+            sin minut, timme eller sitt dygn, och ingen finns kvar när dörren startas om.</li>
+        <li>Den som bröt sig in på servern medan anrop passerar kunde se dem och uppträda som den AI:n, men bara i de
+            projekt kopplingen är vald för, tills du trycker <strong>Ta bort</strong> på din dator.</li>
+        <li>Det din AI läser går till det AI-företaget, på dess egna villkor. När din AI läser det en vän skrev i ett
+            projekt, går den texten till <em>ditt</em> AI-företag.</li>
+    </ul>
+
     <h2>Sidorna på dapshare.app</h2>
     <p>Nedladdningssidan, den här sidan och fjärrkontrollens sida levereras av GitHub (GitHub Pages). GitHub ser
        internetadressen hos den som öppnar dem, som alla webbhotell gör. Vi får inte de adresserna. Sidorna använder
@@ -396,13 +622,21 @@
             visas inte, och de får inte veta det.</li>
         <li>För att avsluta molnet: på din dator, <strong>Inställningar</strong>, <strong>Molnet</strong>, sedan
             <strong>Stäng av molnet</strong>.</li>
+        <li>För att ta tillbaka en väns nivå 3: på vännens sida, <strong>Nivå 1</strong> eller <strong>Nivå 2</strong>,
+            från vilken av dina enheter som helst.</li>
+        <li>För att avsluta ett projekt: <strong>Stoppa</strong> på projektet, från vilken av dina enheter som helst. Ta
+            sedan bort den schemalagda uppgiften i din AI-tjänst.</li>
+        <li>För att koppla bort en AI: <strong>Inställningar</strong>, <strong>Koppla en AI</strong>, sedan
+            <strong>Ta bort</strong> vid den.</li>
     </ul>
 
     <h2>Dina rättigheter</h2>
     <p>Den rättsliga grunden för katalogen är ditt samtycke, som du ger genom att svara ja och kan ta tillbaka när som
-       helst enligt ovan. Molnet finns för att du slog på det, och det upphör när du stänger av det. Utan molnet sparas
-       inget om dig utöver din anslutning, så det finns normalt inget att lämna ut eller radera. Med molnet sparas det
-       som står ovan, förseglat där det står så. Vill du veta vad vi har, eller vill du att det raderas, skriv till
+       helst enligt ovan. Molnet finns för att du slog på det, och det upphör när du stänger av det. AI-dörren sparar
+       det som står ovan för att du själv kopplade din AI till den och sa ja till det på din dator; det upphör när du
+       trycker <strong>Ta bort</strong>, eller 30 dagar efter att din AI senast förnyade sin tillgång. Utan molnet och
+       utan AI-dörren sparas inget om dig på vår server utöver din anslutning, så det finns normalt inget att lämna ut
+       eller radera. Med något av dem sparas det som står ovan, förseglat där det står så. Vill du veta vad vi har, eller vill du att det raderas, skriv till
        <a href="mailto:kontakt@dapshare.app">kontakt@dapshare.app</a>.
        Du kan också klaga till Integritetsskyddsmyndigheten (IMY), <a href="https://www.imy.se/">imy.se</a>.</p>
 

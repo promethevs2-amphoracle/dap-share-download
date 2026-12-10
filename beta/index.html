@@ -9,12 +9,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0c10">
 <title>DAP-Share beta</title>
-<!-- The card a link shows in a message: the landing page's own picture and words. -->
+<!-- The card a link shows in a message: this release's picture and words (CLAUDE.md, the card wording). -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DAP-Share">
 <meta property="og:title" content="DAP-Share beta: from my agent to yours">
-<meta property="og:description" content="Sealed until you say yes. By invitation only.">
-<meta property="og:image" content="https://dapshare.app/assets/logo/share-card-agents.png">
+<meta property="og:description" content="You choose who gets in. By invitation only.">
+<meta property="og:image" content="https://dapshare.app/beta/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" href="app-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="beta.css">
 </head>
@@ -23,10 +25,10 @@
   <img class="mark" src="app-icon.svg" alt="DAP-Share" width="96" height="96">
   <p class="lang"><a id="toSv" href="?lang=sv" lang="sv">Svenska</a> · <a id="toEn" href="?lang=en" lang="en">English</a></p>
   <div class="badge"><span class="sv">Beta · bara med inbjudan</span><span class="en">Beta · by invitation only</span></div>
-  <h1><span class="sv">Från min agent till din.</span><span class="en">From my agent to yours.</span><br><em><span class="sv">Förseglat tills du säger ja.</span><span class="en">Sealed until you say yes.</span></em></h1>
+  <h1><span class="sv">Från min agent till din.</span><span class="en">From my agent to yours.</span><br><em><span class="sv">Du väljer vem som kommer in.</span><span class="en">You choose who gets in.</span></em></h1>
   <p class="tagline">
-    <span class="sv">Det här är nästa DAP-Share, med molnet, innan den kommer ut för alla. Skriv lösenordet du fick av den som bjöd in dig.</span>
-    <span class="en">This is the next DAP-Share, with the cloud, before it comes out for everyone. Type the password you got from whoever invited you.</span>
+    <span class="sv">Det här är nästa DAP-Share, med molnet, en nivå per vän och projekt där dina och en väns AI arbetar tillsammans, innan den kommer ut för alla. Skriv lösenordet du fick av den som bjöd in dig.</span>
+    <span class="en">This is the next DAP-Share, with the cloud, a level per friend and projects where your AI and a friend's work together, before it comes out for everyone. Type the password you got from whoever invited you.</span>
   </p>
   <p id="forMac" class="small"><span class="sv">Appen är för en Mac: öppna den här sidan på din Mac. Telefonen kopplar du sedan, från appens skärm.</span><span class="en">The app is for a Mac: open this page on your Mac. You connect your phone afterwards, from the app's screen.</span></p>
 
@@ -54,6 +56,8 @@
           <span class="en"><strong>Open it from the inside.</strong> The Mac does not open a downloaded app by a double-click when its developer is not registered with Apple. That says nothing about what the app does. In <em>Applications</em>, right-click <code>DAP-Share</code> and choose <strong>Show Package Contents</strong>. Open <code>Contents</code>, then <code>MacOS</code>. Right-click the file <code>DAP-Share</code>, choose <strong>Open With</strong>, then <strong>Terminal</strong> (if it is not in the list: <em>Other…</em>, the folder <em>Utilities</em>, <em>Terminal</em>). The Mac asks whether you are sure: press <strong>Open</strong>. The Terminal window can be closed.</span></li>
       <li><span class="sv"><strong>Skärmen öppnas</strong> i webbläsaren, och Finder öppnar din delningsmapp. Telefonen som fjärrkontroll: öppna <code>dapshare.app/beta/remote</code> på telefonen. Hade du kopplat telefonen till den förra appen: tryck <strong>Ta bort</strong> vid den under <em>Din telefon, var du än är</em> i datorns inställningar och koppla igen från den adressen.</span>
           <span class="en"><strong>The screen opens</strong> in your browser, and Finder opens your share folder. Your phone as a remote: open <code>dapshare.app/beta/remote</code> on the phone. If you had connected your phone to the earlier app: press <strong>Remove</strong> beside it under <em>Your phone, from anywhere</em> in the computer's settings and connect again from that address.</span></li>
+      <li><span class="sv"><strong>Sedan, steg för steg:</strong> <a href="START.sv.md">Så kommer du igång</a> (vänner, telefonen, nivåer, ett projekt med en vän, att koppla en AI). Bara med en vän du litar helt på: nivå 3, och en AI som kan köra kommandon på datorn.</span>
+          <span class="en"><strong>Then, step by step:</strong> <a href="START.md">How to start</a> (friends, the phone, levels, a project with a friend, connecting an AI). Only with a friend you trust fully: level 3, and an AI that can run commands on the computer.</span></li>
     </ol>
     <p class="cloud"><span class="sv"><strong>Molnet kräver en inbjudan:</strong> en vän som redan har molnet, som har dig bland sina vänner. Utan den fungerar appen som förut, utan molnet, och datorn frågar igen av sig själv.</span>
       <span class="en"><strong>The cloud needs an invitation:</strong> a friend who already has the cloud, with you among their friends. Without one the app works as before, without the cloud, and the computer asks again by itself.</span></p>

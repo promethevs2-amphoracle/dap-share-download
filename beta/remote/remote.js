@@ -115,6 +115,8 @@
     "Uppdatera": "Refresh",
     "hämtar listan …": "getting the list …",
     "Tomt.": "Empty.",
+    "Projekt": "Project",
+    "Din sidas filer i projektet, som molnet har dem. Var och en hämtas när du öppnar den.": "Your side's files in the project, as the cloud holds them. Each one is fetched when you open it.",
     "Listan gick inte att hämta.": "The list could not be fetched.",
     "Spara till telefonen": "Save to phone",
     "Ta bort": "Remove",
@@ -993,6 +995,9 @@
   var can = { share: true, library: false, remove: false };
   var shown = null;    // the place a folder button asked for: kept in view while the lists above it fill
   var CARDS = ["share", "received", "library"]; // the cards and their lists, in the order of the screen's three folders
+  var projectBox = null; // the card of a project's files (docs/AGENTS.md §3.8, §7.1: "project:<id>" on a phone), above the three
+  var projectPlace = null; // the place of the project card in front, or null
+  var projectTitle = null;
   var loads = 0;       // how many times the lists have been asked for
   function fileWhy(e, max, place) {
     var code = e && e.code;
@@ -1063,7 +1068,7 @@
   function busy() { return working || waiting.length > 0 || removing; }
   function freeze() {
     var off = busy();
-    CARDS.forEach(function (place) {
+    (projectPlace ? [projectPlace] : []).concat(CARDS).forEach(function (place) {
       if (!listBoxes[place]) return;
       // (A list that is being asked for again shows what was there before: nothing of that can be pressed.)
       var old = off || fetching[place] > 0;
@@ -1091,13 +1096,14 @@
     var j = job(f.name);
     setWorking(true);
     dpage.download({ place: place, name: f.name, onProgress: function (got, size) { j.progress(got, size, t("Hämtar ur molnet …")); } }).then(function (r) {
-      var offer = dpage.handOut(f.name, r.bytes, { canDownload: typeof HTMLAnchorElement === "function" && "download" in HTMLAnchorElement.prototype });
+      // (A project's file is listed by its path and handed out under its own name, r.name.)
+      var offer = dpage.handOut(r.name || f.name, r.bytes, { canDownload: typeof HTMLAnchorElement === "function" && "download" in HTMLAnchorElement.prototype });
       if (offer.program) return j.end("done", t("Väntar på datorn"));
       var save = function () {
         if (offer.save === "share") return navigator.share({ files: [offer.file] }).catch(function () {});
         // A download: a blob of plain bytes, its address only the href of a link clicked once, and given back at once.
         var url = URL.createObjectURL(new Blob([r.bytes], { type: "application/octet-stream" }));
-        var a = el("a", { download: f.name, href: url });
+        var a = el("a", { download: r.name || f.name, href: url });
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1266,7 +1272,7 @@
     var acts = el("div", { class: "ract" }, [
       over ? null : el("button", { class: "quiet tiny", type: "button", "data-save": f.name, disabled: busy(), text: t("Spara till telefonen"), click: function () { fetchFile(place, f); } }),
       // A file let in on this phone that the computer has not taken yet is not on the computer: nothing to remove there.
-      can.remove && !f.waits ? el("button", { class: "quiet tiny", type: "button", "data-remove": f.name, disabled: busy(), text: t("Ta bort"), click: function () { acts.hidden = true; sure.hidden = false; } }) : null
+      can.remove && !f.waits && place.indexOf("project:") !== 0 ? el("button", { class: "quiet tiny", type: "button", "data-remove": f.name, disabled: busy(), text: t("Ta bort"), click: function () { acts.hidden = true; sure.hidden = false; } }) : null
     ]);
     row.no = el("button", { class: "quiet tiny", type: "button", "data-remove-no": f.name, text: t("Nej"), click: function () { row.back(); } });
     var ask = el("p", { class: "small", text: t("Ta bort {name} från datorn?", { name: f.name }) });
@@ -1307,6 +1313,8 @@
       // Files sealed on this phone whose put or head is not in yet (a page closed mid-put): said until they are (§10.7).
       var v = dpage ? dpage.view() : null;
       var sending = v && Array.isArray(v.sealing) ? v.sealing.filter(function (x) { return x.place === place && !r.files.some(function (f) { return f.name === x.name; }); }) : [];
+      // A project's card says which project it is: its name as the owner's vault holds it, as text.
+      if (r.project && projectTitle && place === projectPlace) projectTitle.textContent = String(r.project.name || r.project.friend_name || t("Projekt"));
       if (!r.files.length && !sending.length) return void box.appendChild(el("div", { class: "empty", text: t("Tomt.") }));
       r.files.forEach(function (f) { box.appendChild(fileRow(place, f, max)); });
       sending.forEach(function (x) {
@@ -1347,8 +1355,11 @@
     unsure = false;
     // All of them are from before, from this moment: the last one comes several questions later.
     CARDS.forEach(function (place) { if (core.PLACES.indexOf(place) !== -1) hold(place); });
+    if (projectPlace) hold(projectPlace);
     learn().then(function () {
-      return CARDS.filter(function (place) { return core.PLACES.indexOf(place) !== -1; }).reduce(function (before, place) {
+      // A project's own place (docs/AGENTS.md §3.8) first, when that is what was opened, then the cards.
+      var places = CARDS.filter(function (place) { return core.PLACES.indexOf(place) !== -1; }).reduce(function (all, place) { all.push(place); return all; }, projectPlace ? [projectPlace] : []);
+      return places.reduce(function (before, place) {
         // (A list that filled above the place that was asked for pushed it down: it is brought up again.)
         return before.then(function () { return loadList(place, true).then(bring); });
       }, Promise.resolve());
@@ -1406,6 +1417,7 @@
         pick,
         el("button", { type: "button", id: "remoteSend", text: t("Välj filer"), click: function () { pick.click(); } })
       ]),
+      (projectBox = el("div", { id: "remoteProject" })),
       el("div", {}, CARDS.map(function (key) { return place(key, texts[key][0], texts[key][1]); })),
       el("div", { class: "rbtns" }, [el("button", { class: "quiet", type: "button", id: "remoteFilesRefresh", text: t("Uppdatera"), click: loadLists })])
     ]));
@@ -1425,10 +1437,26 @@
     filesBox.hidden = false;
     filesBox.scrollTop = 0;
     covered();
+    projectCard(typeof place === "string" && /^project:[0-9a-f]{16}$/.test(place) ? place : null);
     shown = typeof place === "string" ? place : null;
     mark(shown);
     bring();
     loadLists();
+  }
+
+  /** The card of one project's files (§3.8), made when the screen's tile asks for it and gone when another place is asked for. */
+  function projectCard(key) {
+    while (projectBox.firstChild) projectBox.removeChild(projectBox.firstChild);
+    if (projectPlace) { delete listBoxes[projectPlace]; delete saidBoxes[projectPlace]; delete rows[projectPlace]; delete fetching[projectPlace]; }
+    projectPlace = key;
+    projectTitle = null;
+    if (!key) return;
+    rows[key] = [];
+    fetching[key] = 0;
+    listBoxes[key] = el("div", { id: "remoteList-project" });
+    saidBoxes[key] = el("div", { class: "rsaid", id: "remoteSaid-project", hidden: true });
+    projectTitle = el("h3", { text: t("Projekt") });
+    projectBox.appendChild(el("div", { class: "rcard", "data-place": key }, [projectTitle, el("p", { class: "small", text: t("Din sidas filer i projektet, som molnet har dem. Var och en hämtas när du öppnar den.") }), saidBoxes[key], listBoxes[key]]));
   }
 
   // ---- what this page adds to the screen itself: a way to the files, and Forget this computer under Settings ----
