@@ -43,8 +43,10 @@ import { toHex, fromHex, toBase64, fromBase64, fingerprint, identityFromKeys } f
 import { sha256, ed25519 } from "../vendor/noble.js";
 import * as S from "./seal.js";
 import { grantItems, grantSerial, GRANT_ITEMS_MAX } from "./grants.js";
-import { effectiveState, shutSet, decisionWhat, readDecisionDocument, readDecision, decisionBytes, decisionPlan, waitingRequests, DECISION_KINDS, DECISION_MAX, PENDING_WIDE, MAX_FRIEND_REQUESTS } from "./decisions.js";
+import { effectiveState, shutSet, decisionWhat, readDecisionDocument, readDecision, decisionBytes, decisionPlan, waitingRequests, stateLevelDown, DECISION_KINDS, DECISION_MAX, PENDING_WIDE, MAX_FRIEND_REQUESTS } from "./decisions.js";
+import { letIn as letInRule, friendLevel, effectiveLevel, levelsKnown as levelsKnownIn, LEVEL_DEFAULT } from "./levels.js";
 import * as airlockDefault from "./airlock.js";
+import { screenProjects, projectEntries, keepPlan, PAGE_PROJECT_MAX, PAGE_PROJECTS_MAX } from "./projects-core.js";
 
 const MiB = 1024 * 1024;
 const DAY = 24 * 3600 * 1000;
@@ -66,6 +68,9 @@ export const LIMITS = Object.freeze({
   PAGE_INBOX_EVERY: 120000,
   PAGE_HEAD_EVERY: 30000,
   PAGE_FILE_MAX: 200 * MiB,
+  // Build step 5 (docs/AGENTS.md §3.8): what a phone keeps of the project files it opened.
+  PAGE_PROJECT_MAX,
+  PAGE_PROJECTS_MAX,
   PAGE_REVIEW_MAX: 50 * MiB,
   // The owner's page's airlock for what friends and strangers offer (the agents' QUOTAS and expiry, dap_share.can_receive, sweep):
   PAGE_HELD_ITEMS: 20, // files waiting from one sender
@@ -483,12 +488,20 @@ export function ownerApply(st, d, { entry = () => true, received = () => true, n
     if (!st.requests.length) delete st.requests;
   };
   const declined = Array.isArray(st.declined) ? st.declined : [];
+  // A block or remove stops that friend's projects in the state at once (THE TABLE OF STEP 5, as
+  // decisions.js stopProjectsOf does in the effective state): keep null, so a grant gives the
+  // stopped control item until the computer's turn sets keep.
+  const stopProjects = () => {
+    if (!Array.isArray(st.projects)) return;
+    st.projects = st.projects.map((r) => (isObject(r) && r.friend === who && r.state !== "stopped" && r.state !== "declined" ? Object.assign({}, r, { state: "stopped", keep: null }) : r));
+  };
   switch (d.kind) {
     case "block":
       delete fr[who];
       delete asked[who];
       addSorted(blocked, who);
       dropRequest();
+      stopProjects();
       return null;
     // Part 3b-4 (§11.12, 1.6): *Godta* and *Neka* on a friend request, as the computer's `friends` and `friends/decline`.
     case "accept":
@@ -510,10 +523,16 @@ export function ownerApply(st, d, { entry = () => true, received = () => true, n
       return null;
     case "remove":
       delete fr[who];
+      stopProjects();
       return null;
     case "standing-off":
       if (!isObject(fr[who])) return "gone";
       fr[who] = Object.assign({}, fr[who], { receive_without_button: false, paused: own(d, "paused") ? d.paused : null });
+      return null;
+    // Levels per friend (docs/AGENTS.md §2.5): only lower, the pause kept, as the computer's friends/level from a device.
+    case "level-down":
+      if (!isObject(fr[who])) return "gone";
+      fr[who] = stateLevelDown(fr[who], d.level);
       return null;
     case "unask":
       delete asked[who];
@@ -654,6 +673,15 @@ const codeSlice = (s, n) => [...s].slice(0, n).join("");
  * own; `platform` what the page says it is (§10.2). For tests: `WebSocketImpl`, `openLink`, `now`,
  * `limits` (lowered only), `airlock`.
  */
+/** A program only by its name (airlock.js programByNameOnly): it waits at level 2 without pausing the friend. */
+function byNameOnly(res, bytes) {
+  try {
+    return airlockDefault.programByNameOnly(res, bytes) === true;
+  } catch (e) {
+    return false;
+  }
+}
+
 export function createDevice({ storage, identity, owner, door = null, platform = "other", WebSocketImpl, openLink = openLinkDefault, now = () => Date.now(), limits: lower = null, airlock = airlockDefault, onChange = null, role = "device", estimate = null } = {}) {
   if (!storage || typeof storage.get !== "function" || typeof storage.put !== "function" || typeof storage.file !== "function") throw deviceError("bad-input", "storage is { get, put, delete, list, file }");
   if (!identity || !isHex(identity.public_key, 64)) throw deviceError("bad-input", "an identity with a public_key");
@@ -1696,7 +1724,7 @@ export function createDevice({ storage, identity, owner, door = null, platform =
     const salt = random(32);
     const head = await sliceOf(data, 0, 8192);
     const sn = airlock.sniff(head, name);
-    const kind = sn && !sn.executable ? KINDS.find((k) => sn.kinds.indexOf(k) !== -1) || null : null;
+    const kind = sn && !sn.executable && !airlockDefault.programName(name) ? KINDS.find((k) => sn.kinds.indexOf(k) !== -1) || null : null;
     const meta = { name, place, kind, title: codeSlice(name, 120), modified: whole(modified) ? modified : Math.floor(now() / 1000) };
     const json = storage.file("sealing/" + job + ".json");
     // The file key wrapped by `wrap` and the salt sealed with `keep` (§10.4), once: the key's bytes are wiped once the sealer has them.
@@ -1773,7 +1801,7 @@ export function createDevice({ storage, identity, owner, door = null, platform =
         out.length = 0;
         for (const r of rows) {
           const taken = new Set(list.entries.filter((e) => isObject(e) && e.removed === false && e.place === r.meta.place).map((e) => e.name));
-          const entry = { id: randomHex(8), place: r.meta.place, name: freeName(r.meta.name, taken), size_bytes: r.sealed.size_bytes, sha256: r.sealed.sha256, modified: r.meta.modified, blob: r.sealed.blob, blob_bytes: r.sealed.blob_bytes, key: r.key, kind: r.meta.kind, title: r.meta.title, by: lineId(), head: serial, removed: false };
+          const entry = { id: randomHex(8), place: r.meta.place, name: freeName(r.meta.name, taken), size_bytes: r.sealed.size_bytes, sha256: r.sealed.sha256, modified: r.meta.modified, blob: r.sealed.blob, blob_bytes: r.sealed.blob_bytes, key: r.key, kind: airlockDefault.programName(r.meta.name) ? null : r.meta.kind, title: r.meta.title, by: lineId(), head: serial, removed: false };
           list.entries.push(entry);
           out.push(entry);
         }
@@ -2279,12 +2307,12 @@ export function createDevice({ storage, identity, owner, door = null, platform =
       }
     }
     await saveNotes();
-    // What is fetched by itself (§10.10): at most PAGE_AUTO_FETCH, or from a friend whose standing yes is on; in the order of issued_at.
+    // What is fetched by itself (§10.10): at most PAGE_AUTO_FETCH, or from a friend at level 2 or 3 (not paused); in the order of issued_at.
     const eff = effective();
     const taken = [...inbox.values()].filter((n) => n.what === "take" && !n.checked).sort((a, b) => cmp(a.body.issued_at, b.body.issued_at));
     for (const n of taken) {
       const f = eff.friends[n.body.from];
-      const standing = isObject(f) && f.receive_without_button === true;
+      const standing = isObject(f) && effectiveLevel(f) >= 2;
       // A note that would not open (or could not be fetched) is not fetched again by itself: only on *Granska*.
       if (n.held === "open" || n.held === "fetch" || notes.did[n.slot] === "unopened") continue;
       if (Math.max(n.body.item.size_bytes, n.body.blob_bytes) <= limits.PAGE_AUTO_FETCH || standing) await check(n.slot, { auto: true });
@@ -2515,6 +2543,7 @@ export function createDevice({ storage, identity, owner, door = null, platform =
       n.executable = res.executable;
       n.findings = res.findings;
       n.notes = res.notes;
+      n.nameOnly = byNameOnly(res, bytes);
     }
     // The file the owner may open, held while the owner looks at it (§10.10).
     const held = storage.file("held/" + slot);
@@ -2527,11 +2556,15 @@ export function createDevice({ storage, identity, owner, door = null, platform =
    * *Släpp in* on the phone (§10.10): a `let-in` decision with the colour shown, a `received` entry
    * naming the note's blob with the signed delivery, both heads posted at once; then `adopt`.
    */
-  async function letIn(slot, { decision = true } = {}) {
+  async function letIn(slot, { decision = true, by = null } = {}) {
     const n = inbox.get(slot);
     if (!n || !n.checked) throw deviceError("gone", "no checked note");
-    if (n.colour !== "green" && n.colour !== "yellow") throw deviceError("colour", "only green and yellow are let in");
+    // A program never lands on a phone, at any level (docs/AGENTS.md §2.3): it stays sealed until the computer takes it.
     if (n.executable) throw deviceError("program", "a program is never let in on a phone");
+    // Red goes in only unseen at level 3, and only while the friend's level, read now, says "in"
+    // (§2.3, §2.7); the owner's own press on red is unchanged.
+    const unseen = by === "level3" && !decision && letInNow(n.body.from, n.colour, n.executable, n.friendKey === true) === "in";
+    if (n.colour !== "green" && n.colour !== "yellow" && !unseen) throw deviceError("colour", "only green and yellow are let in");
     // The owner key lets in by its own word: no decision (§11.5).
     if (decision && !asOwner) await decide("let-in", { slot, note: n.body.note, colour: n.colour });
     await writeManifest((list, serial) => {
@@ -2583,17 +2616,18 @@ export function createDevice({ storage, identity, owner, door = null, platform =
    * note whose end is within KEEP_BEFORE_END. A red or yellow one writes `standing-off` with `paused`.
    */
   async function standingYes() {
-    const eff = effective();
     const byFriend = {};
     for (const n of inbox.values()) if (n.what === "take") (byFriend[n.body.from] = byFriend[n.body.from] || []).push(n);
     for (const from of Object.keys(byFriend)) {
-      const f = eff.friends[from];
-      if (!isObject(f) || f.receive_without_button !== true) continue;
       const list = byFriend[from].sort((a, b) => cmp(a.body.issued_at, b.body.issued_at));
       for (const n of list) {
         if (!n.checked) break; // an earlier note not reviewed yet: nothing after it enters by itself
-        if (n.colour !== "green" || n.executable || !n.friendKey) {
-          if (n.colour === "red" || n.colour === "yellow") await decide("standing-off", { dap_id: from, paused: { colour: n.colour, at: S.formatTime(now()) } });
+        // The friend's level read for each file, now (docs/AGENTS.md §2.7): a lowering between two files counts for the second.
+        const what = letInNow(from, n.colour, n.executable, n.friendKey === true);
+        if (what !== "in") {
+          // Something not green at level 2 pauses that friend, as the standing yes did (docs/SCREEN.md §4.3).
+          // A program only by its name waits without pausing the friend (AIRLOCK_RULES 4's review).
+          if (what === "wait-pause" && n.nameOnly !== true) await decide("standing-off", { dap_id: from, paused: { colour: n.colour, at: S.formatTime(now()) } });
           break;
         }
         if (n.inByStanding) continue;
@@ -2605,9 +2639,21 @@ export function createDevice({ storage, identity, owner, door = null, platform =
           end = null;
         }
         // On a device the computer lets the same file in later; the owner's page is the owner key, and keeps it now (§11.5).
-        if (asOwner || (end !== null && end - now() <= limits.KEEP_BEFORE_END)) await letIn(n.slot, { decision: false });
+        if (asOwner || (end !== null && end - now() <= limits.KEEP_BEFORE_END)) await letIn(n.slot, { decision: false, by: effectiveLevel(effective().friends[from]) === 3 ? "level3" : "standing_yes" });
       }
     }
+  }
+
+  /**
+   * let_in (docs/AGENTS.md §2.2, levels.js) for one file from a friend, with the friend's level as
+   * the effective state says it now: this device's own lowering acts at once, before the computer
+   * follows (§2.6). Outside projects; a file not from a friend waits.
+   */
+  function letInNow(from, colour, executable, ownKey, overLimit = false) {
+    const f = heads.state ? effective().friends[from] : null;
+    if (!isObject(f)) return "wait";
+    // Closed: a program check that did not say exactly false (a refused name has none) counts as a program.
+    return letInRule(effectiveLevel(f), colour, executable !== false, ownKey === true, false, overLimit);
   }
 
   /* ---- the owner's page: an owner with only a phone (§11.2, §11.5, §11.6) ---- */
@@ -2815,7 +2861,10 @@ export function createDevice({ storage, identity, owner, door = null, platform =
     for (const k of Object.keys(docs)) if (whole(docs[k].card)) cards[k] = docs[k].card;
     st.cards = sortedOf(cards);
     st.shut = heads.state ? shutKeys() : [];
-    st.rules = airlock.AIRLOCK_RULES || 1;
+    // Never below what the state said (AIRLOCK_RULES 4's review): a page of older rules that writes
+    // the state does not lower the rules a newer computer or page set, so no reader of older rules
+    // takes it as checking by its own (checksBy).
+    st.rules = Math.max(Number.isSafeInteger(st.rules) ? st.rules : 1, airlock.AIRLOCK_RULES || 1);
     // Part 3b-4 (§10.9, §11.12, 1.2): this owner key does `accept` and `decline`.
     st.answers = 1;
     const carried = carriedKeysFor(st);
@@ -3086,15 +3135,22 @@ export function createDevice({ storage, identity, owner, door = null, platform =
     return Object.assign({ done: true }, d, { n: 0 });
   }
 
-  /** The owner's own settings that are not decisions (§11): the standing yes turned on, the live folder, the name. */
-  async function ownerSet({ standing = null, live = null, name = null } = {}) {
+  /**
+   * The owner's own settings that are not decisions (§11): the standing yes turned on, a friend's
+   * level (docs/AGENTS.md §2.6: up to 3 only here, the owner page of an owner with only a phone, or
+   * on the computer's own screen), the live folder, the name. `standing` is the alias of `level`:
+   * on is 2, off is 1. The owner's own choice clears a pause.
+   */
+  async function ownerSet({ standing = null, level = null, live = null, name = null } = {}) {
+    if (level !== null && !(isObject(level) && (level.level === 1 || level.level === 2 || level.level === 3) && S.isDapId(level.dap_id))) throw deviceError("bad-input", "nivån är 1, 2 eller 3");
+    const lv = level !== null ? level : standing ? { dap_id: standing.dap_id, level: standing.on === true ? LEVEL_DEFAULT : 1 } : null;
     const before = grantsNow();
     await writeState((st) => {
-      if (standing && isObject(st.friends[standing.dap_id])) st.friends[standing.dap_id] = Object.assign({}, st.friends[standing.dap_id], { receive_without_button: standing.on === true, paused: null });
+      if (lv && isObject(st.friends[lv.dap_id])) st.friends[lv.dap_id] = Object.assign({}, st.friends[lv.dap_id], { level: lv.level, receive_without_button: lv.level >= 2, paused: null });
       if (live !== null) st.live = live === true;
       if (name !== null) st.me = { display_name: [...String(name).trim()].slice(0, 64).join("") };
     });
-    if (standing) subjectChanged("friend:" + standing.dap_id, null, null);
+    if (lv) subjectChanged("friend:" + lv.dap_id, null, null);
     await saveOwner();
     await carryOutOwner(before);
   }
@@ -3120,6 +3176,8 @@ export function createDevice({ storage, identity, owner, door = null, platform =
       const was = st.friends[dap_id];
       const same = isObject(was) && was.public_key === public_key;
       st.friends[dap_id] = { public_key, display_name: [...String(display_name || dap_id)].slice(0, 64).join(""), receive_without_button: same ? was.receive_without_button === true : true, paused: same && isObject(was.paused) ? was.paused : null };
+      // The level kept as it was for the same key (a second "accepted" never undoes a press); a new friend is 2 (docs/AGENTS.md §2.5).
+      st.friends[dap_id].level = same ? friendLevel(was) : LEVEL_DEFAULT;
     });
     subjectChanged("friend:" + dap_id, null, null);
     ownerSt.invite_soon = now(); // a friend added: the service is asked again soon (§11.2)
@@ -3511,7 +3569,8 @@ export function createDevice({ storage, identity, owner, door = null, platform =
         delete st.asked[old];
         delete st.asked[dap_id];
       }
-      st.friends[dap_id] = { public_key, display_name: [...String(display_name || dap_id)].slice(0, 64).join(""), receive_without_button: false, paused: null };
+      // A friend at a new address starts at level 1 (docs/AGENTS.md §11 choice B).
+      st.friends[dap_id] = { public_key, display_name: [...String(display_name || dap_id)].slice(0, 64).join(""), receive_without_button: false, paused: null, level: 1 };
       st.declined = (Array.isArray(st.declined) ? st.declined : []).filter((x) => x !== old && x !== dap_id).concat([old]).slice(-1000);
     });
     subjectChanged("friend:" + old, null, null);
@@ -3731,7 +3790,11 @@ export function createDevice({ storage, identity, owner, door = null, platform =
     if (h.reserve !== null && r.usage + coming + size > r.quota - h.reserve) return { ok: false, why: NO_ROOM_PHONE };
     return { ok: true, why: null };
   }
-  async function takeFetched({ from, display_name = "", item, bytes, standing = false, via = "agent" }) {
+  // The limits that are the sender's own doing: only these pause a friend at level 3 (attacker-ATK-5,
+  // honest-M1), and only for what the friend pushed. One large file, or a full inbox other senders
+  // filled, or the phone's own room, is only a refusal.
+  const SENDER_LIMITS = Object.freeze(["för många filer väntar redan från den vännen", "avsändarens kvot är full"]);
+  async function takeFetched({ from, display_name = "", item, bytes, standing = false, via = "agent", pushed = true }) {
     await start();
     if (!asOwner) throw deviceError("kind", "only the owner's page fetches from friends");
     if (!S.isDapId(from) || !isObject(item) || !(bytes instanceof Uint8Array)) throw deviceError("bad-input", "a file from a friend");
@@ -3739,7 +3802,14 @@ export function createDevice({ storage, identity, owner, door = null, platform =
     // Asked again as it lands: the same file from the same sender is taken once, however many offers named it.
     if (await alreadyHave(from, typeof item.sha256 === "string" ? item.sha256 : toHex(sha256(bytes)))) return { skipped: true, why: "redan mottagen" };
     const can = await canReceive(from, bytes.length);
-    if (!can.ok) throw deviceError("room", can.why);
+    if (!can.ok) {
+      // Over a limit: refused at every level; at level 3 it is a hard fault and pauses that friend
+      // (docs/AGENTS.md §2.2, §2.5, choice D). The level is kept for when the owner turns it on again.
+      if (pushed !== false && SENDER_LIMITS.includes(can.why) && heads.state && effectiveLevel(effective().friends[from]) === 3) {
+        await ownerDecide("standing-off", { dap_id: from, paused: { colour: "red", at: S.formatTime(now()) } });
+      }
+      throw deviceError("room", can.why);
+    }
     const wire = {};
     for (const k of ["id", "title", "kind", "filename", "size_bytes", "sha256", "summary"]) if (own(item, k)) wire[k] = item[k];
     // The colour, decided closed (§10.10): a check that cannot run here is yellow, never green.
@@ -3753,7 +3823,7 @@ export function createDevice({ storage, identity, owner, door = null, platform =
     const rec = { id, from, display_name: codeSlice(String(display_name || ""), 64), via, item: wire, at: Math.floor(now() / 1000), expires: now() + limits.PAGE_HELD_DAYS, standing: standing === true };
     if (res.hold) Object.assign(rec, { colour: "yellow", filename: airlockDefault.cleanName(wire.filename, 128, "") || "fil", executable: false, findings: [], notes: [] });
     else if (res.refused) Object.assign(rec, { colour: "red", filename: null, executable: false, findings: [], notes: [], refusedName: true });
-    else Object.assign(rec, { colour: res.colour, filename: res.filename, executable: !!res.executable, findings: res.findings || [], notes: res.notes || [] });
+    else Object.assign(rec, { colour: res.colour, filename: res.filename, executable: !!res.executable, findings: res.findings || [], notes: res.notes || [], nameOnly: byNameOnly(res, bytes) });
     // Sealed at once under a file key of its own: what was received never lies in the page's storage in clear.
     const fileKey = random(32);
     const salt = random(32);
@@ -3768,33 +3838,53 @@ export function createDevice({ storage, identity, owner, door = null, platform =
     fetched.set(id, rec);
     await saveFetched();
     changed();
-    // The standing yes (docs/SCREEN.md §4.3): green and no program, from a friend whose own key vouched for it.
-    const f = heads.state ? effective().friends[from] : null;
-    if (isObject(f) && f.receive_without_button === true) {
-      if (rec.colour === "green" && !rec.executable && rec.standing) {
-        try {
-          await letInFetched(id);
-        } catch (e) {
-          if (!(e instanceof DeputyNo) && e.code !== "no-deputy") throw e;
-        }
-      } else if (rec.colour === "red" || rec.colour === "yellow") await ownerDecide("standing-off", { dap_id: from, paused: { colour: rec.colour, at: S.formatTime(now()) } });
-    }
+    // The friend's level decides (docs/AGENTS.md §2.2), read now that the file has come (§2.7):
+    // level 2 is the standing yes as before (docs/SCREEN.md §4.3), level 3 lets in every colour, a
+    // program never (it stays sealed here until the computer takes it).
+    const what = letInNow(from, rec.colour, rec.executable, rec.standing === true);
+    if (what === "in") {
+      try {
+        await letInFetched(id, { by: effectiveLevel(effective().friends[from]) === 3 ? "level3" : "standing_yes" });
+      } catch (e) {
+        if (!(e instanceof DeputyNo) && e.code !== "no-deputy" && e.code !== "level") throw e;
+      }
+    } else if (what === "wait-pause" && rec.nameOnly !== true) await ownerDecide("standing-off", { dap_id: from, paused: { colour: rec.colour, at: S.formatTime(now()) } });
     return fetched.has(id) ? viewFetched(fetched.get(id)) : { id, let_in: true, colour: rec.colour };
   }
   function viewFetched(r) {
     return { id: r.id, from: r.from, display_name: r.display_name, via: r.via, name: r.filename, size_bytes: r.item.size_bytes, colour: r.colour, executable: !!r.executable, findings: plain(r.findings || []), notes: plain(r.notes || []), at: r.at };
   }
-  /** *Släpp in* of a fetched file (§11.5, choice G a): its sealed bytes put in the vault, and a `received` entry naming them. */
-  async function letInFetched(id) {
+  /**
+   * *Släpp in* of a fetched file (§11.5, choice G a): its sealed bytes put in the vault, and a
+   * `received` entry naming them. `by` "standing_yes" or "level3" is a file let in without a press
+   * (docs/AGENTS.md §2.3): only while the friend's level, read now, still says "in" (a lowering
+   * while the file was on its way counts, §2.7), and then red goes in too at level 3. A program
+   * never lands on a phone, at any level.
+   */
+  async function letInFetched(id, { by = null } = {}) {
     await start();
     await loadFetched();
     const r = fetched.get(id);
     if (!r) throw deviceError("gone", "no such file");
-    if (r.colour !== "green" && r.colour !== "yellow") throw deviceError("colour", "only green and yellow are let in");
-    if (r.executable) throw deviceError("program", "a program is never let in on a phone");
+    if (r.executable || r.refusedName) throw deviceError("program", "a program is never let in on a phone");
+    const unseen = by === "standing_yes" || by === "level3";
+    if (unseen) {
+      const what = letInNow(r.from, r.colour, r.executable, r.standing === true);
+      if (what !== "in" || (by === "level3") !== (effectiveLevel(effective().friends[r.from]) === 3)) throw deviceError("level", "väntar på ditt ja");
+    }
+    if (r.colour !== "green" && r.colour !== "yellow" && by !== "level3") throw deviceError("colour", "only green and yellow are let in");
     if (!deputy) throw deviceError("no-deputy", "the cloud is not made yet");
     const part = storage.file("held/" + id + ".sealed");
     await on("file", (l) => l.filePut({ kind: "blob", blob: r.sealed.blob }, r.sealed.blob_bytes, (at, n) => part.read(at, n)));
+    if (unseen && letInNow(r.from, r.colour, r.executable, r.standing === true) !== "in") {
+      // Lowered while the bytes went up (§2.7): the file waits after all, and its blob goes again.
+      try {
+        await on("small", (l) => l.post("drop", { blobs: [r.sealed.blob], notes: [], requests: [] }));
+      } catch (e) {
+        if (!(e instanceof DeputyNo)) throw e;
+      }
+      throw deviceError("level", "väntar på ditt ja");
+    }
     const key = toHex(await unwrapFileKey(keys.wrap, fromBase64(r.key)));
     let written = null;
     await writeManifest((list, serial) => {
@@ -3942,7 +4032,45 @@ export function createDevice({ storage, identity, owner, door = null, platform =
       fetched: fetched ? [...fetched.values()].map(viewFetched) : [],
       // Part 3b-4 (§11.12, 1.5): friend requests as every device shows them, by the one function.
       requests: requestsView(),
+      // Build step 5 (docs/AGENTS.md §3.8, §7.3): the owner's projects as the effective state says
+      // them, only when the owner key writes the state's `projects` (a computer of step 5 or later):
+      // a computer from before would refuse a project decision as an unknown kind.
+      projects: eff && Array.isArray(eff.projects) ? projectsView(eff, list) : null,
     };
+  }
+
+  /** The screen's rows of the projects (projects-core.js screenProjects), and this device's pending decisions about them. */
+  function projectsView(eff, list) {
+    const pending = mine.decisions.filter((d) => d.n > appliedFor(me) && typeof d.kind === "string" && d.kind.startsWith("project-")).map((d) => d.id);
+    return screenProjects({ rows: eff.projects, list: list ? list.entries : [], friends: eff.friends, pending, blocked: eff.blocked, now: now(), parseTime: S.parseTime });
+  }
+
+  /**
+   * One of my side's files of a project, for the owner's press on the phone (§3.8, honest-M11):
+   * fetched on demand from the vault, checked as every unsealing is, and kept on the phone within
+   * its project budget (PAGE_PROJECT_MAX a project, PAGE_PROJECTS_MAX in all; the file opened
+   * longest ago leaves first, and an older version of the same path at once). Gives its bytes.
+   */
+  async function projectFile(project, path, { onProgress = null } = {}) {
+    await start();
+    const e = heads.manifest ? projectEntries(heads.manifest.list.entries, project).find((x) => x.path === path) : null;
+    if (!e) throw deviceError("gone", "no such file");
+    const keptRows = Array.isArray(await storage.get("project_kept")) ? await storage.get("project_kept") : [];
+    const name = (k) => "project/" + k.project + "/" + k.sha256;
+    const had = keptRows.find((k) => k.project === project && k.path === path && k.sha256 === e.sha256);
+    let bytes = null;
+    if (had) {
+      const f = storage.file(name(had));
+      const n = await f.size();
+      if (n === e.size_bytes) bytes = await f.read(0, n);
+      if (bytes && shaHex(bytes) !== e.sha256) bytes = null;
+    }
+    if (!bytes) bytes = await fetchEntry(e.id, { onProgress });
+    const plan = keepPlan(keptRows, { project, path, sha256: e.sha256, size: bytes.length, at: now() }, { perProject: limits.PAGE_PROJECT_MAX, total: limits.PAGE_PROJECTS_MAX });
+    for (const k of plan.drop) if (!plan.keep.some((x) => name(x) === name(k))) await storage.file(name(k)).remove();
+    if (plan.fits && !had) await storage.file(name({ project, sha256: e.sha256 })).write(bytes);
+    await storage.put("project_kept", plan.keep);
+    return { name: e.name, path: e.path, bytes };
   }
 
   /**
@@ -3954,10 +4082,17 @@ export function createDevice({ storage, identity, owner, door = null, platform =
   function screenOf(eff) {
     const st = stateList();
     const friends = {};
+    // Whether the state list was written by a computer (or owner page) that knows levels: it writes
+    // `level` on every friend. One from before levels (a Mac still on 0.10.0) refuses a `level-down`
+    // as an unknown kind, so its friends get no `level` here and the screen keeps the switch, asking
+    // friends/direction (`standing-off`), which every computer knows (honest-M2).
+    const stFriends = isObject(st.friends) ? st.friends : {};
+    const levelsKnown = asOwner || levelsKnownIn(stFriends);
     for (const id of Object.keys(eff.friends)) {
       const f = eff.friends[id];
       if (!isObject(f)) continue;
       friends[id] = { display_name: typeof f.display_name === "string" && f.display_name ? f.display_name : id, receive_without_button: f.receive_without_button === true, paused: isObject(f.paused) ? plain(f.paused) : null };
+      if (levelsKnown) friends[id].level = friendLevel(f);
     }
     const asked = {};
     for (const id of Object.keys(isObject(eff.asked) ? eff.asked : {})) asked[id] = isObject(eff.asked[id]) && typeof eff.asked[id].display_name === "string" ? eff.asked[id].display_name : id;
@@ -4025,6 +4160,11 @@ export function createDevice({ storage, identity, owner, door = null, platform =
     discard,
     view,
     fetchEntry,
+    projectFile,
+    /** My side's current files of one project (§3.8), as the list held names them. */
+    projectFiles: (id) => (heads.manifest ? projectEntries(heads.manifest.list.entries, id) : []),
+    /** What a phone keeps of opened project files (§3.8): [{ project, path, sha256, size, at }]. */
+    projectKept: async () => (Array.isArray(await storage.get("project_kept")) ? plain(await storage.get("project_kept")) : []),
     /** For a press that needs the newest list (the files view): the list held, entries as the screen may show them. */
     entries: () => (heads.manifest ? plain(heads.manifest.list.entries).map((e) => ({ id: e.id, place: e.place, name: e.name, size_bytes: e.size_bytes, removed: e.removed })) : []),
     /** *Hämta mer per dag* (§10.10): PAGE_DAY_BYTES for this page, at most 2 GiB. */

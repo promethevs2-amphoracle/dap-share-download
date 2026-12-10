@@ -50,6 +50,7 @@ import { friendLine, keptKeys, pageKeys, DeputyNo, LIMITS as DEVICE_LIMITS } fro
 import { openLink as openLinkDefault, listenRelay as listenRelayDefault, linkError, RELAY_REASONS } from "./link.js";
 import { toHex, fromHex, toBase64, fromBase64, fingerprint } from "./noise.js";
 import { grantSerialTaken } from "./grants.js";
+import { friendLevel } from "./levels.js";
 import * as S from "./seal.js";
 import { sha256 } from "../vendor/noble.js";
 
@@ -187,7 +188,7 @@ export async function ownerContacts(o, { now = () => Date.now(), limits = AGENT_
   const c = {
     friend(id) {
       const f = st().friends[id];
-      return isObject(f) ? { display_name: typeof f.display_name === "string" && f.display_name ? f.display_name : id, public_key: typeof f.public_key === "string" ? f.public_key : null, receive_without_button: f.receive_without_button === true } : null;
+      return isObject(f) ? { display_name: typeof f.display_name === "string" && f.display_name ? f.display_name : id, public_key: typeof f.public_key === "string" ? f.public_key : null, receive_without_button: f.receive_without_button === true, level: friendLevel(f) } : null;
     },
     friends: () => Object.keys(st().friends).sort().map((id) => Object.assign({ dap_id: id }, c.friend(id))),
     // Part 3b-4 (§11.12, 1.8, 1.12): the requests that wait are the state's, as every device reads them.
@@ -708,12 +709,12 @@ export async function createOwnerAgent({ owner: o, door, relay = null, dial = nu
     }
     return can.ok;
   }
-  async function onReceived({ peer, item, bytes, session, standing = null, via = "agent" }) {
+  async function onReceived({ peer, item, bytes, session, standing = null, via = "agent", pressed = false }) {
     const f = contacts.friend(peer.dap_id);
     const name = (f && f.display_name) || (session && session.peer && session.peer.display_name) || peer.dap_id;
     // The standing yes only for what the friend's own key vouched for (§4.2): the key their session proved, which is the one held.
     const own_ = standing === null ? !!(f && f.public_key && f.public_key === peer.public_key) : standing;
-    const r = await core.takeFetched({ from: peer.dap_id, display_name: name, item, bytes, standing: own_, via });
+    const r = await core.takeFetched({ from: peer.dap_id, display_name: name, item, bytes, standing: own_, via, pushed: pressed !== true });
     if (r && r.skipped) return { skipped: true, why: r.why };
     return { delivery_id: r.id, colour: r.colour, let_in: r.let_in === true };
   }
@@ -1177,7 +1178,7 @@ export async function createOwnerAgent({ owner: o, door, relay = null, dial = nu
     }
     const item = {};
     for (const k of ["id", "title", "kind", "filename", "size_bytes", "sha256", "summary"]) if (own(it, k)) item[k] = it[k];
-    const r = await onReceived({ peer: shelf.peer, item, bytes, session: { id: it.blob, peer: shelf.peer }, standing: shelf.standing === true, via: "deputy" });
+    const r = await onReceived({ peer: shelf.peer, item, bytes, session: { id: it.blob, peer: shelf.peer }, standing: shelf.standing === true, via: "deputy", pressed: true });
     if (r && r.skipped) return { item_id: it.id, status: "skipped", reason: r.why };
     return Object.assign({ item_id: it.id, status: "received" }, r);
   }

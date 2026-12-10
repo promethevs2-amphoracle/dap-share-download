@@ -22,14 +22,16 @@
 import { createDevice, makeDeviceIdentity, deviceLimits, deviceError, DeputyNo } from "./device-core.js";
 import { leaveOwner, takeOver as takeOverDefault, takingMade } from "./owner-core.js";
 import { createIdentity as createIdentityDefault } from "./noise.js";
-import { formatTime } from "./seal.js";
+import { formatTime, parseTime } from "./seal.js";
 import { DECISION_KINDS } from "./decisions.js";
+import { friendLevel } from "./levels.js";
 import * as airlockDefault from "./airlock.js";
+import { DEVICE_PRESSES, pressDecision, projectOfPlace } from "./projects-core.js";
 
 /** What a device answers itself (§10.12). `folder` is the list Dela picks its files from (the build's decision, §10.12). */
 export const DEVICE_GET = Object.freeze(["state", "files", "ping", "folder"]);
 /** What a device does when it is pressed (§10.12): each one of what NAME_IS says. */
-export const DEVICE_POST = Object.freeze(["release", "discard", "friends", "friends/decline", "friends/block", "friends/unblock", "friends/remove", "friends/direction", "friends/unask", "friends/ask", "policy", "policy/remove", "policy/remove_for", "files/remove", "device/shut", "device/shut_back", "device/fetch", "device/day_bytes"]);
+export const DEVICE_POST = Object.freeze(["release", "discard", "friends", "friends/decline", "friends/block", "friends/unblock", "friends/remove", "friends/direction", "friends/level", "friends/unask", "friends/ask", "policy", "policy/remove", "policy/remove_for", "files/remove", "device/shut", "device/shut_back", "device/fetch", "device/day_bytes", "ai/remove", ...Object.keys(DEVICE_PRESSES)]);
 /**
  * What each name of DEVICE_POST is (§10.12): a decision of §10.9 (its kind), a manifest write of
  * §10.7, or one of the four that act on the page alone. A test checks every name against it, and
@@ -45,6 +47,8 @@ export const NAME_IS = Object.freeze({
   "friends/unblock": ["decision", "unblock"],
   "friends/remove": ["decision", "remove"],
   "friends/direction": ["decision", "standing-off"],
+  // Levels per friend (docs/AGENTS.md §2.6): a device only lowers, at once, as `level-down`.
+  "friends/level": ["decision", "level-down"],
   "friends/unask": ["decision", "unask"],
   "friends/ask": ["decision", "ask"],
   policy: ["decision", "share"],
@@ -55,6 +59,11 @@ export const NAME_IS = Object.freeze({
   "device/shut_back": ["page", "shut_back"],
   "device/fetch": ["page", "fetch"],
   "device/day_bytes": ["page", "day_bytes"],
+  // *Ta bort* on one of the owner's AI connections (docs/AGENTS.md §4.5, §7.3): narrows, at once.
+  "ai/remove": ["decision", "ai-remove"],
+  // Projects (docs/AGENTS.md §4.5, §7.3's device column): Pausa, Stoppa, Nej tack at once; Starta
+  // samarbetet, Fortsätt, Ändra deadline and an answer to a change wait for the computer.
+  ...Object.fromEntries(Object.entries(DEVICE_PRESSES).map(([name, kind]) => [name, ["decision", kind]])),
 });
 /** What every other name is answered (§10.12). */
 export const ONLY_COMPUTER = "bara när datorn är på";
@@ -240,14 +249,17 @@ export function createDoor({ core, owner, computerName = () => "", persisted = (
       .sort()
       .map((id) => {
         const f = s.friends[id];
-        return { dap_id: id, display_name: f.display_name, lane: "friend", receive_without_button: f.receive_without_button === true, paused: f.paused || null, device_pending: !!pendingFor[id] };
+        // `level` only where the computer's state list knows levels (device-core screenOf, honest-M2).
+        const c = { dap_id: id, display_name: f.display_name, lane: "friend", receive_without_button: f.receive_without_button === true, paused: f.paused || null, device_pending: !!pendingFor[id] };
+        if (typeof f.level === "number") c.level = f.level;
+        return c;
       });
     // Part 3b-4 (§11.12, 1.5, 1.6): a request accepted on a device, and the yes of somebody asked,
     // among the friends with *Görs när datorn är på* until the owner key has done them.
     const rq = v.requests || { answers: false, waiting: [], answered: [], yes: [], held: 0 };
     for (const r of [].concat(rq.answered || [], rq.yes || [])) {
       if (contacts.some((c) => c.dap_id === r.dap_id)) continue;
-      contacts.push({ dap_id: r.dap_id, display_name: r.display_name || r.dap_id, lane: "friend", receive_without_button: false, paused: null, device_pending: true, accepted: true });
+      contacts.push({ dap_id: r.dap_id, display_name: r.display_name || r.dap_id, lane: "friend", receive_without_button: false, level: 2, paused: null, device_pending: true, accepted: true });
     }
     const inbox = v.notes.map((n) => {
       const checkedOk = n.checked === true;
@@ -326,6 +338,8 @@ export function createDoor({ core, owner, computerName = () => "", persisted = (
       asked: Object.keys(s.asked).sort(),
       asked_names: Object.assign({}, s.asked),
       policies: policies(),
+      // Build step 5 (docs/AGENTS.md §3.8, §7.3): only when the owner key writes the state's projects.
+      ...(Array.isArray(v.projects) ? { projects: v.projects } : {}),
       shelves: [],
       advisor: null,
       today: null,
@@ -383,6 +397,23 @@ export function createDoor({ core, owner, computerName = () => "", persisted = (
     "friends/remove": (b) => (isDapId(b.dap_id) ? decide("remove", { dap_id: b.dap_id }) : ok({ ok: false })),
     // A remote may only turn the standing yes off (docs/REMOTE.md §4), and so may a device.
     "friends/direction": (b) => (b.receive_without_button !== false ? Promise.resolve(refusal("bara på datorn")) : isDapId(b.dap_id) ? decide("standing-off", { dap_id: b.dap_id, paused: null }) : ok({ ok: false })),
+    // A friend's level (docs/AGENTS.md §2.6): lowered from any device at once (`level-down`, which this
+    // device applies to what it lets in and the grants it signs before the computer follows); a raise
+    // only on the computer's own screen or the owner page of an owner with only a phone.
+    "friends/level": (b) => {
+      const level = b.level;
+      if (!isDapId(b.dap_id) || (level !== 1 && level !== 2 && level !== 3)) return Promise.resolve(ok({ ok: false, error: "nivån är 1, 2 eller 3" }));
+      const f = screen().friends[b.dap_id];
+      if (!f) return Promise.resolve(ok({ ok: false, reason: "inte en vän" }));
+      const now = typeof f.level === "number" ? friendLevel(f) : f.receive_without_button === true ? 2 : 1;
+      // Level 1 from a paused line (*OK*) clears the pause mark, as before levels (honest-M3); and a
+      // computer from before levels knows no `level-down` (honest-M2): both are `standing-off` with
+      // no mark, level 1 on every applier.
+      if (level === 1 && (f.paused || (typeof f.level !== "number" && now > 1))) return decide("standing-off", { dap_id: b.dap_id, paused: null });
+      if (level > now) return Promise.resolve(refusal("bara på datorn"));
+      if (level === now) return Promise.resolve(ok({ ok: true, level: now }));
+      return decide("level-down", { dap_id: b.dap_id, level });
+    },
     "friends/unask": (b) => (isDapId(b.dap_id) ? decide("unask", { dap_id: b.dap_id }) : ok({ ok: false })),
     "friends/ask": (b) => {
       if (!isDapId(b.dap_id)) return Promise.resolve(ok({ ok: false, error: "inte en adress" }));
@@ -479,7 +510,24 @@ export function createDoor({ core, owner, computerName = () => "", persisted = (
       await core.setDayBytes(b.n);
       return ok();
     },
+    "ai/remove": (b) => (typeof b.id === "string" && /^[0-9a-f]{16}$/.test(b.id) ? decide("ai-remove", { conn: b.id }) : ok({ ok: false })),
+    ...Object.fromEntries(Object.keys(DEVICE_PRESSES).map((name) => [name, (b) => projectPress(name, b)])),
   };
+
+  /**
+   * A project's press on a device (docs/AGENTS.md §4.5, §7.3): the decision of its kind about the
+   * row the screen showed, as the effective state has it now. Narrowing ones act at once; widening
+   * ones wait (`later`, *Görs när datorn är på*).
+   */
+  function projectPress(name, b) {
+    const rows = view().projects;
+    if (!Array.isArray(rows)) return Promise.resolve(refusal(ONLY_COMPUTER));
+    const shown = rows.find((p) => p.id === b.id) || null;
+    const row = shown ? { id: shown.id, state: shown.state, round: shown.round ? shown.round.n : 0, round_hash: shown.round ? shown.round.hash : null, round_from: shown.round ? (shown.round.from_me ? "me" : "friend") : null, paused_by: shown.paused_by, change: shown.change ? shown.change.hash : null, deadline: shown.my_deadline } : null;
+    const r = pressDecision(name, b, row, { parseTime, formatTime });
+    if (r.error) return Promise.resolve(r.error === ONLY_COMPUTER ? refusal(ONLY_COMPUTER) : ok({ ok: false, error: r.error }));
+    return decide(r.kind, r.members);
+  }
 
   /** One question of the screen's, answered as the agent's API answers it: { status, body }. */
   async function ask(method, name, body) {
@@ -492,6 +540,13 @@ export function createDoor({ core, owner, computerName = () => "", persisted = (
         const place = String(b.place);
         const v = view();
         if (place === "received") return { status: 200, body: { place, files: v.received.map((r) => ({ name: r.name, size: r.size_bytes, modified: whole(r.modified) ? r.modified : 0, waits: true })) } };
+        const pid = projectOfPlace(place);
+        if (pid) {
+          // A project's files on the phone (docs/AGENTS.md §3.8, §7.1): my side's, as the vault holds them, by path.
+          const p = (v.projects || []).find((x) => x.id === pid);
+          if (!p) return { status: 404, body: { error: "ingen sådan plats" } };
+          return { status: 200, body: { place, project: { id: p.id, name: p.name, friend_name: p.friend_name }, files: core.projectFiles(pid).map((f) => ({ name: f.path, size: f.size_bytes, modified: whole(f.modified) ? f.modified : 0, kind: f.kind })) } };
+        }
         if (place !== "share" && place !== "library") return { status: 404, body: { error: "ingen sådan plats" } };
         return { status: 200, body: { place, files: v.files.filter((f) => f.place === place).map((f) => ({ name: f.name, size: f.size_bytes, modified: whole(f.modified) ? f.modified : 0, later: !!f.later, held: !!f.held })) } };
       }
@@ -537,6 +592,20 @@ export function createDoor({ core, owner, computerName = () => "", persisted = (
     busy: () => working > 0,
     /** A file of the vault to the phone (an own file, or one let in), whole and checked (§10.10). Gives { name, size, bytes }. */
     async download({ place, name, onProgress = null }) {
+      const pid = projectOfPlace(String(place));
+      if (pid) {
+        // Fetched when the owner opens it, kept within the phone's project budget (§3.8).
+        working++;
+        try {
+          const r = await core.projectFile(pid, String(name), { onProgress: onProgress ? (got, total) => onProgress(got, total) : null });
+          return { name: r.name, size: r.bytes.length, bytes: r.bytes };
+        } catch (e) {
+          if (e && e.device) throw Object.assign(new Error("finns inte"), { code: "refused", status: 404, remote: true });
+          throw e;
+        } finally {
+          working--;
+        }
+      }
       const e = entryOf(String(place), String(name));
       if (!e) throw Object.assign(new Error("finns inte"), { code: "refused", status: 404, remote: true });
       working++;
@@ -572,7 +641,7 @@ export function createDoor({ core, owner, computerName = () => "", persisted = (
 /* ------------------------------ the page as a device (§10.1) ------------------------------ */
 
 /** What device-core does, one at a time: a sync and a press, or two presses, never write over each other's heads and grants. */
-const SERIAL = ["start", "takeDevice", "sync", "resume", "flushHeads", "add", "cancel", "remove", "decide", "shut", "shutBack", "check", "letIn", "discard", "fetchEntry", "setDayBytes"];
+const SERIAL = ["start", "takeDevice", "sync", "resume", "flushHeads", "add", "cancel", "remove", "decide", "shut", "shutBack", "check", "letIn", "discard", "fetchEntry", "projectFile", "setDayBytes"];
 export function oneAtATime(core) {
   let chain = Promise.resolve();
   let waiting = 0;

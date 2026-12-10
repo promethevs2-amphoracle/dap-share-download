@@ -50,7 +50,7 @@ const unref = (t) => {
 };
 
 /** What the owner's page answers besides a device's (§11): each name and what it does. */
-export const OWNER_POST = Object.freeze(["live", "friends/direction", "owner/pair", "owner/cancel", "owner/answer", "owner/remove", "owner/again", "owner/strangers", "owner/lost_seen"]);
+export const OWNER_POST = Object.freeze(["live", "friends/direction", "friends/level", "owner/pair", "owner/cancel", "owner/answer", "owner/remove", "owner/again", "owner/strangers", "owner/lost_seen"]);
 /**
  * What the owner's page answers as the owner's agent (§11.3, part 3b-2's last third), under the
  * computer's own names and in its shapes: the meeting window's code, meeting, finding people and
@@ -495,6 +495,17 @@ export function createOwnerPage({ store, config = {}, nav = typeof navigator !==
       try {
         await o.core.ownerSet({ standing: { dap_id: b.dap_id, on: b.receive_without_button === true } });
         return ok();
+      } catch (e) {
+        return no(e);
+      }
+    },
+    // A friend's level (docs/AGENTS.md §2.6): the owner page of an owner with only a phone is the owner
+    // key's own screen, so it may raise to 3 as the computer's own screen may (the screen asks twice).
+    "friends/level": async (b) => {
+      if (!isDapId(b.dap_id) || (b.level !== 1 && b.level !== 2 && b.level !== 3)) return ok({ ok: false, error: "nivån är 1, 2 eller 3" });
+      try {
+        await o.core.ownerSet({ level: { dap_id: b.dap_id, level: b.level } });
+        return ok({ ok: true, level: b.level });
       } catch (e) {
         return no(e);
       }

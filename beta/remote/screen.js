@@ -47,7 +47,7 @@
       "t.ex. design, Lissabon, jazz, AI-agenter": "e.g. design, Lisbon, jazz, AI agents",
       "Spara": "Save",
       "Gillar: ": "Likes: ",
-      "nivå 3: delar själv med vänner, utan gränser": "level 3: shares with friends by itself, without limits",
+      "Delar fritt: delar själv med vänner, utan gränser": "Shares freely: shares with friends by itself, without limits",
       "Lägg här det du gärna ger bort. Din AI-agent väljer härifrån åt dina vänner: {p}": "Put here what you would happily give away. Your AI agent picks from here for your friends: {p}",
       "Ditt bibliotek": "Your library",
       "Sparat. Dina vänner får det vid nästa möte.": "Saved. Your friends get it at your next meeting.",
@@ -122,14 +122,24 @@
       "Den som ska hämta behöver din adress (överst på sidan) och, om du valde en kod, koden.": "Whoever fetches needs your address (at the top of the page) and, if you chose a code, the code.",
       "Din AI-agent": "Your AI agent",
       "Vad den får göra": "What it may do",
+      "Din agent": "Your agent",
+      "Tittar": "Looks",
+      "Föreslår (rekommenderas)": "Suggests (recommended)",
+      "Delar inom gränser": "Shares within limits",
+      "Delar fritt": "Shares freely",
+      "Pausad nu: allt från {name} väntar tills du slår på igen.": "Paused now: everything from {name} waits until you turn it on again.",
+      "Släpp in de {n} som väntar från {name}?": "Let in the {n} waiting from {name}?",
+      "Släpp in": "Let in",
+      "Släpp in {name}s ändringar ({n})": "Let in {name}'s changes ({n})",
+      "Inte nu": "Not now",
+      "{n} insläppta": "{n} let in",
+      "{n} insläppta, {m} väntar kvar": "{n} let in, {m} still wait",
       "ingenting, avstängd": "nothing, switched off",
       "titta: ser mappen och läget": "look: sees the folder and what is going on",
       "föreslå: du säger ja eller nej (rekommenderas)": "propose: you say yes or no (recommended)",
       "dela inom dina regler": "share inside your rules",
       "Avstängd. Ingen AI-agent kommer åt DAP-Share.": "Switched off. No AI agent can reach DAP-Share.",
       "Din AI-agent föreslår att du delar": "Your AI agent proposes that you share",
-      "Kopiera för Claude Desktop": "Copy for Claude Desktop",
-      "Kopiera för Codex": "Copy for Codex",
       "Kopierat. Klistra in i Claude Desktop.": "Copied. Paste it into Claude Desktop.",
       "Kopierat. Klistra in i ~/.codex/config.toml.": "Copied. Paste it into ~/.codex/config.toml.",
       "Markera raderna och kopiera dem själv": "Select the lines and copy them yourself",
@@ -199,7 +209,6 @@
       "i hubben": "in the hub",
       "väntar": "waiting",
       "i hubben ({f})": "in the hub ({f})",
-      "Släpp in": "Let in",
       "Kasta": "Discard",
       "Tomt.": "Empty.",
       "Vänförfrågan från": "Friend request from",
@@ -221,10 +230,10 @@
       "till {when}": "until {when}",
       "delat av rådgivaren": "shared by the advisor",
       "Sluta dela": "Stop sharing",
-      "nivå 0, titta: ser mappen och läget, inget mer": "level 0, look: sees the folder and the state, nothing more",
-      "nivå 1, föreslå: lägger förslag här, du säger ja eller nej": "level 1, propose: puts proposals here, you say yes or no",
-      "nivå 2, inom regler: delar själv, men bara inom dina regler": "level 2, within rules: shares by itself, but only within your rules",
-      "En modell kan tala med agenten ({level}). Den når aldrig knappen, slussen, vännerna eller innehållet.": "A model can talk to the agent ({level}). It never reaches the button, the airlock, the friends or the content.",
+      "Tittar: ser mappen och läget, inget mer": "Looks: sees the folder and the state, nothing more",
+      "Föreslår: lägger förslag här, du säger ja eller nej": "Suggests: puts proposals here, you say yes or no",
+      "Delar inom gränser: delar själv, men bara inom dina regler": "Shares within limits: shares by itself, but only within your rules",
+      "En modell kan tala med agenten ({level}). Den når aldrig knappen, slussen, vännerna eller innehållet, utom filerna i ditt bibliotek om du tillåtit det.": "A model can talk to the agent ({level}). It never reaches the button, the airlock, the friends or the content, except the files in your library if you allowed it.",
       " Regler: {aud}, högst {h} h, högst {f} filer åt gången": " Rules: {aud}, at most {h} h, at most {f} files at a time",
       ", bara {x}": ", only {x}",
       "du sa ja": "you said yes",
@@ -414,8 +423,6 @@
       "Ingen ska ta över": "Nobody is to take over",
       "Den här telefonen får ta över om datorn försvinner": "This phone may take over if the computer is gone",
       "Ingen telefon tar över om datorn försvinner": "No phone takes over if the computer is gone",
-      "Slå på": "Turn on",
-      "Stäng av": "Turn off",
       "säger att den är {p}": "says it is {p}",
       "annat": "something else",
       "ny nyckel {d}": "new key {d}",
@@ -465,7 +472,7 @@
       "Det du gillar · Biblioteket": "What you like · The library",
       "Vänner får": "Friends get",
       "Koppla Claude eller Codex": "Connect Claude or Codex",
-      "Raderna som låter en modell tala med agenten på den här datorn. Den når aldrig knappen, slussen, vännerna eller innehållet.": "The lines that let a model talk to the agent on this computer. It never reaches the button, the airlock, the friends or the content.",
+      "Raderna som låter en modell tala med agenten på den här datorn. Den når aldrig knappen, slussen, vännerna eller innehållet, utom filerna i ditt bibliotek om du tillåtit det.": "The lines that let a model talk to the agent on this computer. It never reaches the button, the airlock, the friends or the content, except the files in your library if you allowed it.",
       "Inkorg och journal": "Inbox and journal",
       "Språk · Om · Integritet": "Language · About · Privacy",
       "Senast avgjorda förslag": "The last proposals decided",
@@ -567,7 +574,6 @@
       "Krypterat hela vägen via {host}": "Encrypted all the way via {host}",
       "Inget relä": "No relay",
       "Förseglat tills du säger ja.": "Sealed until you say yes.",
-      "Du väljer dina vänner. Din agent väljer ur ditt bibliotek åt var och en. Det som kommer in väntar förseglat tills du säger ja.": "You choose your friends. Your agent picks from your library for each of them. What comes in waits sealed until you say yes.",
       "Har du fått en kod? Dela → Hämta med en kod.": "Were you given a code? Share → Fetch with a code.",
       "{n} fil": "{n} file",
       "{n} filer": "{n} files",
@@ -615,8 +621,8 @@
       "{n} delning stoppad": "{n} share stopped",
       "{n} delningar stoppade": "{n} shares stopped",
       "tittar": "looks",
-      "föreslår": "proposes",
-      "delar inom regler": "shares within rules",
+      "föreslår": "suggests",
+      "delar inom gränser": "shares within limits",
       "delar fritt": "shares freely",
       "läser biblioteket": "reads the library",
       "hitta dig": "find you",
@@ -635,6 +641,7 @@
       "Från din telefon": "From your phone",
       "Mötas": "Meet",
       "bara på datorn": "only on the computer",
+      "filen kan inte visas här": "the file cannot be shown here",
       "Delat": "Shared",
       "Bibliotek": "Library",
       "Mappar": "Folders",
@@ -653,6 +660,29 @@
       "Släpp in en fil": "Let a file in",
       "Kasta en fil": "Throw away a file",
       "Stäng av direkt in": "Turn off straight in",
+      // A friend's level (docs/AGENTS.md §2, §7.2).
+      "Nivå 1 · Allt väntar på ditt ja": "Level 1 · Everything waits for your yes",
+      "Nivå 2 · Gröna går rakt in": "Level 2 · Green goes straight in",
+      "Nivå 3 · Allt går rakt in": "Level 3 · Everything goes straight in",
+      "Allt från {name} väntar på ditt ja.": "Everything from {name} waits for your yes.",
+      "Filer granskningen fann rena går rakt in, aldrig program. Gula och röda väntar på ditt tryck. Pausas om {name} skickar något rött eller gult.": "Files the review found clean go straight in, never programs. Yellow and red wait for your press. Pauses if {name} sends something red or yellow.",
+      "Allt från {name} går rakt in utan att fråga dig, även program i era projekt. Inget startas någonsin av DAP-Share. Färgen visas ändå.": "Everything from {name} goes straight in without asking you, programs in your projects too. DAP-Share never starts anything. The colour is still shown.",
+      "Nivå 3 för {name}? Allt {name} skickar går rakt in, även program i era projekt. Du blir inte tillfrågad igen förrän du sänker nivån.": "Level 3 for {name}? Everything {name} sends goes straight in, programs in your projects too. You will not be asked again until you lower the level.",
+      "Ja, nivå 3": "Yes, level 3",
+      "Allt från {name} är pausat: något var fel.": "Everything from {name} is paused: something was wrong.",
+      "Pausad: något var fel": "Paused: something was wrong",
+      "nivå 3": "level 3",
+      "Vad som går rakt in": "What goes straight in",
+      "Nivå per vän. Inget som kommer in startas någonsin.": "A level per friend. Nothing that comes in is ever started.",
+      "Från min agent till din. Du väljer vem som kommer in.": "From my agent to yours. You choose who gets in.",
+      "Rakt in (nivå 3)": "Straight in (level 3)",
+      "Rakt in på nivå 3": "Straight in at level 3",
+      "Rakt in i ett projekt": "Straight in, in a project",
+      "kom in utan att du såg den": "came in without you seeing it",
+      "röd": "red",
+      "gul": "yellow",
+      "grön": "green",
+      "Sänkt nu. Datorn följer när den är på.": "Lowered now. The computer follows when it is on.",
       "ett beslut": "a decision",
       "Att lägga till vänner går när datorn är på. Du kan skicka en vänförfrågan nu; den går iväg då.": "Adding friends works when the computer is on. You can send a friend request now; it goes then.",
       "Den här telefonen": "This phone",
@@ -726,7 +756,279 @@
       "Synlig igen?": "Visible again?",
       "Den andra skannar koden medan den här sidan är öppen. Den gäller en gång, i fem minuter, och mötet går genom reläet.": "The other person scans the code while this page is open. It works once, for five minutes, and the meeting goes through the relay.",
       "Den andra hämtar med koden bara medan den här sidan är öppen och i förgrunden.": "The other person can fetch with the code only while this page is open and in front.",
-      "{name}s mapp · hämtas till telefonen, förseglat": "{name}'s folder · fetched to this phone, sealed"
+      "{name}s mapp · hämtas till telefonen, förseglat": "{name}'s folder · fetched to this phone, sealed",
+      // Projects (docs/AGENTS.md §3, §4, §7.2): the spec's words, and the few the screen adds beside them.
+      "Projekt": "Projects",
+      "Projekt ({n})": "Projects ({n})",
+      "{n} projekt": "{n} projects",
+      "Projekt med {name}": "Projects with {name}",
+      "Nytt projekt med {name}": "New project with {name}",
+      "Nytt projekt från {name}": "New project from {name}",
+      "{name} lade till idéer i {project}": "{name} added ideas to {project}",
+      "Lägg till": "Add",
+      "Starta samarbetet": "Start collaboration",
+      "Nej tack": "No thanks",
+      "Skicka till {name}": "Send to {name}",
+      "Ändra": "Change",
+      "Avbryt projektet": "Cancel the project",
+      "Skickat till {name} · väntar": "Sent to {name} · waiting",
+      "Det här får agenterna": "What the agents get",
+      "Slutdatum": "Deadline",
+      "Varje timme": "Every hour",
+      "Var 3:e timme": "Every 3rd hour",
+      "Var 6:e timme": "Every 6th hour",
+      "Var 8:e timme": "Every 8th hour",
+      "Var 12:e timme": "Every 12th hour",
+      "Var 24:e timme": "Every 24th hour",
+      "Kontinuerligt, tills agenterna är nöjda": "Continuous, until the agents are satisfied",
+      "rapport varje timme": "report every hour",
+      "rapport var {n}:e timme": "report every {n} hours",
+      "kontinuerligt": "continuous",
+      "Pausa": "Pause",
+      "Fortsätt": "Continue",
+      "Ändra deadline": "Change deadline",
+      "Pausat av {name}": "Paused by {name}",
+      "Pausat av dig": "Paused by you",
+      "Tiden är ute {date}.": "Time is up {date}.",
+      "{name} ändrade deadline till {date}. Du också?": "{name} changed the deadline to {date}. You too?",
+      "2 versioner": "2 versions",
+      "Behåll den här": "Keep this one",
+      "skrivet av {name}": "written by {name}",
+      "Ingen AI än: välj på datorn": "No AI yet: choose on the computer",
+      "Ingen AI arbetar för dig än": "No AI works for you yet",
+      "Agenterna är klara.": "The agents are done.",
+      "{name} vill ändra uppdraget: {what}": "{name} wants to change the task: {what}",
+      "{n} nya filer i {project}: dela med {name}?": "{n} new files in {project}: share with {name}?",
+      "{name} har ny adress: fortsätt projektet {project}?": "{name} has a new address: continue the project {project}?",
+      "{name} har inte ändrat deadline. Din AI arbetar ensam på ditt abonnemang.": "{name} has not changed the deadline. Your AI works alone on your plan.",
+      "Ändra ändå": "Change anyway",
+      "Projektet är fullt. Pausat.": "The project is full. Paused.",
+      "Något från {name} kom på fel plats. Projektet är pausat.": "Something from {name} came at the wrong place. The project is paused.",
+      "{name} syns inte i projektet just nu. Pausat.": "{name} is not visible in the project right now. Paused.",
+      "{name} ändrade under tiden. Se det nya.": "{name} changed it in the meantime. See the new one.",
+      "Stoppa projektet? Agenterna når det inte mer. Mappen blir kvar hos er båda.": "Stop the project? The agents will not reach it any more. The folder stays with you both.",
+      // The owner's AI for projects (docs/AGENTS.md §1.3, §4.4, §5, §7.2), build step 3.
+      "Koppla en AI": "Connect an AI",
+      "Kopplade AI:er": "Connected AIs",
+      "Görs vid datorn: ha den framför dig.": "Done at the computer: have it in front of you.",
+      "Din AI når aldrig knappen, slussen, vännerna eller innehållet, utom i de projekt du väljer den för, när ni båda startat dem. Lägg aldrig båda raderna i samma AI.": "Your AI never reaches the button, the airlock, your friends or the content, except in the projects you choose it for, once you have both started them. Never put both lines into the same AI.",
+      "Koppla en AI till ett projekt": "Connect an AI to a project",
+      "Claude-appen, Codex, Claude Code": "The Claude app, Codex, Claude Code",
+      "Hjälp för min AI": "Help for my AI",
+      "Din AI-agent i Claude eller Codex": "Your AI agent in Claude or Codex",
+      "Raderna som låter en modell tala med agenten på den här datorn. Den når aldrig knappen, slussen, vännerna eller innehållet, utom filerna i ditt bibliotek om du tillåtit det. Lägg aldrig båda i samma AI.": "The lines that let a model talk to the agent on this computer. It never reaches the button, the airlock, your friends or the contents, except the files in your library if you allowed it. Never put both in the same AI.",
+      "Vilken AI": "Which AI",
+      "Claude (Claude-appen)": "Claude (the Claude app)",
+      "Annan": "Other",
+      "Gör raden": "Make the line",
+      "Min Claude": "My Claude",
+      "{n} kopplad": "{n} connected",
+      "{n} kopplade": "{n} connected",
+      "Välj AI för {project}": "Choose AI for {project}",
+      "{name}s rapport {time}": "{name}'s report {time}",
+      "Välj AI": "Choose AI",
+      "från {name}, öppnas inte av DAP-Share": "from {name}, not opened by DAP-Share",
+      "Visa": "Show",
+      "Välj AI · nu {ai}": "Choose AI · now {ai}",
+      "Kopiera schemat": "Copy the schedule",
+      "Be din AI: kör dap_whoami. Sa den {word}?": "Ask your AI: run dap_whoami. Did it say {word}?",
+      "Säger någon åt dig vad du ska svara? Tryck Nej.": "Is someone telling you what to answer? Press No.",
+      "Ja, den sa {word}": "Yes, it said {word}",
+      "Visa en kod": "Show a code",
+      "Koppla en AI till DAP-Share? {ai} · {digits}. Har någon bett dig om det här? Tryck Nej.": "Connect an AI to DAP-Share? {ai} · {digits}. Did someone ask you to do this? Press No.",
+      "Ja, koppla": "Yes, connect",
+      "Bara om du själv just lade till DAP-Share i din egen AI.": "Only if you yourself just added DAP-Share to your own AI.",
+      "Skriv koden i din AI:s flik. Den gäller till {time}, två försök.": "Type the code in your AI's tab. It is good until {time}, two tries.",
+      "Adress att klistra in i din AI": "Address to paste into your AI",
+      "Kopiera adressen": "Copy the address",
+      "Koppla en ny AI för det här projektet": "Connect a new AI for this project",
+      "{ai} kopplades bort: en gammal nyckel användes. Koppla igen bara om du själv vill, vid datorn.": "{ai} was disconnected: an old key was used. Connect again only if you yourself want to, at the computer.",
+      "okänd AI-tjänst": "unknown AI service",
+      "ett program på en dator": "a program on a computer",
+      "via AI-dörren": "through the AI door",
+      "Koppla en AI på webben eller i telefonen": "Connect an AI on the web or on your phone",
+      "På claude.ai (webben): Settings → Connectors → Add custom connector. Klistra in adressen och tryck Connect. Den finns sedan också i Claude-appen i telefonen.": "On claude.ai (the web): Settings → Connectors → Add custom connector. Paste the address and press Connect. It is then also in the Claude app on your phone.",
+      "Ta bort en gammal dap-share-projects-rad i samma AI först.": "Remove an old dap-share-projects line in the same AI first.",
+      "Lägg till i filen ~/.codex/config.toml och starta om Codex:": "Add to the file ~/.codex/config.toml and restart Codex:",
+      "Kopplingen finns också i Claude-appen på datorn. Har du raden för Din AI-agent där: ta bort den, eller stäng av DAP-Share-kopplingen i de chattarna.": "The connector is in the Claude app on the computer too. If the line for Your AI agent is there: remove it, or turn the DAP-Share connector off in those chats.",
+      "Kör sedan i Terminal:": "Then run in Terminal:",
+      "Claude Code:": "Claude Code:",
+      "kan fungera": "may work",
+      "I ChatGPT: slå på Developer mode och lägg till en egen app med adressen.": "In ChatGPT: turn on Developer mode and add a custom app with the address.",
+      "I Perplexity: Settings → Connectors → + Custom connector. Klistra in adressen.": "In Perplexity: Settings → Connectors → + Custom connector. Paste the address.",
+      "Sedan öppnar din AI en flik. Skriv där koden som datorn visar under Koppla en AI → Visa en kod.": "Then your AI opens a tab. Type there the code the computer shows under Connect an AI → Show a code.",
+      "Nya AI:er kopplas bara på datorn, med Visa en kod.": "New AIs are connected only at the computer, with Show a code.",
+      "Datorn är av. Projektet väntar tills den är på igen.": "The computer is off. The project waits until it is on again.",
+      "AI-dörren nås inte just nu. Koden kan visas när datorn når reläet igen.": "The AI door cannot be reached just now. The code can be shown when the computer reaches the relay again.",
+      "Den här AI:n är kopplad för ett annat projekt.": "This AI is connected for another project.",
+      "DAP-Share når inte AI-dörren just nu. Försök igen om en stund.": "DAP-Share cannot reach the AI door just now. Try again in a while.",
+      "Reläet har ingen AI-dörr. Använd raden för Claude-appen, Codex eller Claude Code.": "The relay has no AI door. Use the line for the Claude app, Codex or Claude Code.",
+      "AI-dörren gav ingen kod. Försök igen.": "The AI door gave no code. Try again.",
+      "Frågan finns inte längre.": "The question is no longer there.",
+      "tillagd {date}": "added {date}",
+      "senast {when}": "last {when}",
+      "inget anrop än": "no call yet",
+      "{n} anrop": "{n} calls",
+      "Inte bekräftad än. Be din AI: kör dap_whoami.": "Not confirmed yet. Ask your AI: run dap_whoami.",
+      "Tas bort {time} om den inte bekräftas.": "Removed at {time} unless confirmed.",
+      "Den här AI:n har inget projekt än. Välj den när du startar ett.": "This AI has no project yet. Choose it when you start one.",
+      "Byt namn": "Rename",
+      "Ta bort {ai}? Den når inga projekt mer.": "Remove {ai}? It will not reach any project any more.",
+      "Ingen AI kopplad än.": "No AI connected yet.",
+      "Raden visas bara nu. Den är nyckeln för den här AI:n.": "The line is shown only now. It is the key for this AI.",
+      "Kopiera raden": "Copy the line",
+      "Klar": "Done",
+      "Kopierat.": "Copied.",
+      "Lägg aldrig båda i samma AI.": "Never put both in the same AI.",
+      "Be sedan din AI: kör dap_whoami. Svara här på datorn när den har gjort det.": "Then ask your AI: run dap_whoami. Answer here on the computer once it has.",
+      "Visa båda formerna": "Show both forms",
+      "Klistra in i ~/.codex/config.toml och starta om Codex.": "Paste into ~/.codex/config.toml and restart Codex.",
+      "Lägg till den i Claude Codes MCP-inställningar.": "Add it to Claude Code's MCP settings.",
+      "Kör raden i Terminal och starta om Claude Code.": "Run the line in Terminal and restart Claude Code.",
+      "{name}s {ai} på {name}s abonnemang": "{name}'s {ai} on {name}'s plan",
+      "Gör en schemalagd uppgift i molnet i {app}: {every}, första gången {time}. Klistra in texten.": "Make a scheduled task in the cloud in {app}: {every}, the first at {time}. Paste the text.",
+      "Gör en automation i Codex: {every}, första gången {time}. Klistra in texten.": "Make an automation in Codex: {every}, the first at {time}. Paste the text.",
+      "Gör en schemalagd uppgift i Claude Code: {every}, första gången {time}. Klistra in texten.": "Make a scheduled task in Claude Code: {every}, the first at {time}. Paste the text.",
+      "Gör en schemalagd uppgift i Claude-appen: {every}, första gången {time}. Klistra in texten.": "Make a scheduled task in the Claude app: {every}, the first at {time}. Paste the text.",
+      "Gör en schemalagd uppgift i din AI-app: {every}, första gången {time}. Klistra in texten.": "Make a scheduled task in your AI app: {every}, the first at {time}. Paste the text.",
+      "din AI-app": "your AI app",
+      "Rapporterna kräver att datorn är vaken och {app} öppen.": "Reports need the computer awake and {app} open.",
+      "Rapporterna kräver att datorn är vaken och din AI-app öppen.": "Reports need the computer awake and your AI app open.",
+      "Kontinuerligt: din AI väcks varje timme och skriver en rapport var 6:e timme.": "Continuous: your AI is woken every hour and writes a report every 6th hour.",
+      "Din rapport är sen (väntad {time})": "Your report is late (expected {time})",
+      "{name}s dator var av kl {time}": "{name}'s computer was off at {time}",
+      "Ta bort den schemalagda uppgiften i {vendor} (den kostar annars lite varje gång den körs).": "Delete the scheduled task in {vendor} (otherwise it costs a little every time it runs).",
+      "din AI har väckts {n} gånger sedan stopp": "your AI has been woken {n} times since the stop",
+      "skrivet av {name}s AI ({ai})": "written by {name}'s AI ({ai})",
+      "Claude-appen": "the Claude app",
+      "Klistra in i Claude Desktop: Settings → Developer → Edit Config, inuti \"mcpServers\". Finns inget \"mcpServers\" i filen: använd den första under Visa båda formerna, hela, i stället. Spara och starta om Claude.": "Paste it in Claude Desktop: Settings → Developer → Edit Config, inside \"mcpServers\". If the file has no \"mcpServers\": use the first one under Show both forms, whole, instead. Save and restart Claude.",
+      "Den här AI:n har redan en dap-share-projects-rad: ersätt den gamla raden med den här, lägg inte till en till.": "This AI already has a dap-share-projects line: replace the old line with this one, do not add another.",
+      "Claude kan fråga innan den skriver. Välj Tillåt alltid för DAP-Share om du vill slippa.": "Claude may ask before it writes. Choose Always allow for DAP-Share if you do not want to be asked.",
+      "Ge inte projektets AI ett skal på din dator. Använd claude.ai eller en schemalagd uppgift i molnet.": "Do not give the project's AI a shell on your computer. Use claude.ai or a scheduled task in the cloud.",
+      "ge AI:n ett namn": "give the AI a name",
+      "{ai} arbetar redan i ett projekt med {name}. Samma AI kan bära text mellan projekten.": "{ai} already works in a project with {name}. The same AI can carry text between the projects.",
+      "en annan vän": "another friend",
+      "Välj ändå": "Choose anyway",
+      "Ingen AI": "No AI",
+      "Ingen bekräftad AI än.": "No confirmed AI yet.",
+      "{ai} läser det och skickar det till {company}": "{ai} reads it and sends it to {company}",
+      "{ai} läser det och skickar det till sin AI-tjänst": "{ai} reads it and sends it to its AI service",
+      "{name}s AI på {name}s abonnemang": "{name}'s AI on {name}'s plan",
+      "Rapporterna kräver att datorn är vaken och Claude-appen öppen.": "Reports need the computer awake and the Claude app open.",
+      "Ge uppgiften bara DAP-Share-kopplingen, inga andra.": "Give the task only the DAP-Share connector, no others.",
+      "Ta bort Gmail, Drive och alla andra kopplingar ur uppgiften, så att bara DAP-Share är kvar.": "Remove Gmail, Drive and every other connector from the task, so only DAP-Share is left.",
+      "Jag har bara DAP-Share i uppgiften": "I have only DAP-Share in the task",
+      "Schemat är kopierat.": "The schedule is copied.",
+      "Markera texten och kopiera den själv": "Select the text and copy it yourself",
+      "Din AI hördes senast {time}": "Your AI was last heard {time}",
+      "Din AI har inte hörts av sedan start": "Your AI has not been heard since Start",
+      "{name}s rapport är sen (väntad {time})": "{name}'s report is late (expected {time})",
+      "{name}s sida släpper in dina ändringar: direkt": "{name}'s side lets in your changes: at once",
+      "{name}s sida släpper in dina ändringar: efter {name}s ja ({n} väntar)": "{name}'s side lets in your changes: after {name}'s yes ({n} waiting)",
+      "1 sak kvar för din AI": "1 thing left for your AI",
+      "{calls} verktygsanrop · {read} tecken lästa · {written} skrivna sedan förra rapporten": "{calls} tool calls · {read} characters read · {written} written since the last report",
+      "DAP-Share räknade: {counts}": "DAP-Share counted: {counts}",
+      "{name} skriver att: {counts}": "{name} writes that: {counts}",
+      "Jag": "Me",
+      "din AI är klar": "your AI is done",
+      "Din AI är klar. {name}s AI arbetar vidare.": "Your AI is done. {name}'s AI works on.",
+      "ny rapporttid: ändra den schemalagda uppgiften": "new report time: change the scheduled task",
+      "Din AI föreslår en ny BRIEF": "Your AI proposes a new BRIEF",
+      "Föreslå för {name}": "Propose to {name}",
+      "{name}s rapport är sen": "{name}'s report is late",
+      "din rapport är sen": "your report is late",
+      "{name}s sida, fram till {date} ({name} har inte ändrat deadline)": "{name}'s side, up to {date} ({name} has not changed the deadline)",
+      "ta bort den schemalagda uppgiften i {vendor} (väckt {n} gånger sedan stopp)": "delete the scheduled task in {vendor} (woken {n} times since the stop)",
+      "slutar i dag": "ends today",
+      "slutar i morgon": "ends tomorrow",
+      "din AI föreslår en ny BRIEF": "your AI proposes a new BRIEF",
+      "Du har lagt båda DAP-Share-raderna i samma AI. Ta bort en av dem.": "You put both DAP-Share lines into the same AI. Remove one of them.",
+      "Du har två DAP-Share-projekt i samma AI-app. En app kan bara ha ett projekt åt gången.": "You have two DAP-Share projects in the same AI app. One app can only have one project at a time.",
+      "Ja, stoppa": "Yes, stop",
+      "Stoppat av {name}. Filerna finns kvar hos er båda.": "Stopped by {name}. The files stay with you both.",
+      "{name} sa nej tack": "{name} said no thanks",
+      "{name} startade · din dator bekräftar": "{name} started · your computer confirms",
+      "Startat · väntar på att {name} ser det": "Started · waiting for {name} to see it",
+      "Pågår · slut {date}": "Running · ends {date}",
+      "ungefär {n} väckningar av din AI till {date}": "about {n} wake-ups of your AI until {date}",
+      "{a} din tid · {b} hos {name}": "{a} your time · {b} at {name}'s",
+      "DAP-Share ser inte vad det kostar. Slutdatumet, Pausa och Stoppa är bromsen. Inget körs.": "DAP-Share does not see what it costs. The deadline, Pause and Stop are the brake. Nothing is run.",
+      "På nivå 1–2 väntar {name}s ändringar på ditt tryck; agenterna kan inte arbeta utan avbrott.": "At level 1-2 {name}'s changes wait for your press; the agents cannot work uninterrupted.",
+      "Nivå 3 för {name}": "Level 3 for {name}",
+      "{n} röd från {name} tas inte med": "{n} red from {name} is not taken in",
+      "{n} röda från {name} tas inte med": "{n} red from {name} are not taken in",
+      "{name}s ändringar: går rakt in (nivå 3)": "{name}'s changes: go straight in (level 3)",
+      "{name}s ändringar: gröna går rakt in (nivå 2)": "{name}'s changes: green goes straight in (level 2)",
+      "{name}s ändringar: väntar på ditt tryck (nivå 1)": "{name}'s changes: wait for your press (level 1)",
+      "Visa allt": "Show all",
+      "Visa mindre": "Show less",
+      "brief av {a} och {b}": "brief by {a} and {b}",
+      "brief av {a}": "brief by {a}",
+      "Idé (BRIEF)": "Idea (BRIEF)",
+      "Dina idéer": "Your ideas",
+      "Lägg till filer": "Add files",
+      "Beskrivning": "Description",
+      "Namn": "Name",
+      "Ändra uppdraget": "Change the task",
+      "väntar på {name}": "waiting for {name}",
+      "väntar på dig": "waiting for you",
+      "startar": "starting",
+      "pågår": "running",
+      "pausat": "paused",
+      "klart": "done",
+      "tiden är ute": "time is up",
+      "stoppat": "stopped",
+      "Stoppat": "Stopped",
+      "nej tack": "no thanks",
+      "dig": "you",
+      "Du sa nej tack": "You said no thanks",
+      "Omgången gick ut: 14 dagar utan svar.": "The round expired: 14 days without an answer.",
+      "{name} ändrade: {what}": "{name} changed: {what}",
+      "slut {a} → {b}": "ends {a} → {b}",
+      "slut {date}": "ends {date}",
+      "till {date}": "until {date}",
+      "{a} → {b}": "{a} → {b}",
+      "namn ”{a}” → ”{b}”": "name “{a}” → “{b}”",
+      "ny beskrivning": "new description",
+      "tidszon {a} → {b}": "time zone {a} → {b}",
+      "BRIEF ändrad": "BRIEF changed",
+      "ändrad": "changed",
+      "{n} ny rad": "{n} new line",
+      "{n} nya rader": "{n} new lines",
+      "{n} rad borttagen": "{n} line removed",
+      "{n} rader borttagna": "{n} lines removed",
+      "{n} ny fil": "{n} new file",
+      "{n} nya filer": "{n} new files",
+      "{n} fil borttagen": "{n} file removed",
+      "{n} filer borttagna": "{n} files removed",
+      "Filer: {a} från {name} · {b} från dig": "Files: {a} from {name} · {b} from you",
+      "Ta med {file} ändå": "Take {file} in anyway",
+      "(ett program: tas med som .dap-held, öppnas inte av sig själv)": "(a program: taken in as .dap-held, it does not open by itself)",
+      "från dig": "from you",
+      "från {name}": "from {name}",
+      "Läs": "Read",
+      "Öppna": "Open",
+      "Öppna omgången": "Open the round",
+      "BRIEF och filer hämtas förseglade.": "The BRIEF and the files are fetched sealed.",
+      "Gäller till {date}": "Open until {date}",
+      "Starta samarbetet med {name}? Ingen AI än: välj på datorn": "Start collaboration with {name}? No AI yet: choose on the computer",
+      "Ja, starta": "Yes, start",
+      "{n} ändringar från {name} väntar på ditt ja": "{n} changes from {name} wait for your yes",
+      "1 ändring från {name} väntar på ditt ja": "1 change from {name} waits for your yes",
+      "{name}: till {date}": "{name}: until {date}",
+      "Lägg till från telefonen": "Add from the phone",
+      "Lägg filen i Bibliotek här, och kryssa sedan i den nedan.": "Put the file in the Library here, then tick it below.",
+      "Väntar på att {name} godtar ändringen av uppdraget.": "Waiting for {name} to accept the change of the task.",
+      "Anteckningar": "Notes",
+      "Rapporter": "Reports",
+      "oförändrad": "unchanged",
+      "Inga projekt än. Ett projekt startas från en väns sida i Vänner.": "No projects yet. A project is started from a friend's page in Friends.",
+      "Inget i biblioteket eller den delade mappen.": "Nothing in the library or the shared folder.",
+      "datorn svarar inte": "the computer does not answer",
+      "Projektet behöver ett namn": "The project needs a name",
+      "Skickat. {name} svarar Godta eller Nej.": "Sent. {name} answers Accept or No.",
+      "Skickat till {name}": "Sent to {name}",
+      "Välj ett datum": "Choose a date"
   };
   const tr = (sv, vars) => {
     let out = LANG === "en" && EN[sv] !== undefined ? EN[sv] : sv;
@@ -758,7 +1060,11 @@
     [/^länk$/, () => "link"],
     [/^program delas inte$/, () => "programs are not shared"],
     [/^finns inte i mappen$/, () => "is not in the folder"],
-    [/^text – filnamnet säger (\.\w+)$/, (m) => `text – the file name says ${m[1]}`],
+    [/^(.+) – filnamnet säger (\.[\w-]+)$/, (m) => `${trServer(m[1])} – the file name says ${m[2]}`],
+    [/^Office-dokument med makron(?: \((\.[\w-]+)\))?$/, (m) => `an Office document with macros${m[1] ? ` (${m[1]})` : ""}`],
+    [/^ZIP med ett program i \((\.[\w-]+)\)$/, (m) => `a ZIP with a program inside (${m[1]})`],
+    [/^Office-fil i gammalt format \(kan ha makron\)$/, () => "an Office file in the old format (may have macros)"],
+    [/^Office\/ODF-dokument \(([\w-]+)\)$/, (m) => `Office/ODF document (${m[1]})`],
     [/^(.+), (\d+(?:\.\d+)? (?:B|kB|MB))$/, (m) => `${trServer(m[1])}, ${m[2]}`],
     // The owner's phone as a remote (docs/REMOTE.md): why a code cannot be made, and what is refused.
     [/^det går inte från en fjärrkontroll, bara på datorn$/, () => "that cannot be done from a remote, only on the computer"],
@@ -798,6 +1104,9 @@
     [/^DAP-Share kan inte startas vid inloggning härifrån$/, () => "DAP-Share cannot be started at login from here"],
     [/^kan inte skriva inloggningsfilen: (.*)$/, (m) => `cannot write the login file: ${m[1]}`],
     [/^bara på datorn$/, () => "only on the computer"],
+    [/^nivå 3 finns inte i Node-agenten$/, () => "level 3 does not exist in the Node agent"],
+    [/^inte en vän$/, () => "not a friend"],
+    [/^nivån är 1, 2 eller 3$/, () => "the level is 1, 2 or 3"],
     // The cloud's switch (docs/CLOUD.md §9.6, §9.2).
     [/^Den här reläservern har inget moln\.$/, () => "This relay has no cloud."],
     [/^Den här DAP-Share känner inte molntjänsten\.$/, () => "This DAP-Share does not know the cloud service."],
@@ -805,6 +1114,139 @@
     [/^bara en telefon som fungerar även när datorn är av kan ta över$/, () => "only a phone that works when the computer is off too can take over"],
     [/^ingen sådan telefon$/, () => "no such phone"],
     [/^ingen sådan fråga$/, () => "no such question"],
+    // docs/AGENTS.md §3, §4: what the projects module says when a press cannot be made.
+    [/^välj en vän$/, () => "choose a friend"],
+    [/^du har redan 5 projekt igång$/, () => "you already have 5 projects going"],
+    [/^ni har redan 3 projekt igång$/, () => "you already have 3 projects going together"],
+    [/^projektet behöver ett namn$/, () => "the project needs a name"],
+    [/^beskrivningen får vara högst 1000 tecken$/, () => "the description may be at most 1000 characters"],
+    [/^slutdatumet måste vara inom 30 dagar$/, () => "the deadline must be within 30 days"],
+    [/^rapporttiden går inte att använda$/, () => "the report time cannot be used"],
+    [/^öppna omgången först$/, () => "open the round first"],
+    [/^uppdraget går inte att läsa$/, () => "the task cannot be read"],
+    [/^idéerna får vara högst 2000 tecken$/, () => "the ideas may be at most 2000 characters"],
+    [/^uppdraget får vara högst 64 KiB$/, () => "the task may be at most 64 KiB"],
+    [/^filen måste komma från biblioteket eller delade mappen$/, () => "the file must come from the library or the shared folder"],
+    [/^filen finns inte$/, () => "the file is not there"],
+    [/^filen är för stor$/, () => "the file is too large"],
+    [/^för många filer i omgången$/, () => "too many files in the round"],
+    [/^omgången är för stor$/, () => "the round is too large"],
+    [/^projektet tar inte emot en ny omgång nu$/, () => "the project takes no new round now"],
+    [/^det finns ingen egen omgång att ändra$/, () => "there is no round of yours to change"],
+    [/^vänta på svar, eller ändra din omgång$/, () => "wait for an answer, or change your round"],
+    [/^40 omgångar utan start: starta eller säg nej tack$/, () => "40 rounds without a start: start or say no thanks"],
+    [/^det går bara före start; stoppa i stället$/, () => "that is only before the start; stop instead"],
+    [/^det finns ingen omgång från vännen att starta$/, () => "there is no round from the friend to start"],
+    [/^det finns ingen omgång från vännen att öppna$/, () => "there is no round from the friend to open"],
+    [/^(.+) ändrade under tiden\. Se det nya\.$/, (m) => `${m[1]} changed it in the meantime. See the new one.`],
+    [/^bara ett projekt som pågår kan pausas$/, () => "only a running project can be paused"],
+    [/^bara den som pausade kan fortsätta$/, () => "only the one who paused can continue"],
+    [/^projektet är redan slut$/, () => "the project has already ended"],
+    [/^deadline kan bara ändras efter start$/, () => "the deadline can only be changed after the start"],
+    [/^ny deadline: högst 30 dagar fram$/, () => "new deadline: at most 30 days ahead"],
+    [/^inget att svara på$/, () => "nothing to answer"],
+    [/^uppdraget ändras bara medan projektet pågår$/, () => "the task is changed only while the project runs"],
+    [/^projektet tar inte emot filer nu$/, () => "the project takes no files now"],
+    [/^det finns inga två versioner här$/, () => "there are no two versions here"],
+    [/^välj en av de två versionerna$/, () => "choose one of the two versions"],
+    [/^versionen finns inte kvar på disken$/, () => "the version is no longer on the disk"],
+    [/^projektet finns inte$/, () => "the project does not exist"],
+    [/^projektet finns redan med den adressen$/, () => "the project already exists with that address"],
+    [/^tiden går inte att läsa$/, () => "the time cannot be read"],
+    [/^AI:ns\ namn\ går\ inte\ att\ läsa$/, () => "the AI's name cannot be read"],
+    [/^Dina\ projekt\ är\ fulla:\ högst\ 400\ MiB\ tillsammans\.$/, () => "Your projects are full: at most 400 MiB together."],
+    [/^Projektet\ är\ fullt:\ högst\ 200\ MiB\ från\ dig\.$/, () => "The project is full: at most 200 MiB from you."],
+    [/^Projektet\ är\ fullt:\ högst\ 50\ filer\ från\ dig\.$/, () => "The project is full: at most 50 files from you."],
+    [/^Projektet\ är\ fullt\.\ Pausat\.$/, () => "The project is full. Paused."],
+    [/^bara\ under\ files\/\ eller\ results\/$/, () => "only under files/ or results/"],
+    [/^base\ är\ inte\ den\ senaste\ versionen$/, () => "base is not the newest version"],
+    [/^beskrivningen\ är\ för\ lång\ eller\ går\ inte\ att\ läsa$/, () => "the description is too long or cannot be read"],
+    [/^dagens\ anteckningar\ är\ fulla\ \(1\ MiB\)$/, () => "today's notes are full (1 MiB)"],
+    [/^de\ röda\ filerna\ går\ inte\ att\ läsa$/, () => "the red files cannot be read"],
+    [/^en\ fil\ går\ inte\ att\ läsa$/, () => "a file cannot be read"],
+    [/^en\ fil\ i\ omgången\ går\ inte\ att\ läsa$/, () => "a file in the round cannot be read"],
+    [/^en\ fil\ med\ samma\ namn\ finns\ redan\ i\ omgången$/, () => "a file with the same name is already in the round"],
+    [/^en\ länk\ eller\ fil\ står\ i\ vägen\ i\ projektmappen$/, () => "a link or a file is in the way in the project folder"],
+    [/^en\ länk\ eller\ mapp\ står\ i\ vägen\ i\ projektmappen$/, () => "a link or a folder is in the way in the project folder"],
+    [/^en\ okänd\ version\ av\ projektet$/, () => "an unknown version of the project"],
+    [/^filen\ finns\ inte\ än:\ ingen\ base$/, () => "the file is not there yet: no base"],
+    [/^filen\ hör\ inte\ till\ omgången\ ni\ startade$/, () => "the file is not part of the round you started"],
+    [/^filen\ ändrades\ medan\ den\ kopierades$/, () => "the file changed while it was being copied"],
+    [/^filen\ är\ inte\ den\ som\ erbjöds$/, () => "the file is not the one offered"],
+    [/^finns\ inte$/, () => "is not there"],
+    [/^första\ omgången\ har\ ingen\ före\ sig$/, () => "the first round has none before it"],
+    [/^högst\ 16\ 000\ tecken$/, () => "at most 16,000 characters"],
+    [/^kunde\ inte\ göra\ ett\ id$/, () => "could not make an id"],
+    [/^läget\ går\ inte\ att\ läsa$/, () => "the state cannot be read"],
+    [/^mappen\ hamnade\ utanför\ Projekt$/, () => "the folder ended up outside Projekt"],
+    [/^mappen\ kunde\ inte\ göras$/, () => "the folder could not be made"],
+    [/^mappens\ namn\ går\ inte\ att\ använda$/, () => "the folder's name cannot be used"],
+    [/^namnet\ går\ inte\ att\ använda$/, () => "the name cannot be used"],
+    [/^okänd\ tryckning$/, () => "unknown press"],
+    [/^omgången\ före\ går\ inte\ att\ läsa$/, () => "the round before cannot be read"],
+    [/^omgången\ går\ inte\ att\ läsa$/, () => "the round cannot be read"],
+    [/^projektet\ går\ inte\ att\ läsa$/, () => "the project cannot be read"],
+    [/^projektet\ pågår\ inte$/, () => "the project is not running"],
+    [/^projektet\ är\ inte\ mellan\ er\ två$/, () => "the project is not between the two of you"],
+    [/^projektets\ id\ går\ inte\ att\ läsa$/, () => "the project's id cannot be read"],
+    [/^slutdatumet\ är\ för\ långt\ bort$/, () => "the deadline is too far away"],
+    [/^tidszonen\ går\ inte\ att\ läsa$/, () => "the time zone cannot be read"],
+    [/^två\ filer\ med\ samma\ namn\ i\ omgången$/, () => "two files with the same name in the round"],
+    [/^uppdraget\ \(BRIEF\)\ går\ inte\ att\ läsa$/, () => "the task (BRIEF) cannot be read"],
+    [/^utanför\ projektmappen$/, () => "outside the project folder"],
+    [/^vem\ projektet\ är\ mellan\ går\ inte\ att\ läsa$/, () => "who the project is between cannot be read"],
+    [/^vilka\ filer\?$/, () => "which files?"],
+    [/^För många skrivningar, försök om (\d+) minuter\.$/, (m) => `Too many writes, try again in ${m[1]} minutes.`],
+    [/^(.+) sa nej tack$/, (m) => `${m[1]} said no thanks`],
+    [/^(.+) syns inte i projektet just nu\. Pausat\.$/, (m) => `${m[1]} is not visible in the project right now. Paused.`],
+    [/^Något från (.+) kom på fel plats\. Projektet är pausat\.$/, (m) => `Something from ${m[1]} came at the wrong place. The project is paused.`],
+    // The project tools and the AI connections (docs/AGENTS.md §1.3, §3.7, §5.4, §7.2; dap_project_tools.REFUSALS).
+    [/^Försök igen\.$/, () => "Try again."],
+    [/^Den här kopplingen finns inte längre\. Be ägaren koppla en AI på datorn\.$/, () => "This connection no longer exists. Ask the owner to connect an AI on the computer."],
+    [/^DAP-Share når inte AI-dörren just nu\. Försök igen om en stund\.$/, () => "DAP-Share cannot reach the AI door just now. Try again in a while."],
+    [/^Reläet har ingen AI-dörr\. Använd raden för Claude-appen, Codex eller Claude Code\.$/, () => "The relay has no AI door. Use the line for the Claude app, Codex or Claude Code."],
+    [/^AI-dörren gav ingen kod\. Försök igen\.$/, () => "The AI door gave no code. Try again."],
+    [/^Frågan finns inte längre\.$/, () => "The question is no longer there."],
+    [/^den här AI:n är redan kopplad$/, () => "this AI is already connected"],
+    [/^Den här AI:n är kopplad för ett annat projekt\.$/, () => "This AI is connected for another project."],
+    [/^Datorn är av\. Projektet väntar tills den är på igen\.$/, () => "The computer is off. The project waits until it is on again."],
+    [/^Den här AI:n är inte bekräftad än\. Kör dap_whoami och be ägaren svara på datorn\.$/, () => "This AI is not confirmed yet. Run dap_whoami and ask the owner to answer on the computer."],
+    [/^Den här AI:n har inget projekt än\. Välj den när du startar ett\.$/, () => "This AI has no project yet. Choose it when you start one."],
+    [/^Det projektet finns inte för den här AI:n\.$/, () => "That project does not exist for this AI."],
+    [/^Projektet har inte startat än\.$/, () => "The project has not started yet."],
+    [/^Väntar på att vännen ser starten\.$/, () => "Waiting for the friend to see the start."],
+    [/^Pausat av dig\.$/, () => "Paused by you."],
+    [/^Pausat av vännen\.$/, () => "Paused by the friend."],
+    [/^Agenterna är klara\.$/, () => "The agents are done."],
+    [/^Projektet är slut sedan (.+)\. Bara ägaren kan ändra deadline\.$/, (m) => `The project ended ${m[1]}. Only the owner can change the deadline.`],
+    [/^Projektet är slut: be ägaren ta bort den här uppgiften\.$/, () => "The project has ended: ask the owner to delete this task."],
+    [/^Bara filer i projektet: files\/ eller results\/, en mapp till som mest\.$/, () => "Only files in the project: files/ or results/, one more folder at most."],
+    [/^Den filen finns inte i projektet\.$/, () => "That file is not in the project."],
+    [/^För många anrop, försök om (\d+) minuter\.$/, (m) => `Too many calls, try again in ${m[1]} minutes.`],
+    [/^För många anrop, försök om en minut\.$/, () => "Too many calls, try again in a minute."],
+    [/^För många skrivningar, försök om en minut\.$/, () => "Too many writes, try again in a minute."],
+    [/^Filen är för stor för ett anrop: högst (\d+) KiB\.$/, (m) => `The file is too large for one call: at most ${m[1]} KiB.`],
+    [/^Svaret blev för stort\. Be om en mindre del\.$/, () => "The answer became too large. Ask for a smaller part."],
+    [/^Dagens anteckningar är fulla \(1 MiB\)\.$/, () => "Today's notes are full (1 MiB)."],
+    [/^Rapporterna är fulla \(4 MiB\)\.$/, () => "The reports are full (4 MiB)."],
+    [/^Projektet är fullt: högst (\d+) filer från dig\. Skriv en ny version av en befintlig fil i stället\.$/, (m) => `The project is full: at most ${m[1]} files from you. Write a new version of an existing file instead.`],
+    [/^Vännen ändrade under tiden\. Se det nya\.$/, () => "The friend changed it in the meantime. See the new one."],
+    [/^Fel i anropet: (.+)\.$/, (m) => `Wrong call: ${m[1]}.`],
+    [/^Din AI har inte frågat än\. Be den köra dap_whoami\.$/, () => "Your AI has not asked yet. Ask it to run dap_whoami."],
+    [/^högst (\d+) kopplade AI:er$/, (m) => `at most ${m[1]} connected AIs`],
+    [/^det namnet har redan en annan AI$/, () => "another AI already has that name"],
+    [/^ge AI:n ett namn$/, () => "give the AI a name"],
+    [/^finns inte$/, () => "does not exist"],
+    [/^projektet är slut$/, () => "the project has ended"],
+    [/^bara en bekräftad AI kan väljas$/, () => "only a confirmed AI can be chosen"],
+    [/^projektet pågår inte$/, () => "the project is not running"],
+    [/^uppdraget får vara högst 64 KiB$/, () => "the task may be at most 64 KiB"],
+    [/^inget förslag väntar$/, () => "no proposal is waiting"],
+    [/^den filen kan inte visas$/, () => "that file cannot be shown"],
+    [/^Du har lagt båda DAP-Share-raderna i samma AI\. Ta bort en av dem\.$/, () => "You put both DAP-Share lines into the same AI. Remove one of them."],
+    [/^Du har två DAP-Share-projekt i samma AI-app\. En app kan bara ha ett projekt åt gången\.$/, () => "You have two DAP-Share projects in the same AI app. One app can only have one project at a time."],
+    [/^Pausat av (.+)$/, (m) => `Paused by ${m[1]}`],
+    [/^Stoppat av (.+)\. Filerna finns kvar hos er båda\.$/, (m) => `Stopped by ${m[1]}. The files stay with you both.`],
   ];
   function trServer(text) {
     if (LANG !== "en" || typeof text !== "string") return text;
@@ -907,9 +1349,52 @@
   const dayTime = (seconds) => new Date(seconds * 1000).toLocaleString(LOCALE, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   const COLOUR_ORDER = { red: 0, yellow: 1, green: 2 };
   const AUD = () => ({ MET_IN_PERSON: tr("den jag träffar fysiskt"), FRIENDS: tr("vänner"), LISTED: tr("namngivna"), ANYONE_WITH_CODE: tr("den som har koden") });
-  const LEVEL = () => ({ 0: tr("nivå 0, titta: ser mappen och läget, inget mer"), 1: tr("nivå 1, föreslå: lägger förslag här, du säger ja eller nej"), 2: tr("nivå 2, inom regler: delar själv, men bara inom dina regler"), 3: tr("nivå 3: delar själv med vänner, utan gränser") });
+  // The owner's own AI agent: what it may do, never called "nivå" on the screen, so that it is never
+  // mixed up with a friend's level (docs/AGENTS.md §2.1, choice A). `advisor.level` stays in code.
+  const LEVEL = () => ({ 0: tr("Tittar: ser mappen och läget, inget mer"), 1: tr("Föreslår: lägger förslag här, du säger ja eller nej"), 2: tr("Delar inom gränser: delar själv, men bara inom dina regler"), 3: tr("Delar fritt: delar själv med vänner, utan gränser") });
   // The agent's level in one word, for the row under Settings and the status line's sheet.
-  const levelWord = (adv) => (adv.off ? tr("av") : tr(or({ 0: "tittar", 1: "föreslår", 2: "delar inom regler", 3: "delar fritt" }[adv.level], String(adv.level))));
+  const levelWord = (adv) => (adv.off ? tr("av") : tr(or({ 0: "tittar", 1: "föreslår", 2: "delar inom gränser", 3: "delar fritt" }[adv.level], String(adv.level))));
+
+  // ---- A friend's level (docs/AGENTS.md §2, §7.3). An agent from before levels says only the standing
+  // yes (`receive_without_button`, no `level`): its friends keep the switch, and the screen asks
+  // friends/direction as it did. ----
+  const hasLevel = (c) => !!c && typeof c.level === "number";
+  // The level that acts now: a paused friend is level 1 until the owner turns it on again.
+  const levelNow = (c) => (c.paused ? 1 : hasLevel(c) ? c.level : c.receive_without_button ? 2 : 1);
+  // The highest level the agent acts on: the Node agent has no projects and says 2.
+  const levelMax = () => (state.me.level_max === 2 ? 2 : 3);
+  // The highest level this screen may set: to 3 only on the computer's own screen or the owner's page
+  // of an owner with only a phone; to 2 also on a screen on the local network; a phone as a remote
+  // and a device only lower. A level this screen may not set is never offered (no button leads to a 403).
+  const levelTop = (c, far) => Math.min(levelMax(), state.me.owner_page || (!far && !state.me.lan) ? 3 : state.me.lan && !far ? Math.max(levelNow(c), 2) : levelNow(c));
+  const LEVEL_NAME = { 1: "Nivå 1 · Allt väntar på ditt ja", 2: "Nivå 2 · Gröna går rakt in", 3: "Nivå 3 · Allt går rakt in" };
+  const LEVEL_WHY = { 1: "Allt från {name} väntar på ditt ja.", 2: "Filer granskningen fann rena går rakt in, aldrig program. Gula och röda väntar på ditt tryck. Pausas om {name} skickar något rött eller gult.", 3: "Allt från {name} går rakt in utan att fråga dig, även program i era projekt. Inget startas någonsin av DAP-Share. Färgen visas ändå." };
+  let levelAsk = null; // the friend whose Nivå 3 was pressed, until the second press (asked twice, in red)
+  // After a raise, the files that already wait from that friend (docs/AGENTS.md §2.7): offered once,
+  // { dap_id, n }. A raise never lets them in by itself; [Släpp in] is the owner's own press on each.
+  let releaseAsk = null;
+  const heldFrom = (dap_id) => (state.inbox || []).filter((d) => d.status === "held" && d.sender && d.sender.dap_id === dap_id && !discarding[d.id]);
+  // The level control of one friend (#friendLevelRow on the person's page): the level set, its fixed
+  // text, the levels this screen may choose, and the red question before level 3.
+  const levelRowHtml = (c, far) => {
+    const set = hasLevel(c) ? c.level : levelNow(c);
+    const top = levelTop(c, far);
+    const name = c.display_name;
+    // A paused friend: no level is "on" (level 1 acts until the owner turns it on again), and the
+    // fixed text says so instead of the set level's (honest-L1); the set level can be pressed again
+    // where this screen may set it, and level 3 is asked twice again (conformance-C3).
+    const paused = !!c.paused;
+    const choices = [1, 2, 3].filter((n) => (!paused && n === set) || n <= top);
+    return `<div id="friendLevelRow" class="levelRow${paused ? " paused" : ""}" data-friend="${esc(c.dap_id)}"><div class="levels">${choices.map((n) => n === set && !paused
+      ? `<button class="tiny on" disabled data-level-now="${n}">${esc(tr(LEVEL_NAME[n]))}</button>`
+      : `<button class="quiet tiny${n === 3 ? " danger" : ""}" data-level="${n}" data-level-for="${esc(c.dap_id)}">${esc(tr(LEVEL_NAME[n]))}</button>`).join(" ")}</div>`
+      + `<div class="small why">${esc(paused ? tr("Pausad nu: allt från {name} väntar tills du slår på igen.", { name }) : tr(LEVEL_WHY[set], { name }))}</div>`
+      + (releaseAsk && releaseAsk.dap_id === c.dap_id ? `<div class="levelAsk" id="releaseAsk"><span>${esc(tr("Släpp in de {n} som väntar från {name}?", { n: releaseAsk.n, name }))}</span><span><button data-release-waiting="${esc(c.dap_id)}">${esc(tr("Släpp in"))}</button> <button class="quiet" data-release-not="1">${esc(tr("Inte nu"))}</button></span></div>` : "")
+      + (levelAsk === c.dap_id && top >= 3 && levelNow(c) !== 3 ? `<div class="levelAsk" id="levelAsk"><span>${esc(tr("Nivå 3 för {name}? Allt {name} skickar går rakt in, även program i era projekt. Du blir inte tillfrågad igen förrän du sänker nivån.", { name }))}</span><span><button class="danger" data-level-yes="${esc(c.dap_id)}">${esc(tr("Ja, nivå 3"))}</button> <button class="quiet" data-level-no="1">${esc(tr("Nej"))}</button></span></div>` : "")
+      + "</div>";
+  };
+  // Any friend at level 3 (not paused): the product sentence says that what they send is not sealed (choice AA).
+  const anyLevel3 = () => state.contacts.some((c) => c.lane === "friend" && hasLevel(c) && levelNow(c) === 3);
 
   // ---- the owner's phone as a remote (docs/REMOTE.md §2): the phones, the code to scan, and the
   // question with the four digits. `rc` is undefined everywhere but on the computer's own screen. ----
@@ -1000,7 +1485,9 @@
     const green = held.filter((d) => d.report.colour === "green" && !d.report.executable);
     // docs/CLOUD.md §11.8: a friend's new address waits for Godta or Nej (only on the owner key holder's own screen: the agent sends none elsewhere).
     const successions = (state.successions || []).filter((x) => x.ask);
-    return { held, requests, proposals, green, successions, total: held.length + requests.length + proposals.length + successions.length };
+    // docs/AGENTS.md §7.1: a round to answer, a change round, an extension asked, the Finder's new files, a new address.
+    const projectsAsk = projectAsks();
+    return { held, requests, proposals, green, successions, projects: projectsAsk, total: held.length + requests.length + proposals.length + successions.length + projectsAsk.length };
   }
   // The sender's lane in words: a friend, somebody met in the room (their code was scanned), or somebody with a code.
   function laneWord(d) {
@@ -1010,7 +1497,16 @@
   }
   const worst = (deliveries) => deliveries.map((d) => d.report.colour).sort((a, b) => or(COLOUR_ORDER[a], 1) - or(COLOUR_ORDER[b], 1))[0];
   // A friend whose standing yes paused (docs/SCREEN.md §4.3): the line and its two answers. Only the computer may turn it on again.
-  const pausedHtml = (c, far) => `<div class="paused"><span>${esc(tr("Gröna filer från {name} stannade: något {colour} kom", { name: c.display_name, colour: tr(c.paused.colour === "red" ? "rött" : "gult") }))}</span><span>${far && !(state && state.me.owner_page) ? "" : `<button data-direction="${esc(c.dap_id)}" data-on="1">${esc(tr("Slå på igen"))}</button> `}<button class="quiet" data-direction="${esc(c.dap_id)}" data-on="0">${esc(tr("OK"))}</button></span></div>`;
+  // A friend at level 3 is paused only on a hard fault, never by a colour (docs/AGENTS.md §2.5): its own line.
+  // With levels, "Slå på igen" asks for the level that was set (level 3 asked twice again) and "OK" sets level 1.
+  const pausedHtml = (c, far) => {
+    const lv = hasLevel(c) ? c.level : 0;
+    const again = lv === 3 ? levelTop(c, far) >= 3 : !(far && !(state && state.me.owner_page));
+    const yes = lv === 3 ? `<button data-level="3" data-level-for="${esc(c.dap_id)}">${esc(tr("Slå på igen"))}</button> ` : lv ? `<button data-level="${lv}" data-level-for="${esc(c.dap_id)}">${esc(tr("Slå på igen"))}</button> ` : `<button data-direction="${esc(c.dap_id)}" data-on="1">${esc(tr("Slå på igen"))}</button> `;
+    const ok = lv ? `<button class="quiet" data-level="1" data-level-for="${esc(c.dap_id)}">${esc(tr("OK"))}</button>` : `<button class="quiet" data-direction="${esc(c.dap_id)}" data-on="0">${esc(tr("OK"))}</button>`;
+    const words = lv === 3 ? tr("Allt från {name} är pausat: något var fel.", { name: c.display_name }) : tr("Gröna filer från {name} stannade: något {colour} kom", { name: c.display_name, colour: tr(c.paused.colour === "red" ? "rött" : "gult") });
+    return `<div class="paused"><span>${esc(words)}</span><span>${again ? yes : ""}${ok}</span></div>`;
+  };
   // The two questions the owner answers once (docs/SCREEN.md §2.5), the same words wherever they are asked.
   const questionList = () => `<div class="meeting"><div><b>${esc(tr("Ska andra kunna hitta dig?"))}</b><div class="small">${esc(tr("Den som har appen kan se ditt namn och skicka en vänförfrågan. Bara vänner du accepterar ser dina filer. Du kan ändra dig under Vänner."))} <a href="${esc(PRIVACY)}" target="_blank" rel="noopener">${esc(tr("Vad som visas och sparas"))}</a></div></div><div><button data-listed="yes">${esc(tr("Ja, gör mig synlig"))}</button> <button class="quiet" data-listed="no">${esc(tr("Nej"))}</button></div></div>`;
   const questionLive = () => `<div class="meeting"><div><b>${esc(tr("Ska dina vänner se din delningsmapp?"))}</b><div class="small">${esc(tr("Då kan vänner du har accepterat hämta det som ligger i mappen, utan att du delar fil för fil. Ingen annan ser den. Du kan ändra dig under Vänner."))}</div></div><div><button data-live="yes">${esc(tr("Ja, visa den för mina vänner"))}</button> <button class="quiet" data-live="no">${esc(tr("Nej, jag väljer själv varje gång"))}</button></div></div>`;
@@ -1150,16 +1646,30 @@
     const op = state.me.owner_page;
     // The owner's page: friends fetch for 30 days after it was last opened; from day 20 home says by when (§11.2).
     const asOf = op ? (op.warn && op.open_before ? `<div id="ownerOpenBefore">${esc(tr("Öppna DAP-Share minst en gång före {date} så att vännerna kan hämta", { date: new Date(op.open_before).toLocaleDateString(LOCALE, { day: "numeric", month: "long" }) }))}</div>` : "") : state.me.device && state.me.device.as_of ? `<div>${esc(tr(state.me.device.computer === "none" ? "Som det var {t}." : "Som det var {t}. Det du gör här görs på datorn när den svarar igen.", { t: new Date(state.me.device.as_of).toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" }) }))}</div>` : "";
+    // The card's words (CLAUDE.md, from the release with levels and projects): "Från min agent till din /
+    // Du väljer vem som kommer in". While something waits, the short line says that it is sealed.
     setHtml($("underLine"), asOf + (w.total
       ? `<div>${esc(tr("Förseglat tills du säger ja."))}</div>`
-      : `<div>${esc(tr("Du väljer dina vänner. Din agent väljer ur ditt bibliotek åt var och en. Det som kommer in väntar förseglat tills du säger ja."))}</div>` + (friends.length || state.me.device ? "" : `<div>${esc(tr("Har du fått en kod? Dela → Hämta med en kod."))}</div>`)));
+      : `<div>${esc(tr("Från min agent till din. Du väljer vem som kommer in."))}</div>` + (friends.length || state.me.device ? "" : `<div>${esc(tr("Har du fått en kod? Dela → Hämta med en kod."))}</div>`)));
     // docs/CLOUD.md §11.6: a first start asks whether the owner has DAP-Share on a phone (a recovery code).
     $("fromPhone").hidden = !(state.me.from_phone === "ask" && !far) && $("fromPhone").dataset.busy !== "1";
     // The one button: a phone that asks comes first, in white; otherwise the count and its split.
     const notice = $("homeNotice");
+    const aiAsk = aiAsking(far), needAi = w.total ? null : projNeedsAi(far);
+    const aiConn = aiConnecting(far), aiNote = aiNotice();
     if (pairAskHtml) {
       notice.className = "notice pair";
       setHtml(notice, pairAskHtml.replace(' id="pairDigits"', ""));
+      notice.hidden = false;
+    } else if (aiConn) {
+      // The AI door's connect question (docs/AGENTS.md §1.3 step 4): white, first, own screen only.
+      notice.className = "notice pair";
+      if (!(notice.querySelector("[data-ai-connect]") && notice.querySelector("[data-ai-connect]").getAttribute("data-ai-connect") === aiConn.id)) setHtml(notice, aiConnectHtml(aiConn));
+      notice.hidden = false;
+    } else if (aiAsk) {
+      // A new AI connection's question (docs/AGENTS.md §1.3, §7.1): white, first, on the computer's own screen only.
+      notice.className = "notice pair";
+      setHtml(notice, aiAskHtml(aiAsk, true));
       notice.hidden = false;
     } else if (w.total) {
       const split = [];
@@ -1167,8 +1677,18 @@
       if (w.requests.length) split.push(tr(w.requests.length === 1 ? "{n} vänförfrågan" : "{n} vänförfrågningar", { n: w.requests.length }));
       if (w.proposals.length) split.push(tr("{n} förslag", { n: w.proposals.length }));
       if (w.successions.length) split.push(tr(w.successions.length === 1 ? "{n} ny adress" : "{n} nya adresser", { n: w.successions.length }));
+      if (w.projects.length) split.push(tr("{n} projekt", { n: w.projects.length }));
       notice.className = "notice";
       setHtml(notice, `<button class="noticeBtn" data-go="waiting"><b>${esc(tr("{n} väntar på ditt ja", { n: w.total }))}</b><span class="small">${esc(split.join(" · "))}</span></button>`);
+      notice.hidden = false;
+    } else if (aiNote) {
+      notice.className = "notice pair";
+      setHtml(notice, aiNoticeHtml(aiNote));
+      notice.hidden = false;
+    } else if (needAi) {
+      // After a Start that named no AI, on a computer that has one (docs/AGENTS.md §4.4): white, one press.
+      notice.className = "notice pair";
+      setHtml(notice, `<button class="noticeBtn" id="homeChooseAi" data-proj="go" data-proj-id="${esc(needAi.id)}"><b>${esc(tr("Välj AI för {project}", { project: needAi.name }))}</b></button>`);
       notice.hidden = false;
     } else { notice.hidden = true; notice.className = "notice"; setHtml(notice, ""); }
     // Two or more green files: one press lets them in; above ten the list is shown first.
@@ -1189,8 +1709,10 @@
       if (today.picked) soft.push(`<button data-journal="sent">${esc(tr(today.picked === 1 ? "{n} vald av din agent" : "{n} valda av din agent", { n: today.picked }))}</button>`);
       if (today.out) soft.push(`<button data-go="share">${esc(tr(today.out === 1 ? "{n} delning ute" : "{n} delningar ute", { n: today.out }))}</button>`);
     }
-    $("softLine").hidden = !soft.length;
-    setHtml($("softLine"), soft.length ? esc(tr("Idag: ")) + soft.join(" · ") : "");
+    // A project's report, its end, and an AI's BRIEF proposal (docs/AGENTS.md §5.3, §7.1): here, never on the button.
+    const projSoft = projSoftParts();
+    $("softLine").hidden = !soft.length && !projSoft.length;
+    setHtml($("softLine"), (soft.length ? esc(tr("Idag: ")) + soft.join(" · ") : "") + (soft.length && projSoft.length ? " · " : "") + projSoft.join(" · "));
   }
 
   // ---- Waiting (docs/SCREEN.md §3): four groups, a group absent when empty; the paused standing yes; the two questions ----
@@ -1218,6 +1740,8 @@
       const open = !!expanded["req:" + r.dap_id];
       return `<div class="meeting" data-item="${esc("req:" + r.dap_id)}"><div>${esc(tr("Vänförfrågan från"))} <b>${esc(r.display_name)}</b><div class="mono">${esc(r.dap_id)}</div></div><div><button data-accept="${esc(r.dap_id)}">${esc(tr("Acceptera"))}</button> <button class="quiet" data-decline="${esc(r.dap_id)}">${esc(tr("Avböj"))}</button>${open ? ` <button class="quiet" data-block="${esc(r.dap_id)}" data-block-name="${esc(r.display_name)}">${esc(tr("Blockera"))}</button>` : ""}</div></div>`;
     }).join("") + (state.requests_held_back ? `<div class="small" style="margin:0 0 8px">${esc(tr(state.requests_held_back === 1 ? "1 vänförfrågan till hölls tillbaka den senaste timmen (högst 10 nya i timmen)." : "{n} vänförfrågningar till hölls tillbaka den senaste timmen (högst 10 nya i timmen).", { n: state.requests_held_back }))}</div>` : ""));
+    // docs/AGENTS.md §7.1: Projekt, after friend requests. A round opens the project; the rest is answered here.
+    setHtml($("waitProjects"), w.projects.length ? `<h3 class="how">${esc(tr("Projekt"))}</h3>` + w.projects.map((a) => projAskHtml(a, false)).join("") : "");
     // docs/CLOUD.md §11.8: a friend whose computer is gone goes on from their phone with a new address:
     // Godta or Nej, asked here only. An old address heard from again after a yes says so, with Lägg till igen.
     const succ = state.successions || [];
@@ -1284,7 +1808,8 @@
     const friend = c.lane === "friend";
     const on = !!c.receive_without_button;
     setHtml($("personHead"), `<h2 class="t">${esc(c.display_name)}</h2><div class="addr"><span class="mono">${esc(c.dap_id)}</span> <button class="quiet tiny" data-copy="${esc(c.dap_id)}">${esc(tr("Kopiera"))}</button></div>${c.interests ? `<div class="likes">${esc(tr("Gillar: "))}${esc(c.interests)}</div>` : ""}`
-      + (friend ? `<div class="srow" style="margin-top:14px"><span>${esc(tr("Gröna filer från {name} går rakt in", { name: c.display_name }))}<span class="small why">${esc(tr("Bara filer granskningen fann rena, aldrig program. Gula och röda väntar alltid på ditt tryck. Pausas om {name} skickar något rött eller gult.", { name: c.display_name }))}</span></span><span class="sset"><span class="badge${on ? "" : " off"}">${esc(tr(on ? "på" : "av"))}</span> <button class="quiet tiny" data-direction="${esc(c.dap_id)}" data-on="${on ? "0" : "1"}"${far && !(state && state.me.owner_page) && !on ? " disabled" : ""}>${esc(tr(on ? "Stäng av" : "Slå på"))}</button></span></div>` : "")
+      + (friend && hasLevel(c) ? levelRowHtml(c, far) : "")
+      + (friend && !hasLevel(c) ? `<div class="srow" style="margin-top:14px"><span>${esc(tr("Gröna filer från {name} går rakt in", { name: c.display_name }))}<span class="small why">${esc(tr("Bara filer granskningen fann rena, aldrig program. Gula och röda väntar alltid på ditt tryck. Pausas om {name} skickar något rött eller gult.", { name: c.display_name }))}</span></span><span class="sset"><span class="badge${on ? "" : " off"}">${esc(tr(on ? "på" : "av"))}</span> <button class="quiet tiny" data-direction="${esc(c.dap_id)}" data-on="${on ? "0" : "1"}"${far && !(state && state.me.owner_page) && !on ? " disabled" : ""}>${esc(tr(on ? "Stäng av" : "Slå på"))}</button></span></div>` : "")
       + (c.paused ? pausedHtml(c, far) : ""));
     // The friend's folder, as the shelf draws it: live and picked marks, Fetch per item, Fetch all.
     const sh = (state.shelves || []).filter((x) => x.dap_id === c.dap_id)[0];
@@ -1298,6 +1823,12 @@
     setHtml($("shelf"), sh
       ? asOf + (sh.items.length ? `<table><tbody>${sh.items.map(shelfRow).join("")}</tbody></table>` : `<div class="empty">${esc(tr("Inget just nu."))}</div>`) + (missing ? `<button class="quiet full" data-fetch-all="1">${esc(tr("Hämta alla ({n})", { n: missing }))}</button>` : "")
       : "");
+    // docs/AGENTS.md §7.1: the projects with this friend, and a new one (not from a screen on the
+    // local network, and not on a phone as a device: a round from there waits for step 5).
+    const withThem = (state.projects || []).filter((p) => p.friend === c.dap_id);
+    const mayNew = friend && state.projects !== undefined && !state.me.lan && !state.me.device && !state.me.owner_page;
+    setHtml($("personProjects"), (withThem.length ? `<h3 class="how" style="margin-top:16px">${esc(tr("Projekt med {name}", { name: c.display_name }))}</h3>` + withThem.map((p) => `<button class="frow" data-proj="go" data-proj-id="${esc(p.id)}"><span class="fname">${esc(p.name)}</span><span class="small">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }))}</span></button>`).join("") : "")
+      + (mayNew ? `<button class="quiet full" id="personNewProject" data-proj="new" data-friend="${esc(c.dap_id)}">${esc(tr("Nytt projekt med {name}", { name: c.display_name }))}</button>` : ""));
     // Shares that name only this friend, and the ways to end the friendship.
     const forThem = state.policies.filter((p) => p.audience === "LISTED" && p.listed && p.listed.length && p.listed.every((id) => id === c.dap_id)); // only this friend, however many times
     setHtml($("personFoot"), (forThem.length ? `<div class="srow" style="margin-top:14px"><span>${esc(tr("Delningar till {name}: {n} ute", { name: c.display_name, n: forThem.length }))}</span><button class="danger tiny" data-remove-for="${esc(c.dap_id)}">${esc(tr("Stoppa alla"))}</button></div>` : "")
@@ -1321,6 +1852,904 @@
     $("liveNote").hidden = state.me.live_folder !== true;
   }
 
+  // ---- Projects (docs/AGENTS.md §3, §4, §7): a folder with one friend, a template both agreed to.
+  // The agent says what each project is and which presses this screen may make now (`can`); a press
+  // not there is never offered (§7.3). Everything the friend wrote (names, brief, file names) is
+  // shown through esc(), as text, never as Markdown or HTML (§3.8). Only the Python agent has
+  // projects: an agent without `state.projects` shows none of this. ----
+  let projOpen = null;      // the local id of the project in front
+  let projForm = null;      // the form in front: { mode: "new" | "ideas" | "replace" | "change", friend, id }
+  let projMoreOpen = false; // Mer, on the project page
+  let projAllOpen = false;  // Visa allt, in the summary
+  let projStopAsk = null;   // the project whose Stoppa was pressed once (asked twice, §4.5)
+  let projStartAsk = null;  // on a phone, Start is asked twice too (§7.3)
+  let projExtendOpen = null; // the project whose Ändra deadline shows its date
+  let projExtendBase = 0;    // the deadline the new one is counted from (the old one, or now if it has passed)
+  let projRed = {};         // the red files of a round the owner ticked to take in at Start: sha256 -> true
+  let projPeek = null;      // one green text or image file opened in a round: { id, sha256, kind, text | type, data }
+  const projects = () => (state && state.projects) || [];
+  const projCan = (p, name) => !!p && (p.can || []).indexOf(name) !== -1;
+  const projById = (id) => projects().filter((p) => p.id === id)[0];
+  // A date the way the spec writes it: "19 dec", "19 dec 18:00"; a trailing dot of the short month is dropped.
+  const projDay = (iso) => { const t = Date.parse(iso); return isNaN(t) ? "" : new Date(t).toLocaleDateString(LOCALE, { day: "numeric", month: "short" }).replace(/\.$/, ""); };
+  const projTime = (iso, tz) => {
+    const t = Date.parse(iso);
+    if (isNaN(t)) return "";
+    try { return new Date(t).toLocaleTimeString(LOCALE, tz ? { hour: "2-digit", minute: "2-digit", timeZone: tz } : { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; }
+  };
+  const myTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { return "UTC"; } };
+  // "19 dec 18:00", and the other side's time when it differs (§3.3): "18:00 din tid · 12:00 hos Anna".
+  function projWhen(p, iso) {
+    const mine = projTime(iso, null);
+    const other = p.tz && p.tz !== myTz() && !(p.round && p.round.from_me) ? projTime(iso, p.tz) : "";
+    return projDay(iso) + " " + (other && other !== mine ? tr("{a} din tid · {b} hos {name}", { a: mine, b: other, name: p.friend_name }) : mine);
+  }
+  const REPORT_EVERY = [1, 3, 6, 8, 12, 24, "continuous"];
+  const REPORT_WORD = { 1: "Varje timme", 3: "Var 3:e timme", 6: "Var 6:e timme", 8: "Var 8:e timme", 12: "Var 12:e timme", 24: "Var 24:e timme", continuous: "Kontinuerligt, tills agenterna är nöjda" };
+  const reportShort = (r) => (r === "continuous" ? tr("kontinuerligt") : r === 1 ? tr("rapport varje timme") : tr("rapport var {n}:e timme", { n: r }));
+  // The state in a few words, for a list row (§7.1: "pågår · slut 19 dec").
+  function projStateWord(p) {
+    const s = p.state;
+    if (s === "sent") return p.round && p.round.from_me ? tr("väntar på {name}", { name: p.friend_name }) : tr("väntar på dig");
+    return tr({ starting: "startar", started: "pågår", paused: "pausat", done: "klart", ended: "tiden är ute", stopped: "stoppat", declined: "nej tack" }[s] || s);
+  }
+  // What changed since the round before (§4.3): "Don ändrade: slut 12 dec → 19 dec · BRIEF: 3 nya rader · 2 nya filer".
+  function projChangeList(changes) {
+    return (changes || []).map((c) => {
+      if (c.what === "deadline") return tr("slut {a} → {b}", { a: projDay(c.from), b: projDay(c.to) });
+      if (c.what === "report_every") return tr("{a} → {b}", { a: reportShort(c.from), b: reportShort(c.to) });
+      if (c.what === "name") return tr("namn ”{a}” → ”{b}”", { a: c.from, b: c.to });
+      if (c.what === "description") return tr("ny beskrivning");
+      if (c.what === "tz") return tr("tidszon {a} → {b}", { a: c.from, b: c.to });
+      if (c.what === "brief") {
+        if (c.added === null || c.added === undefined) return tr("BRIEF ändrad");
+        const b = [];
+        if (c.added) b.push(tr(c.added === 1 ? "{n} ny rad" : "{n} nya rader", { n: c.added }));
+        if (c.removed) b.push(tr(c.removed === 1 ? "{n} rad borttagen" : "{n} rader borttagna", { n: c.removed }));
+        return "BRIEF: " + (b.join(", ") || tr("ändrad"));
+      }
+      if (c.what === "files") {
+        const b = [];
+        if (c.added) b.push(tr(c.added === 1 ? "{n} ny fil" : "{n} nya filer", { n: c.added }));
+        if (c.removed) b.push(tr(c.removed === 1 ? "{n} fil borttagen" : "{n} filer borttagna", { n: c.removed }));
+        return b.join(", ");
+      }
+      return "";
+    }).filter(Boolean).join(" · ");
+  }
+  function projChanges(p, changes, who) {
+    const list = projChangeList(changes);
+    return list ? tr("{name} ändrade: {what}", { name: who, what: list }) : "";
+  }
+  // A file of a friend's round as the airlock found it, once the round was opened (§4.3): the held delivery with the same bytes.
+  // The airlock's colour of a friend's round file: on the row itself (null until the round is opened).
+  const projColour = (p, f) => f.colour || null;
+  // What the friend's project asks of the owner, for Waiting and the one button (§7.1). Clashes never.
+  function projectAsks() {
+    const out = [];
+    projects().forEach((p) => {
+      if (p.state === "sent" && p.round && !p.round.from_me && projCan(p, "projects/start")) out.push({ p, kind: "round" });
+      if (p.change && !p.change.from_me && projCan(p, "projects/change_answer")) out.push({ p, kind: "change" });
+      if (p.extend_asked && projCan(p, "projects/extend_answer")) out.push({ p, kind: "extend" });
+      if (p.drops && (p.drop_list || []).length && projCan(p, "projects/publish_drops")) out.push({ p, kind: "drops" });
+      if (p.rebind && projCan(p, "projects/rebind")) out.push({ p, kind: "rebind" });
+      // The friend's changes the owner's level held (§2.2): one row, the owner's press; a lan screen only discards.
+      if ((p.waiting_items || []).length && !state.me.lan) out.push({ p, kind: "held" });
+    });
+    return out;
+  }
+  // The title of a friend's round: a new project, or ideas added (§4.1).
+  const roundTitle = (p) => (p.round && p.round.n > 1 ? tr("{name} lade till idéer i {project}", { name: p.friend_name, project: p.name }) : tr("Nytt projekt från {name}", { name: p.friend_name }));
+  // One ask as a row, the same in Waiting and on the project page.
+  function projAskHtml(a, inPage) {
+    const p = a.p, id = esc(p.id);
+    if (a.kind === "round") return `<div class="meeting" data-proj-row="${id}"><div><b>${esc(roundTitle(p))}</b>${p.round.n > 1 ? "" : `<div class="small">${esc(p.name)}</div>`}<div class="small">${esc(projChanges(p, p.round.changes, p.friend_name))}</div></div>${inPage ? "" : `<div><button data-proj="go" data-proj-id="${id}">${esc(tr("Öppna"))}</button></div>`}</div>`;
+    if (a.kind === "change") return `<div class="meeting" data-proj-row="${id}"><div>${esc(tr("{name} vill ändra uppdraget: {what}", { name: p.friend_name, what: projChangeList(p.change.changes) || "…" }))}<div class="small">${esc(p.name)}</div></div><div><button data-proj="change_answer" data-proj-id="${id}" data-yes="1" data-hash="${esc(p.change.hash)}">${esc(tr("Godta"))}</button> <button class="quiet" data-proj="change_answer" data-proj-id="${id}" data-yes="0" data-hash="${esc(p.change.hash)}">${esc(tr("Nej"))}</button></div></div>`;
+    if (a.kind === "extend") return `<div class="meeting" data-proj-row="${id}"><div>${esc(tr("{name} ändrade deadline till {date}. Du också?", { name: p.friend_name, date: projDay(p.extend_asked) + " " + projTime(p.extend_asked, null) }))}<div class="small">${esc(p.name)}</div></div><div><button data-proj="extend_answer" data-proj-id="${id}" data-yes="1" data-deadline="${esc(p.extend_asked)}">${esc(tr("Ja"))}</button> <button class="quiet" data-proj="extend_answer" data-proj-id="${id}" data-yes="0">${esc(tr("Nej"))}</button></div></div>`;
+    if (a.kind === "drops") {
+      const list = p.drop_list || [];
+      return `<div class="meeting" data-proj-row="${id}"><div>${esc(tr("{n} nya filer i {project}: dela med {name}?", { n: list.length, project: p.name, name: p.friend_name }))}<div class="small">${list.slice(0, 5).map((x) => esc(x.path)).join(", ")}${list.length > 5 ? " …" : ""}</div></div><div><button data-proj="drops" data-proj-id="${id}" data-yes="1">${esc(tr("Ja"))}</button> <button class="quiet" data-proj="drops" data-proj-id="${id}" data-yes="0">${esc(tr("Nej"))}</button></div></div>`;
+    }
+    if (a.kind === "held") {
+      const items = p.waiting_items || [];
+      const rows = items.map((w) => `<div class="projFile" data-held="${esc(w.wid)}"><span><span class="dot ${esc(w.colour || "yellow")}"></span>${esc(w.path)}<span class="small"> · ${esc(kb(w.size || 0))}${(w.findings || []).length ? " · " + (w.findings || []).slice(0, 2).map((f) => esc(trServer(String(f)))).join(", ") : ""}</span></span><button class="quiet tiny danger" data-proj="held_discard" data-proj-id="${id}" data-wid="${esc(w.wid)}">${esc(tr("Kasta"))}</button></div>`).join("");
+      return `<div class="meeting" data-proj-row="${id}"><div><b>${esc(p.name)}</b>${rows}</div><div>${state.me.lan ? "" : `<button data-proj="held_release" data-proj-id="${id}">${esc(tr("Släpp in {name}s ändringar ({n})", { name: p.friend_name, n: items.length }))}</button>`}</div></div>`;
+    }
+    if (a.kind === "rebind") return `<div class="meeting" data-proj-row="${id}"><div>${esc(tr("{name} har ny adress: fortsätt projektet {project}?", { name: p.friend_name, project: p.name }))}<div class="mono">${esc(p.rebind)}</div></div><div><button data-proj="rebind" data-proj-id="${id}" data-yes="1">${esc(tr("Ja"))}</button> <button class="quiet" data-proj="rebind" data-proj-id="${id}" data-yes="0">${esc(tr("Nej"))}</button></div></div>`;
+    return "";
+  }
+  // The line a project shows of itself (§4.1), from this side.
+  function projHeadLine(p) {
+    const s = p.state;
+    const name = p.friend_name;
+    if (s === "sent") return p.round && p.round.from_me ? tr("Skickat till {name} · väntar", { name }) : roundTitle(p);
+    if (s === "starting") return p.round && p.round.from_me ? tr("{name} startade · din dator bekräftar", { name }) : tr("Startat · väntar på att {name} ser det", { name });
+    if (s === "started") return tr("Pågår · slut {date}", { date: projWhen(p, p.deadline) }) + (p.ai && p.ai.friend_last_report ? " · " + tr("{name}s rapport {time}", { name, time: aiWhen(p.ai.friend_last_report) }) : "");
+    if (s === "paused") return p.paused_by === "me" ? tr("Pausat av dig") : tr("Pausat av {name}", { name });
+    if (s === "done") return tr("Agenterna är klara.");
+    if (s === "ended") return tr("Tiden är ute {date}.", { date: projDay(p.my_deadline || p.deadline) });
+    // A phone while the computer is off (p.known false) does not know who stopped: it says no name.
+    if (s === "stopped") return p.stopped_by ? tr("Stoppat av {name}. Filerna finns kvar hos er båda.", { name: p.stopped_by === "me" ? tr("dig") : name }) : tr("Stoppat");
+    if (s === "declined") return p.stopped_by === "me" ? tr("Du sa nej tack") : p.stopped_by ? tr("{name} sa nej tack", { name }) : tr("Nej tack");
+    return s;
+  }
+  // A hard fault or a race the agent noted (the module's NOTICES), as one line (§3.2, §4.1, §4.2).
+  const PROJ_NOTICE = {
+    wrong_place: "Något från {name} kom på fel plats. Projektet är pausat.",
+    signature: "Något från {name} kom på fel plats. Projektet är pausat.", // a control item not signed by the friend: the same hard fault, the same line
+    full: "Projektet är fullt. Pausat.",
+    not_visible: "{name} syns inte i projektet just nu. Pausat.",
+    raced: "{name} ändrade under tiden. Se det nya.",
+    expired: "Omgången gick ut: 14 dagar utan svar."
+  };
+  // The friend's level as it touches the project (§2.2, §4.4).
+  const projLevel = (p) => { const c = state.contacts.filter((x) => x.dap_id === p.friend)[0]; return c && hasLevel(c) ? levelNow(c) : c ? levelNow(c) : 1; };
+  // The summary before Start (§4.4): three lines, the rest behind Visa allt.
+  function projSummaryHtml(p, far) {
+    const r = p.round;
+    const files = r.files || [];
+    const name = p.friend_name;
+    const me = state.me.display_name;
+    const by = r.n > 1 ? tr("brief av {a} och {b}", { a: me, b: name }) : tr("brief av {a}", { a: name });
+    const lv = projLevel(p);
+    const lines = [
+      // A phone while the computer is off knows the name and the deadline, not the round's files (r.known false).
+      r.known === false ? `<b>${esc(p.name || p.friend_name)}</b> · <b>${esc(tr("till {date}", { date: projWhen(p, p.deadline) }))}</b>`
+        : `<b>${esc(p.name)}</b>, ${esc(by)}, ${esc(tr(files.length === 1 ? "{n} fil" : "{n} filer", { n: files.length }))} · <b>${esc(tr("till {date}", { date: projWhen(p, p.deadline) }))}</b> · ${esc(reportShort(p.report_every))}`,
+      esc(tr(far ? "Ingen AI än: välj på datorn" : "Ingen AI arbetar för dig än")),
+      esc(tr("DAP-Share ser inte vad det kostar. Slutdatumet, Pausa och Stoppa är bromsen. Inget körs."))
+    ];
+    // §4.4: a line that applies replaces the second line (the summary stays three lines); on a phone
+    // "Ingen AI än: välj på datorn" holds it (attacker-ATK-01), and the level is under Visa allt.
+    // My AI named (§4.4): who reads it and where it goes, in the second line's place.
+    const aiLine = !far ? projAiSentence(p) : "";
+    if (aiLine) lines[1] = esc(aiLine);
+    if (lv < 3 && !far) lines[1] = esc(tr("På nivå 1–2 väntar {name}s ändringar på ditt tryck; agenterna kan inte arbeta utan avbrott.", { name })) + (!far && !state.me.lan && levelMax() >= 3 ? ` <button class="quiet tiny danger" data-level="3" data-level-for="${esc(p.friend)}">${esc(tr("Nivå 3 för {name}", { name }))}</button>` : "");
+    // §6.5: a project holding a program says not to give its AI a shell, always shown (not behind Visa allt).
+    if (files.some((f) => f.kind === "PROGRAM" || f.executable)) lines.push(`<span id="projNoShell">${esc(tr("Ge inte projektets AI ett skal på din dator. Använd claude.ai eller en schemalagd uppgift i molnet."))}</span>`);
+    let all = "";
+    if (projAllOpen) {
+      const mine = files.filter((f) => f.by_me).length;
+      const reds = files.filter((f) => !f.by_me && projColour(p, f) === "red");
+      const redOut = reds.filter((f) => !projRed[f.sha256]).length;
+      all = `<div class="small" id="projAll">`
+        + `<div class="projLine">${esc(tr("Filer: {a} från {name} · {b} från dig", { a: files.length - mine, b: mine, name }))}</div>`
+        + (redOut ? `<div class="projLine">${esc(tr(redOut === 1 ? "{n} röd från {name} tas inte med" : "{n} röda från {name} tas inte med", { n: redOut, name }))}</div>` : "")
+        + reds.map((f) => `<label class="chk"><input type="checkbox" data-proj-red="${esc(f.sha256)}"${projRed[f.sha256] ? " checked" : ""}> ${esc(tr("Ta med {file} ändå", { file: f.path }))}${f.executable && lv < 3 ? " " + esc(tr("(ett program: tas med som .dap-held, öppnas inte av sig själv)")) : ""}</label>`).join("")
+        + (aiLine && lv < 3 ? `<div class="projLine">${esc(aiLine)}</div>` : "")
+        + `<div class="projLine">${esc(tr(lv === 3 ? "{name}s ändringar: går rakt in (nivå 3)" : lv === 2 ? "{name}s ändringar: gröna går rakt in (nivå 2)" : "{name}s ändringar: väntar på ditt tryck (nivå 1)", { name }))}</div>`
+        + `</div>`;
+    }
+    // [Välj AI] (§4.4): the computer's own screen only (projects/ai is OWN_ONLY); a phone says Ingen AI än.
+    const pick = projCan(p, "projects/ai") && !far ? ` <button class="quiet tiny" id="projSummaryAi" data-proj="ai_open" data-proj-id="${esc(p.id)}" style="margin-top:8px">${esc(tr("Välj AI"))}</button>` : "";
+    return `<div class="projSummary"><b>${esc(tr("Det här får agenterna"))}</b><ul>${lines.map((l) => `<li>${l}</li>`).join("")}</ul>${all}<button class="quiet tiny" data-proj="all" style="margin-top:8px">${esc(tr(projAllOpen ? "Visa mindre" : "Visa allt"))}</button>${pick}</div>`
+      + (projAiOpen === p.id ? projAiPickHtml(p) : "");
+  }
+  // The round's files (§4.3): names, sizes and, once opened, the airlock's colour; one green text or image may be read.
+  function projRoundFilesHtml(p, files) {
+    return files.map((f) => {
+      const colour = f.by_me ? null : projColour(p, f);
+      const readable = !f.by_me && colour === "green" && (f.kind === "DOCUMENT" || f.kind === "IMAGE") && !f.executable && projCan(p, "projects/peek");
+      const who = f.by_me ? tr("från dig") : tr("från {name}", { name: p.friend_name });
+      return `<div class="projFile"><span>${colour ? `<span class="dot ${esc(colour)}"></span>` : ""}${esc(f.path)}<span class="small"> · ${esc(kb(f.size || 0))} · ${esc(who)}</span></span>${readable ? `<button class="quiet tiny" data-proj="peek" data-proj-id="${esc(p.id)}" data-sha="${esc(f.sha256)}">${esc(tr("Läs"))}</button>` : ""}</div>`
+        + (projPeek && projPeek.id === p.id && projPeek.sha256 === f.sha256 ? projPeekHtml() : "");
+    }).join("");
+  }
+  // A file opened in a round: text through esc(), an image as an image (never SVG, never HTML).
+  const PEEK_TYPES = { "image/png": 1, "image/jpeg": 1, "image/gif": 1, "image/webp": 1 };
+  function projPeekHtml() {
+    const x = projPeek;
+    if (x.kind === "image" && PEEK_TYPES[x.type] && /^[A-Za-z0-9+/=]+$/.test(x.data || "")) return `<div class="projPeek"><img alt="" src="data:${x.type};base64,${x.data}"></div>`;
+    return `<pre class="projText projPeek">${esc(x.text || "")}</pre>`;
+  }
+  function renderProjects(far) {
+    const has = state.projects !== undefined;
+    const list = projects();
+    $("goProjects").hidden = !has;
+    $("goProjectsWord").textContent = list.length ? tr("Projekt ({n})", { n: list.length }) : tr("Projekt");
+    if (!has) { if (view === "projects" || view === "project") go("share"); return; }
+    setHtml($("projectList"), list.length ? list.map((p) => `<button class="frow" data-proj="go" data-proj-id="${esc(p.id)}"><span class="fname">${esc(p.name || p.friend_name)}</span><span class="small">${esc([p.friend_name, tr("till {date}", { date: projDay(p.deadline) }), projStateWord(p)].join(" · "))}</span></button>`).join("")
+      : `<div class="empty">${esc(tr("Inga projekt än. Ett projekt startas från en väns sida i Vänner."))}</div>`);
+    renderProject(far);
+  }
+  function renderProject(far) {
+    $("projectForm").hidden = !projForm;
+    $("projectPage").hidden = !!projForm;
+    if (projForm) {
+      // After *Lägg till från telefonen* the list is asked for again now and then, so the new file shows.
+      if (projForm.relist && Date.now() - (projForm.listedAt || 0) > 4000) projFormPlaces();
+      return projFormCount();
+    }
+    const p = projById(projOpen);
+    if (!p) { if (view === "project") { projOpen = null; go("projects"); } return; }
+    const id = esc(p.id);
+    const before = p.state === "sent" || p.state === "starting";
+    const r = p.round;
+    $("projHead").setAttribute("data-id", p.id);
+    setHtml($("projHead"), `<div class="projHead">${esc(projHeadLine(p))}</div><div class="small">${esc(p.name)} · ${esc(p.friend_name)}${p.state === "sent" || p.state === "starting" ? "" : " · " + esc(tr("till {date}", { date: projDay(p.deadline) }))
+      + (p.friend_deadline && p.my_deadline && projDay(p.friend_deadline) !== projDay(p.my_deadline) && p.state !== "stopped" ? " · " + esc(tr("{name}: till {date}", { name: p.friend_name, date: projDay(p.friend_deadline) })) : "")}</div>`);
+    setHtml($("projNotice"), (p.notice && PROJ_NOTICE[p.notice] ? `<div class="paused" id="projNoticeLine"><span>${esc(tr(PROJ_NOTICE[p.notice], { name: p.friend_name }))}</span></div>` : "")
+      // A press on this phone that waits for the computer (docs/AGENTS.md §4.5, docs/CLOUD.md §10.12).
+      + (p.device_pending ? `<div class="small projLine" id="projPending">${esc(tr("Görs när datorn är på"))}</div>` : ""));
+    // What waits for this owner here: a change round, an extension, the Finder's files, a new address.
+    setHtml($("projAsk"), projectAsks().filter((a) => a.p.id === p.id && a.kind !== "round").map((a) => projAskHtml(a, true)).join("")
+      + (p.change && p.change.from_me ? `<div class="small projLine">${esc(tr("Väntar på att {name} godtar ändringen av uppdraget.", { name: p.friend_name }))}</div>` : ""));
+    // Before Start: the round, what changed, its BRIEF as text, its files; the summary and the three presses.
+    let roundHtml = "";
+    if (before && r) {
+      const files = r.files || [];
+      roundHtml = (r.from_me ? "" : `<div class="projLine">${esc(projChanges(p, r.changes, p.friend_name))}</div>`)
+        + (p.description ? `<div class="projLine small">${esc(p.description)}</div>` : "")
+        + (typeof r.brief === "string" ? `<pre class="projText" id="projBrief">${esc(r.brief)}</pre>` : !r.from_me && projCan(p, "projects/open_round") ? `<button class="quiet" data-proj="open" data-proj-id="${id}">${esc(tr("Öppna omgången"))}</button> <span class="small">${esc(tr("BRIEF och filer hämtas förseglade."))}</span>` : "")
+        + (files.length ? `<div id="projRoundFiles">${projRoundFilesHtml(p, files)}</div>` : "")
+        + (!r.from_me && r.expires ? `<div class="small projLine">${esc(tr("Gäller till {date}", { date: projDay(r.expires) }))}</div>` : "");
+    }
+    setHtml($("projRound"), roundHtml);
+    const answering = p.state === "sent" && r && !r.from_me;
+    setHtml($("projSummary"), answering ? projSummaryHtml(p, far) : "");
+    let decide = "";
+    if (answering) {
+      if (projCan(p, "projects/start")) decide += `<button id="projStartBtn" data-proj="${far ? "start_ask" : "start"}" data-proj-id="${id}" data-hash="${esc(r.hash)}">${esc(tr("Starta samarbetet"))}</button>`;
+      if (projCan(p, "projects/send")) decide += `<button class="quiet" id="projAddBtn" data-proj="ideas" data-proj-id="${id}">${esc(tr("Lägg till"))}</button>`;
+      if (projCan(p, "projects/decline")) decide += `<button class="quiet" id="projNoBtn" data-proj="decline" data-proj-id="${id}">${esc(tr("Nej tack"))}</button>`;
+    } else if (p.state === "sent" && r && r.from_me) {
+      if (projCan(p, "projects/send")) decide += `<button class="quiet" id="projEditBtn" data-proj="replace" data-proj-id="${id}">${esc(tr("Ändra"))}</button>`;
+      if (projCan(p, "projects/cancel")) decide += `<button class="danger" id="projCancelBtn" data-proj="cancel" data-proj-id="${id}">${esc(tr("Avbryt projektet"))}</button>`;
+    }
+    if (projStartAsk === p.id && answering) decide = `<div class="levelAsk" id="projStartAsk"><span>${esc(tr("Starta samarbetet med {name}? Ingen AI än: välj på datorn", { name: p.friend_name }))}</span><span><button data-proj="start" data-proj-id="${id}" data-hash="${esc(r.hash)}">${esc(tr("Ja, starta"))}</button> <button class="quiet" data-proj="start_no">${esc(tr("Nej"))}</button></span></div>`;
+    setHtml($("projDecide"), decide);
+    // After Start: the files tile, Pausa and Stoppa (Fortsätt only for the one who paused), the rest under Mer.
+    const after = !before && p.state !== "declined";
+    const clashes = p.clashes || [];
+    const tileWord = esc(tr(p.files === 1 ? "{n} fil" : "{n} filer", { n: p.files || 0 }));
+    const tileOpen = far && FOLDER && typeof p.place === "string" && /^project:[0-9a-f]{16}$/.test(p.place);
+    setHtml($("projFiles"), after ? `<div class="projSummary" id="projTile">${tileOpen ? `<button class="quiet" id="projFilesBtn" data-proj="files" data-proj-id="${id}"><b>${tileWord}</b></button>` : `<b>${tileWord}</b>`}`
+      + (p.folder ? `<div class="mono">${esc(p.folder)}</div>` : "")
+      + (p.waiting ? `<div class="small projLine">${esc(tr(p.waiting === 1 ? "1 ändring från {name} väntar på ditt ja" : "{n} ändringar från {name} väntar på ditt ja", { n: p.waiting, name: p.friend_name }))}</div>` : "")
+      + (projCan(p, "projects/view") ? (p.html || []).map((f) => `<div class="projFile" data-html="${esc(f.path)}"><span>${esc(f.path)}<span class="small"> · ${esc(kb(f.size || 0))} · ${esc(f.by_me ? tr("från dig") : tr("från {name}, öppnas inte av DAP-Share", { name: p.friend_name }))}</span></span><button class="quiet tiny" data-proj="view" data-proj-id="${id}" data-path="${esc(f.path)}">${esc(tr("Visa"))}</button></div>`).join("") : "")
+      + clashes.map((c) => `<div class="projFile" data-clash="${esc(c.path)}"><span>${esc(c.path)} <span class="small">· ${esc(tr("2 versioner"))}</span></span>${projCan(p, "projects/keep_version") ? `<span><button class="quiet tiny" data-proj="keep" data-proj-id="${id}" data-path="${esc(c.path)}" data-sha="${esc(c.sha256)}">${esc(tr("Behåll den här"))} · ${esc(tr("skrivet av {name}", { name: c.by_me ? state.me.display_name : p.friend_name }))}</button> <button class="quiet tiny" data-proj="keep" data-proj-id="${id}" data-path="${esc(c.path)}" data-sha="${esc(c.copy_sha256 || "")}">${esc(tr("Behåll den här"))} · ${esc(tr("skrivet av {name}", { name: c.by_me ? p.friend_name : state.me.display_name }))}</button></span>` : ""}</div>`).join("")
+      + `</div>` : "");
+    setHtml($("projAiLine"), after ? projAiLineHtml(p, far) + (projAiOpen === p.id && p.state !== "sent" ? projAiPickHtml(p) : "") : "");
+    setHtml($("projProposal"), after ? projProposalHtml(p) : "");
+    const extendHere = p.state === "ended" || p.state === "done"; // Ändra deadline is the thing to do there, not under Mer
+    let life = "";
+    if (after) {
+      if (projCan(p, "projects/resume")) life += `<button id="projResumeBtn" data-proj="resume" data-proj-id="${id}">${esc(tr("Fortsätt"))}</button>`;
+      if (projCan(p, "projects/pause")) life += `<button class="quiet" id="projPauseBtn" data-proj="pause" data-proj-id="${id}">${esc(tr("Pausa"))}</button>`;
+      if (extendHere && projCan(p, "projects/extend") && projExtendOpen !== p.id) life += `<button id="projExtendNow" data-proj="extend_open" data-proj-id="${id}">${esc(tr("Ändra deadline"))}</button>`;
+    }
+    if ((after || p.state === "starting") && projCan(p, "projects/stop")) life += `<button class="danger" id="projStopBtn" data-proj="stop_ask" data-proj-id="${id}">${esc(tr("Stoppa"))}</button>`;
+    if (after && extendHere && projExtendOpen === p.id && projCan(p, "projects/extend")) life += projExtendHtml(p);
+    setHtml($("projLife"), life);
+    setHtml($("projStopAsk"), projStopAsk === p.id ? `<div class="levelAsk" id="projStopQ"><span>${esc(tr("Stoppa projektet? Agenterna når det inte mer. Mappen blir kvar hos er båda."))}</span><span><button class="danger" data-proj="stop" data-proj-id="${id}">${esc(tr("Ja, stoppa"))}</button> <button class="quiet" data-proj="stop_no">${esc(tr("Nej"))}</button></span></div>` : "");
+    // Mer (§7.1): notes, reports, the last-heard lines, Välj AI, Kopiera schemat, Ändra deadline, a change round.
+    let more = "";
+    if (after) {
+      if (p.notes && p.notes.length) more += `<h3 class="how">${esc(tr("Anteckningar"))}</h3><pre class="projText" id="projNotes">${esc(p.notes.slice(-5).join("\n"))}</pre>`;
+      if (p.reports && p.reports.length) more += `<h3 class="how">${esc(tr("Rapporter"))}</h3><pre class="projText" id="projReports">${esc(p.reports.map((l) => projReportLine(p, l)).join("\n"))}</pre>`;
+      more += projHeardHtml(p);
+      if (projCan(p, "projects/ai") && !far) more += `<button class="quiet full" id="projAiBtn" data-proj="ai_open" data-proj-id="${id}">${esc(p.ai && p.ai.conn ? tr("Välj AI · nu {ai}", { ai: p.ai.name || "" }) : tr("Välj AI"))}</button>`;
+      if (p.ai && p.ai.conn && (p.ai.schedule || projCan(p, "projects/only_dap"))) more += projScheduleOpen === p.id ? projScheduleHtml(p) : `<button class="quiet full" id="projScheduleBtn" data-proj="schedule" data-proj-id="${id}">${esc(tr("Kopiera schemat"))}</button>`;
+      if (!extendHere && projCan(p, "projects/extend")) more += projExtendOpen === p.id ? projExtendHtml(p) : `<button class="quiet full" id="projExtendBtn" data-proj="extend_open" data-proj-id="${id}">${esc(tr("Ändra deadline"))}</button>`;
+      if (projCan(p, "projects/change") && !p.change) more += `<button class="quiet full" id="projChangeBtn" data-proj="change" data-proj-id="${id}">${esc(tr("Ändra uppdraget"))}</button>`;
+    }
+    $("projMore").hidden = !more;
+    $("projMore").classList.toggle("open", projMoreOpen);
+    $("projMoreBody").hidden = !more || !projMoreOpen;
+    setHtml($("projMoreBody"), more);
+  }
+  // Ändra deadline (§4.5): the owner's own side moves at once; if the friend has not extended, they are told first.
+  function projExtendHtml(p) {
+    const old = Date.parse(p.my_deadline || p.deadline);
+    const base = projExtendBase || Date.now(); // fixed when Ändra deadline was pressed: the field is not drawn over while the owner chooses
+    const friendAhead = p.friend_deadline && Date.parse(p.friend_deadline) > (isNaN(old) ? 0 : old);
+    return `<div class="levelAsk" id="projExtendBox"><span>${friendAhead ? "" : esc(tr("{name} har inte ändrat deadline. Din AI arbetar ensam på ditt abonnemang.", { name: p.friend_name })) + "<br>"}<input type="datetime-local" id="projExtendIn" value="${esc(localInput(base + 7 * 86400000))}" max="${esc(localInput(base + 30 * 86400000))}"></span><span><button data-proj="extend" data-proj-id="${esc(p.id)}">${esc(tr(friendAhead ? "Ändra deadline" : "Ändra ändå"))}</button> <button class="quiet" data-proj="extend_close">${esc(tr("Avbryt"))}</button></span></div>`;
+  }
+  // A time for <input type="datetime-local">, in the viewer's local time.
+  function localInput(ms) {
+    const d = new Date(ms);
+    const two = (n) => (n < 10 ? "0" : "") + n;
+    return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + "T" + two(d.getHours()) + ":" + two(d.getMinutes());
+  }
+  // What the form's local time is in UTC, as the agent stores it ("2026-12-20T17:00:00Z"); null if it does not read.
+  function inputIso(value) {
+    const t = new Date(value).getTime();
+    return isNaN(t) ? null : new Date(t).toISOString().replace(/\.\d{3}Z$/, "Z");
+  }
+
+  // ---- the form (§7.1, #projectForm): a new project, ideas added to the friend's round, Ändra of
+  // my own round, or a change round after Start (§4.6). Drawn once when opened, so typing is never
+  // drawn over; only the line with the expected wake-ups follows the fields. ----
+  function openProjectForm(mode, friend, id) {
+    const p = id ? projById(id) : null;
+    const c = state.contacts.filter((x) => x.dap_id === friend)[0];
+    const name = p ? p.friend_name : c ? c.display_name : friend;
+    const far = !!state.me.remote;
+    const t = p || {};
+    const r = p && p.round;
+    // Whether the round's BRIEF was here when the form was drawn; if not, an untouched empty box is
+    // never sent as the BRIEF (the agent then keeps the round's, or says to open the round first).
+    projForm = { mode, friend, id, name, briefHere: !!(r && typeof r.brief === "string") };
+    // After Start the deadline this side runs to (an Extend moved it past the agreed one): a change
+    // that leaves the field as it is changes no deadline.
+    const deadline = mode === "new" ? Date.now() + 7 * 86400000 : Date.parse(mode === "change" ? t.my_deadline || t.deadline : t.deadline) || Date.now() + 7 * 86400000;
+    const deadlineMax = Math.max(Date.now(), mode === "change" ? deadline : 0) + 30 * 86400000;
+    const title = mode === "new" ? tr("Nytt projekt med {name}", { name }) : mode === "change" ? tr("Ändra uppdraget") : mode === "replace" ? tr("Ändra") : tr("Lägg till");
+    // On a phone ideas are a short box appended to the BRIEF as "Anna: …" (§3.8); the whole BRIEF is edited on the computer.
+    const shortIdeas = far && (mode === "ideas" || mode === "replace");
+    const brief = mode === "change" ? "" : r && typeof r.brief === "string" ? r.brief : "";
+    const report = mode === "new" ? 24 : t.report_every;
+    const files = (mode === "ideas" || mode === "replace") && r ? r.files || [] : [];
+    setHtml($("projectForm"), `<h2 class="t">${esc(title)}</h2>`
+      + `<label class="fld"><span class="small">${esc(tr("Namn"))}</span><input id="projNameIn" maxlength="80" value="${esc(mode === "new" ? "" : t.name || "")}"></label>`
+      + `<label class="fld"><span class="small">${esc(tr("Beskrivning"))}</span><textarea id="projDescIn" maxlength="1000" rows="2">${esc(mode === "new" ? "" : t.description || "")}</textarea></label>`
+      + (shortIdeas
+        ? `<label class="fld"><span class="small">${esc(tr("Dina idéer"))}</span><textarea id="projIdeasIn" maxlength="2000" rows="3"></textarea></label>`
+        : mode === "change" && far ? ""
+        : `<label class="fld"><span class="small">${esc(tr("Idé (BRIEF)"))}</span><textarea id="projBriefIn" rows="6" maxlength="65536" placeholder="${esc(mode === "change" ? tr("oförändrad") : "")}">${esc(brief)}</textarea></label>`)
+      + (mode === "change" ? "" : `<div class="fld" style="margin-bottom:12px"><span class="small">${esc(tr("Lägg till filer"))}</span>`
+        + (files.length ? `<div id="projFormHave">${files.map((f) => `<label class="chk"><input type="checkbox" data-keep-path="${esc(f.path)}" checked> ${esc(f.path)} <span class="small">${esc(kb(f.size || 0))}</span></label>`).join("")}</div>` : "")
+        + `<div id="projFormFiles" class="small">${esc(tr("hämtar …"))}</div>`
+        // On a phone a photo or file from the phone goes into the round through the library (§3.8):
+        // the page's files view puts it there, and the list below picks it up.
+        + (far && FOLDER ? `<button class="quiet tiny" id="projFromPhone" data-proj="from_phone">${esc(tr("Lägg till från telefonen"))}</button>` : "")
+        + `</div>`)
+      + `<div class="row"><label class="fld"><span class="small">${esc(tr("Slutdatum"))}</span><input type="datetime-local" id="projDeadlineIn" value="${esc(localInput(deadline))}" max="${esc(localInput(deadlineMax))}"></label>`
+      + `<label class="fld"><span class="small">${esc(tr("Rapport"))}</span><select id="projReportIn">${REPORT_EVERY.map((x) => `<option value="${esc(String(x))}"${String(x) === String(report) ? " selected" : ""}>${esc(tr(REPORT_WORD[x]))}</option>`).join("")}</select></label></div>`
+      + `<div class="small" id="projWakes"></div>`
+      + `<div class="projBtns"><button id="projSendBtn" data-proj="form_send">${esc(tr("Skicka till {name}", { name }))}</button> <button class="quiet" data-proj="form_close">${esc(tr("Avbryt"))}</button></div>`);
+    if (mode !== "change") projFormPlaces();
+    go("project");
+  }
+  // The library and the share folder, the only places a round's files come from (§3.2, §7.1).
+  async function projFormPlaces() {
+    if (projForm) projForm.listedAt = Date.now();
+    // What is ticked stays ticked when the list is drawn again (a file added from the phone).
+    const ticked = {};
+    [].forEach.call(document.querySelectorAll("#projFormFiles input:checked"), (i) => { ticked[i.getAttribute("data-add-place") + "/" + i.getAttribute("data-add-name")] = true; });
+    const out = [];
+    for (const place of ["library", "share"]) {
+      let r = null;
+      try { r = await api("GET", "files", { place }); } catch (e) { r = null; }
+      ((r && r.files) || []).forEach((f) => out.push({ place, name: f.name, size: f.size }));
+    }
+    const box = $("projFormFiles");
+    if (!box || !projForm) return;
+    const WHERE = { library: tr("Bibliotek"), share: tr("Delat") };
+    box.innerHTML = out.length ? out.map((f) => `<label class="chk"><input type="checkbox" data-add-place="${esc(f.place)}" data-add-name="${esc(f.name)}"${ticked[f.place + "/" + f.name] ? " checked" : ""}> ${esc(f.name)} <span class="small">${esc(WHERE[f.place])} · ${esc(kb(f.size || 0))}</span></label>`).join("") : esc(tr("Inget i biblioteket eller den delade mappen."));
+  }
+  // "ungefär 56 väckningar av din AI till 12 dec" (§3.3): from the report time and the deadline.
+  function projFormCount() {
+    const d = $("projDeadlineIn"), rep = $("projReportIn"), out = $("projWakes");
+    if (!d || !rep || !out) return;
+    const t = Date.parse(inputIso(d.value) || "");
+    const every = rep.value === "continuous" ? 1 : Number(rep.value);
+    const n = isNaN(t) ? 0 : Math.max(0, Math.floor((t - Date.now()) / (every * 3600000)));
+    out.textContent = isNaN(t) ? "" : tr("ungefär {n} väckningar av din AI till {date}", { n, date: projDay(new Date(t).toISOString()) });
+  }
+  document.addEventListener("input", (e) => { if (e.target && (e.target.id === "projDeadlineIn" || e.target.id === "projReportIn")) projFormCount(); });
+  document.addEventListener("change", (e) => {
+    if (e.target && (e.target.id === "projDeadlineIn" || e.target.id === "projReportIn")) projFormCount();
+    const only = e.target && e.target.getAttribute ? e.target.getAttribute("data-proj-only") : null;
+    if (only) { post("projects/only_dap", { id: only, yes: !!e.target.checked }).then((r) => { if (r && r.error) toast(tr("Gick inte: ") + trServer(r.error)); refresh(); }, () => {}); return; }
+    const red = e.target && e.target.getAttribute ? e.target.getAttribute("data-proj-red") : null;
+    if (red) { if (e.target.checked) projRed[red] = true; else delete projRed[red]; refresh(true); }
+  });
+  function projFormBody() {
+    const f = projForm;
+    const val = (id) => ($(id) ? $(id).value : undefined);
+    const body = {};
+    const name = val("projNameIn"), desc = val("projDescIn"), brief = val("projBriefIn"), ideas = val("projIdeasIn");
+    const deadline = inputIso(val("projDeadlineIn"));
+    const rep = val("projReportIn");
+    body.name = (name || "").trim();
+    body.description = desc || "";
+    if (brief !== undefined && (f.mode === "change" || (f.mode !== "new" && !f.briefHere) ? brief.trim() : true)) body.brief = brief;
+    if (ideas !== undefined && ideas.trim()) body.ideas = ideas;
+    if (deadline) body.deadline = deadline;
+    body.tz = myTz();
+    body.report_every = rep === "continuous" ? "continuous" : Number(rep);
+    if (f.mode !== "change") {
+      body.files = [].map.call(document.querySelectorAll("#projFormFiles input:checked"), (i) => ({ place: i.getAttribute("data-add-place"), name: i.getAttribute("data-add-name") }));
+      const remove = [].map.call(document.querySelectorAll("#projFormHave input:not(:checked)"), (i) => i.getAttribute("data-keep-path"));
+      if (remove.length) body.remove = remove;
+    }
+    if (f.mode === "new") body.friend = f.friend; else body.id = f.id;
+    if (f.mode === "replace") body.replace = true;
+    return body;
+  }
+  // Every project press (§7.3), each through api() by its name; the agent's answer refreshes the screen.
+  async function projectPress(b, d) {
+    const id = d.projId;
+    const say = (r) => { if (r && r.error) { toast(tr("Gick inte: ") + trServer(r.error)); return false; } if (r && r.ok === false) { toast(tr("Gick inte: ") + trServer(r.reason || r.error || "")); return false; } return true; };
+    const press = async (name, body) => { let r = null; try { r = await post(name, body); } catch (e) { r = { error: tr("datorn svarar inte") }; } return say(r) ? r || {} : null; };
+    switch (d.proj) {
+      case "go": projOpen = id; projForm = null; projMoreOpen = false; projAllOpen = false; projPeek = null; projRed = {}; return go("project");
+      case "new": return openProjectForm("new", d.friend);
+      case "ideas": {
+        const p = projById(id);
+        if (p && p.round && typeof p.round.brief !== "string" && projCan(p, "projects/open_round")) {
+          if (!(await press("projects/open_round", { id }))) return;
+          // The friend's BRIEF is fetched sealed after the press: wait for it, so the form never
+          // starts from an empty BRIEF and sends that in place of theirs.
+          for (let i = 0; i < 40; i++) {
+            await refresh();
+            const q = projById(id);
+            if (!q || !q.round || typeof q.round.brief === "string") break;
+            await new Promise((ok) => setTimeout(ok, 500));
+          }
+        }
+        return openProjectForm("ideas", p && p.friend, id);
+      }
+      case "replace": { const p = projById(id); return openProjectForm("replace", p && p.friend, id); }
+      case "change": { const p = projById(id); return openProjectForm("change", p && p.friend, id); }
+      case "form_close": { const f = projForm; projForm = null; if (f && f.id) { projOpen = f.id; return refresh(true); } return go(f && f.mode === "new" && f.friend ? "person" : "projects"); }
+      case "form_send": {
+        const f = projForm;
+        if (!f) return;
+        const body = projFormBody();
+        if (!body.name) return toast(tr("Projektet behöver ett namn"));
+        const name = f.mode === "new" ? "projects/new" : f.mode === "change" ? "projects/change" : "projects/send";
+        const r = await press(name, body);
+        if (!r) return;
+        projForm = null;
+        projOpen = r.project ? r.project.id : f.id;
+        toast(tr(f.mode === "change" ? "Skickat. {name} svarar Godta eller Nej." : "Skickat till {name}", { name: f.name }));
+        return go("project");
+      }
+      case "from_phone": {
+        if (!projForm || !FOLDER) return;
+        projForm.relist = true;
+        toast(tr("Lägg filen i Bibliotek här, och kryssa sedan i den nedan."));
+        await openFolder("library");  // on a remote: the page's files view at the library
+        return;
+      }
+      case "open": await press("projects/open_round", { id }); break;
+      case "peek": {
+        if (projPeek && projPeek.id === id && projPeek.sha256 === d.sha) { projPeek = null; return refresh(true); }
+        const r = await press("projects/peek", { id, sha256: d.sha });
+        if (!r) return;
+        projPeek = { id, sha256: d.sha, kind: r.kind, text: r.text, type: r.type, data: r.data };
+        return refresh(true);
+      }
+      case "all": projAllOpen = !projAllOpen; return refresh(true);
+      // The project's files on a phone (§7.1, §3.8): the page's files view at that place, each fetched when opened.
+      case "files": { const p = projById(id); if (p && FOLDER && typeof p.place === "string") await openFolder(p.place); return; }
+      case "more": projMoreOpen = !projMoreOpen; return refresh(true);
+      case "start_ask": projStartAsk = id; return refresh(true);
+      case "start_no": projStartAsk = null; return refresh(true);
+      case "start": {
+        projStartAsk = null;
+        const red = Object.keys(projRed);
+        const r = await press("projects/start", red.length ? { id, round_hash: d.hash, red } : { id, round_hash: d.hash });
+        if (r) projRed = {};
+        break;
+      }
+      case "decline": await press("projects/decline", { id }); break;
+      case "cancel": await press("projects/cancel", { id }); break;
+      case "pause": await press("projects/pause", { id }); break;
+      case "resume": await press("projects/resume", { id }); break;
+      case "stop_ask": projStopAsk = id; return refresh(true);
+      case "stop_no": projStopAsk = null; return refresh(true);
+      case "stop": projStopAsk = null; await press("projects/stop", { id }); break;
+      case "extend_open": {
+        const p = projById(id);
+        const old = p ? Date.parse(p.my_deadline || p.deadline) : NaN;
+        projExtendBase = Math.max(isNaN(old) ? 0 : old, Date.now());
+        projExtendOpen = id; projMoreOpen = true; return refresh(true);
+      }
+      case "extend_close": projExtendOpen = null; return refresh(true);
+      case "extend": {
+        const at = inputIso($("projExtendIn") ? $("projExtendIn").value : "");
+        if (!at) return toast(tr("Välj ett datum"));
+        if (await press("projects/extend", { id, deadline: at })) projExtendOpen = null;
+        break;
+      }
+      // Ja agrees to the deadline shown: the agent refuses it if the friend has moved it since
+      case "extend_answer": await press("projects/extend_answer", d.yes === "1" ? { id, yes: true, deadline: d.deadline } : { id, yes: false }); break;
+      case "change_answer": await press("projects/change_answer", { id, change_hash: d.hash, yes: d.yes === "1" }); break;
+      case "drops": { const p = projById(id); await press("projects/publish_drops", { id, paths: ((p && p.drop_list) || []).map((x) => x.path), yes: d.yes === "1" }); break; }
+      case "held_release": {
+        // One press lets in every change the level held, one at a time, as the agent carries each (§2.2).
+        const p = projById(id);
+        for (const w of (p && p.waiting_items) || []) if (!(await press("projects/release", { id, wid: w.wid }))) break;
+        break;
+      }
+      case "held_discard": if (d.wid) await press("projects/discard", { id, wid: d.wid }); break;
+      case "keep": if (d.sha) await press("projects/keep_version", { id, path: d.path, sha256: d.sha }); break;
+      case "rebind": await press("projects/rebind", { id, yes: d.yes === "1" }); break;
+      // The owner's AI for this project (§4.4): only a confirmed one; a second friend's project asks first.
+      case "ai_open": projAiOpen = projAiOpen === id ? null : id; projAiWarn = null; return refresh(true);
+      case "ai_close": projAiOpen = null; projAiWarn = null; return refresh(true);
+      case "ai_pick": {
+        const conn = d.conn || null;
+        const body = { id, conn };
+        if (d.override === "1") body.override = true;
+        let r = null;
+        try { r = await post("projects/ai", body); } catch (e) { r = { error: tr("datorn svarar inte") }; }
+        // §4.4's warning is an answer, not a failure: the agent asks before one AI carries two friends' projects.
+        if (r && r.ok === false && r.ask === "other_friend") { projAiWarn = { id, conn: r.conn, other: r.other, friend: r.friend }; return refresh(true); }
+        if (!say(r)) break;
+        projAiOpen = null; projAiWarn = null;
+        if (conn) delete aiNone[id]; else aiNone[id] = true;
+        try { localStorage.setItem("beta-dap_ai_none", JSON.stringify(aiNone)); } catch (e) {}
+        break;
+      }
+      // [Kopiera schemat] (§5.1): the ready text to the clipboard, then the steps and the one-connector tick.
+      case "schedule": {
+        const p = projById(id);
+        projScheduleOpen = id; projMoreOpen = true;
+        if (p && p.ai && p.ai.schedule) { const ok = await copyText(p.ai.schedule); toast(tr(ok ? "Schemat är kopierat." : "Markera texten och kopiera den själv")); }
+        return refresh(true);
+      }
+      case "brief_answer": await press("projects/brief_answer", { id, yes: d.yes === "1" }); break;
+      // An HTML result (§2.4): only in DAP-Share's own viewer, its own origin, in a new tab; never in this page.
+      case "view": {
+        const r = await press("projects/view", { id, path: d.path });
+        if (r && typeof r.url === "string" && /^http:\/\/127\.0\.0\.1:\d+\/v\/[A-Za-z0-9_-]+$/.test(r.url)) window.open(r.url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      default: return;
+    }
+    return refresh();
+  }
+
+  // ---- AI connections for projects (docs/AGENTS.md §1.3, §4.4, §5, §7.1). The agent says what each
+  // connection is (`state.ai`) and per project which AI works for this side (`p.ai`). Naming,
+  // confirming, renaming and a new line are the computer's own screen's (OWN_ONLY); a phone and a
+  // screen on the local network may only remove. A connection is always pressed by its id, never
+  // found by its name. Its name is the owner's, the word the agent's: both through esc(). ----
+  let aiFresh = null;          // the line just made by ai/connect_local: shown once, forgotten when the page is left
+  let aiRemoveAsk = null;      // the connection whose Ta bort was pressed once (asked twice, §1.3)
+  let aiRenameOpen = null;     // the connection whose name is being changed
+  let projAiOpen = null;       // the project whose Välj AI list is open
+  let projAiWarn = null;       // §4.4's warning: { id, conn, other, friend }
+  let projScheduleOpen = null; // the project whose Kopiera schemat was pressed
+  // "Ingen AI" chosen for a project on this screen: home does not ask again for it.
+  let aiNone = {};
+  try { aiNone = JSON.parse(localStorage.getItem("beta-dap_ai_none") || "{}") || {}; } catch (e) { aiNone = {}; }
+  const aiConns = () => (state && state.ai && state.ai.connections) || [];
+  const aiById = (id) => aiConns().filter((c) => c.id === id)[0];
+  const aiConfirmed = () => aiConns().filter((c) => c.confirmed);
+  // Where the owner's AI sends what it reads (§4.4), by the connection's kind; a kind not known names no company.
+  // The app the owner makes the scheduled task in, by the connection's vendor (§5.1).
+  const AI_APP = { claude: "Claude-appen", "claude-code": "Claude Code", codex: "Codex", chatgpt: "ChatGPT", perplexity: "Perplexity" };
+  // The app a project's AI runs in, as the schedule and stop lines name it. Through the AI door Claude is
+  // "Claude" (its cloud, not the Mac app), and a connection the door could not name (no CIMD client id yet,
+  // so vendor "other") whose callback came from claude.ai is Claude too (step 7's review). "" when unknown.
+  function aiAppOf(a) {
+    const c = a && a.conn ? aiById(a.conn) : null;
+    const remote = (a && a.door === "remote") || (c && c.door === "remote");
+    const vendor = a && AI_APP[a.vendor] ? a.vendor : remote && c && c.redirect_host === "claude.ai" ? "claude" : null;
+    if (!vendor) return "";
+    return remote && vendor === "claude" ? "Claude" : tr(AI_APP[vendor]);
+  }
+  const AI_COMPANY = { claude: "Anthropic", "claude-code": "Anthropic", codex: "OpenAI", chatgpt: "OpenAI", perplexity: "Perplexity" };
+  // The words of the bridges' config check (§1.1 item 1), by what the agent found.
+  const AI_CONFIG = { both: "Du har lagt båda DAP-Share-raderna i samma AI. Ta bort en av dem.", two: "Du har två DAP-Share-projekt i samma AI-app. En app kan bara ha ett projekt åt gången." };
+  const aiDay = (iso) => projDay(iso);
+  const aiWhen = (iso) => { const t = Date.parse(iso); if (isNaN(t)) return ""; const d = new Date(t); return d.toDateString() === new Date().toDateString() ? projTime(iso, null) : projDay(iso) + " " + projTime(iso, null); };
+  // The computer's own screen: not a phone, not a screen on the local network.
+  const aiOwn = (far) => !far && !state.me.lan && !state.me.device;
+  // The one question after dap_whoami (§1.3 item 6): the word, and a second chance to say no.
+  function aiAskHtml(c, onHome) {
+    return `<div class="meeting"${onHome ? AI_ASK_ID : ""} data-ai-ask="${esc(c.id)}"><div><b>${esc(tr("Be din AI: kör dap_whoami. Sa den {word}?", { word: c.word || "" }))}</b>`
+      + `<div class="small">${esc(c.name)} · ${esc(c.vendor_label)}</div><div class="small">${esc(tr("Säger någon åt dig vad du ska svara? Tryck Nej."))}</div></div>`
+      + `<div><button data-ai="confirm" data-ai-id="${esc(c.id)}" data-yes="1">${esc(tr("Ja, den sa {word}", { word: c.word || "" }))}</button> <button class="quiet" data-ai="confirm" data-ai-id="${esc(c.id)}" data-yes="0">${esc(tr("Nej"))}</button></div></div>`;
+  }
+  // The AI door's code (§1.3): the code, where to type it, the address to paste, and Avbryt.
+  function aiCodeHtml(c) {
+    return `<div class="meeting" id="aiCodeBox"><div><b class="mono" id="aiCodeText">${esc(c.code)}</b>`
+      + `<div class="small">${esc(tr("Skriv koden i din AI:s flik. Den gäller till {time}, två försök.", { time: projTime(c.expires_at, null) }))}</div>`
+      + `<div class="small"><b>${esc(tr("Bara om du själv just lade till DAP-Share i din egen AI."))}</b></div>`
+      + `<div class="small">${esc(tr("Görs vid datorn: ha den framför dig."))}</div>`
+      + `<div class="small">${esc(tr("Adress att klistra in i din AI"))}</div><pre class="qr" id="aiDoorUrl">${esc(c.url)}</pre></div>`
+      + `<div><button data-ai="copy_url">${esc(tr("Kopiera adressen"))}</button> <button class="quiet" data-ai="code_cancel">${esc(tr("Avbryt"))}</button></div></div>`;
+  }
+  // The connect question (§1.3 step 4): white, first, on the computer's own screen only. The AI's label
+  // comes from the door only on an exact client match; otherwise "okänd AI-tjänst" and the redirect host.
+  // #aiAsk in #homeNotice (docs/AGENTS.md §7.1): the connect question, then the dap_whoami one; one at a time.
+  const AI_ASK_ID = ' id="aiAsk"';
+  function aiConnectHtml(a) {
+    // §1.2: the label only from an exact client_id match, else "okänd AI-tjänst" and the exact redirect host
+    const where = [a.redirect_host || "", a.local ? tr("ett program på en dator") : ""].filter((x) => x).join(", ");
+    // As §1.3's own example: "Claude (claude.ai)"; the host is always the one the door saw.
+    const who = (a.vendor ? a.ai : tr("okänd AI-tjänst")) + (where ? " (" + where + ")" : "");
+    return `<div class="meeting"${AI_ASK_ID} data-ai-connect="${esc(a.id)}"><div><b>${esc(tr("Koppla en AI till DAP-Share? {ai} · {digits}. Har någon bett dig om det här? Tryck Nej.", { ai: who, digits: String(a.digits).split("").join(" ") }))}</b>`
+      + `<label class="fld"><span class="small">${esc(tr("Namn"))}</span><input id="aiConnectName" maxlength="40" value="${esc(a.name || "")}"></label></div>`
+      + `<div><button data-ai="answer" data-ai-id="${esc(a.id)}" data-yes="1">${esc(tr("Ja, koppla"))}</button> <button class="quiet" data-ai="answer" data-ai-id="${esc(a.id)}" data-yes="0">${esc(tr("Nej"))}</button></div></div>`;
+  }
+  const aiConnecting = (far) => (aiOwn(far) && state.ai && state.ai.door && state.ai.door.ask) || null;
+  // A connection the door ended because an old key was used (§1.3): said on home until read.
+  const aiNotice = () => (state.ai && state.ai.notices && state.ai.notices[0]) || null;
+  function aiNoticeHtml(n) {
+    return `<div class="meeting" id="aiNotice"><div><b>${esc(tr("{ai} kopplades bort: en gammal nyckel användes. Koppla igen bara om du själv vill, vid datorn.", { ai: n.ai || "" }))}</b></div>`
+      + `<div><button data-ai="seen" data-ai-id="${esc(n.id)}">${esc(tr("OK"))}</button></div></div>`;
+  }
+  // The connection that waits for the owner's answer on this screen: asked dap_whoami, not confirmed.
+  const aiAsking = (far) => (aiOwn(far) ? aiConns().filter((c) => !c.confirmed && c.heard && c.word)[0] : null);
+  function aiConfigHtml() {
+    const cf = state.ai && state.ai.config;
+    if (!cf || !cf.refused || !AI_CONFIG[cf.refused]) return "";
+    return `<div class="paused" id="aiConfigText"><span>${esc(tr(AI_CONFIG[cf.refused]))}${(cf.files || []).length ? `<span class="small mono"> ${(cf.files || []).map((f) => esc(f)).join(", ")}</span>` : ""}</span></div>`;
+  }
+  const aiUnknownVendor = (v) => !v || v === "other";
+  function aiRowHtml(c, own, canRemove) {
+    const id = esc(c.id);
+    // A connection through the AI door (§1.2): its label only from an exact client match, else "okänd AI-tjänst"
+    // and the exact host the door saw; never a name the AI service chose.
+    // (display only: a connection is never found by its vendor; aiUnknownVendor reads the label's kind)
+    const label = c.door === "remote" && aiUnknownVendor(c.vendor) && c.redirect_host ? tr("okänd AI-tjänst") + " (" + c.redirect_host + ")" : c.vendor_label;
+    const facts = [label, c.door === "remote" ? tr("via AI-dörren") : null, tr("tillagd {date}", { date: aiDay(c.added_at) }),
+      c.last_call_at ? tr("senast {when}", { when: aiWhen(c.last_call_at) }) : tr("inget anrop än"),
+      tr("{n} anrop", { n: c.calls || 0 })];
+    if ((c.projects || []).length) facts.push(tr("{n} projekt", { n: c.projects.length }));
+    const shown = facts.filter((x) => x);
+    let state2 = "";
+    if (!c.confirmed) state2 = c.heard && own && c.word ? aiAskHtml(c, false) : `<div class="small">${esc(tr("Inte bekräftad än. Be din AI: kör dap_whoami."))}${c.expires_at ? " " + esc(tr("Tas bort {time} om den inte bekräftas.", { time: projTime(c.expires_at, null) })) : ""}</div>`;
+    else if (!(c.projects || []).length) state2 = `<div class="small">${esc(tr("Den här AI:n har inget projekt än. Välj den när du startar ett."))}</div>`;
+    let btns = "";
+    if (own) btns += `<button class="quiet tiny" data-ai="rename_open" data-ai-id="${id}">${esc(tr("Byt namn"))}</button> `;
+    if (canRemove) btns += `<button class="danger tiny" data-ai="remove_ask" data-ai-id="${id}">${esc(tr("Ta bort"))}</button>`;
+    let more = "";
+    if (aiRenameOpen === c.id && own) more = `<div class="levelAsk"><span><input id="aiRenameIn" maxlength="40" value="${esc(c.name)}"></span><span><button data-ai="rename" data-ai-id="${id}">${esc(tr("Spara"))}</button> <button class="quiet" data-ai="rename_close">${esc(tr("Avbryt"))}</button></span></div>`;
+    if (aiRemoveAsk === c.id && canRemove) more = `<div class="levelAsk" id="aiRemoveQ"><span>${esc(tr("Ta bort {ai}? Den når inga projekt mer.", { ai: c.name }))}</span><span><button class="danger" data-ai="remove" data-ai-id="${id}">${esc(tr("Ja, ta bort"))}</button> <button class="quiet" data-ai="remove_no">${esc(tr("Nej"))}</button></span></div>`;
+    return `<div class="aiRow" data-ai-row="${id}"><div class="srow"><span><b>${esc(c.name)}</b><span class="small why">${shown.map((x) => esc(x)).join(" · ")}</span></span><span class="sset">${btns}</span></div>${state2}${more}</div>`;
+  }
+  function renderAi(far) {
+    const st = state.ai;
+    const adv = state.advisor;
+    const own = aiOwn(far);
+    const canRemove = !state.me.device && !state.me.owner_page;
+    const conns = aiConns();
+    const helpRow = !!(adv && adv.connect && !adv.off && !far);
+    $("rowConnect").hidden = !(helpRow || (st && canRemove && (own || conns.length)));
+    $("connectVal").textContent = st && conns.length ? tr(conns.length === 1 ? "{n} kopplad" : "{n} kopplade", { n: conns.length }) : "";
+    // *Hjälp för min AI* (§1.6, §7.1): the advisor's two lines, and how each AI company adds the door's address.
+    const doorHelp = !!(st && st.door && !state.me.device);
+    $("rowAiHelp").hidden = !(helpRow || doorHelp);
+    $("aiAdvisorCard").hidden = !helpRow;
+    $("aiDoorHelp").hidden = !doorHelp;
+    if (doorHelp) {
+      const url = String(st.door.url || "");
+      $("aiHelpUrl").textContent = url;
+      $("aiHelpClaudeCode").textContent = "claude mcp add --scope user --transport http dap-share-cloud " + url;
+      $("aiHelpCodex").textContent = "[mcp_servers.dap-share-cloud]\nurl = " + JSON.stringify(url) + "\n";
+      $("aiHelpCodexLogin").textContent = "codex mcp login dap-share-cloud";
+      $("aiHelpDown").hidden = !!st.door.available;
+    }
+    $("aiPanel").hidden = !st;
+    if (!st) { if (view === "ailocal" || (view === "aihelp" && !helpRow)) go("connect"); return; }
+    $("aiAtComputer").hidden = !own;
+    setHtml($("aiConfigLine"), aiConfigHtml());
+    $("aiListHead").hidden = !conns.length && !own;
+    setHtml($("aiList"), conns.length ? conns.map((c) => aiRowHtml(c, own, canRemove)).join("") : own ? `<div class="empty">${esc(tr("Ingen AI kopplad än."))}</div>` : "");
+    $("aiAddRow").hidden = !own || conns.length >= (st.max || 6);
+    // The AI door (§1.3): only the computer's own screen shows or makes a code.
+    const door = st.door;
+    $("aiDoor").hidden = !own || !door;
+    if (own && door) {
+      $("aiCodeBtn").hidden = !door.available || !!(door.code && !door.code.project) || conns.length >= (st.max || 6);
+      setHtml($("aiCode"), door.code && !door.code.project ? aiCodeHtml(door.code)
+        : door.available ? "" : `<div class="small">${esc(tr("AI-dörren nås inte just nu. Koden kan visas när datorn når reläet igen."))}</div>`);
+    }
+    // Away from the computer the door's code is never shown (§7.3): a phone is told where it is made, and a
+    // phone whose computer is off is told what an AI gets meanwhile (§1.5: the door answers OFF).
+    const farLine = state.me.device ? tr("Datorn är av. Projektet väntar tills den är på igen.") : !own && door ? tr("Nya AI:er kopplas bara på datorn, med Visa en kod.") : "";
+    $("aiDoorFar").hidden = !farLine;
+    $("aiDoorFar").textContent = farLine;
+    if (view === "ailocal" && !own) go("connect");
+    $("aiLocalForm").hidden = !!aiFresh;
+    $("aiLine").hidden = !aiFresh;
+  }
+  // The line made once (§1.3, §1.1 item 3): the claude_desktop_config.json entry, or the Codex section.
+  function aiLineHtml(r) {
+    const vendor = r.connection ? r.connection.vendor : "other";
+    const codex = vendor === "codex", code = vendor === "claude-code";
+    // Claude Code takes a command; Claude Desktop the inside of "mcpServers"; Codex its TOML (§1.1 item 3).
+    const text = codex ? r.toml : code ? (r.cli || r.json) : (r.entry || r.json);
+    const how = codex ? "Klistra in i ~/.codex/config.toml och starta om Codex."
+      : code ? "Kör raden i Terminal och starta om Claude Code."
+      : "Klistra in i Claude Desktop: Settings → Developer → Edit Config, inuti \"mcpServers\". Finns inget \"mcpServers\" i filen: använd den första under Visa båda formerna, hela, i stället. Spara och starta om Claude.";
+    return `<div class="paused"><span>${esc(tr("Raden visas bara nu. Den är nyckeln för den här AI:n."))}</span></div>`
+      + `<p class="small">${esc(tr(how))}</p>`
+      + (r.replace ? `<p class="small" id="aiReplace"><b>${esc(tr("Den här AI:n har redan en dap-share-projects-rad: ersätt den gamla raden med den här, lägg inte till en till."))}</b></p>` : "")
+      + `<pre class="qr" id="aiLineText">${esc(text || "")}</pre>`
+      + `<div class="projBtns"><button id="aiCopyBtn" data-ai="copy">${esc(tr("Kopiera raden"))}</button> <button class="quiet" data-ai="line_done">${esc(tr("Klar"))}</button></div>`
+      + (codex || code ? "" : `<p class="small" id="aiAllow">${esc(tr("Claude kan fråga innan den skriver. Välj Tillåt alltid för DAP-Share om du vill slippa."))}</p>`)
+      + `<p class="small">${esc(tr("Be sedan din AI: kör dap_whoami. Svara här på datorn när den har gjort det."))}</p>`
+      + `<details class="opts"><summary>${esc(tr("Visa båda formerna"))}</summary><pre class="qr">${esc(r.json || "")}</pre><pre class="qr">${esc(r.toml || "")}</pre></details>`;
+  }
+  async function aiPress(b, d) {
+    const id = d.aiId;
+    const say = (r) => { if (r && r.error) { toast(tr("Gick inte: ") + trServer(r.error)); return false; } return true; };
+    const press = async (name, body) => { let r = null; try { r = await post(name, body); } catch (e) { r = { error: tr("datorn svarar inte") }; } return say(r) ? r || {} : null; };
+    switch (d.ai) {
+      case "confirm": await press("ai/confirm", { id, yes: d.yes === "1" }); break;
+      case "rename_open": aiRenameOpen = id; aiRemoveAsk = null; return refresh(true);
+      case "rename_close": aiRenameOpen = null; return refresh(true);
+      case "rename": {
+        const name = ($("aiRenameIn") ? $("aiRenameIn").value : "").trim();
+        if (!name) return toast(tr("ge AI:n ett namn"));
+        if (await press("ai/rename", { id, name })) aiRenameOpen = null;
+        break;
+      }
+      case "remove_ask": aiRemoveAsk = id; aiRenameOpen = null; return refresh(true);
+      case "remove_no": aiRemoveAsk = null; return refresh(true);
+      case "remove": aiRemoveAsk = null; await press("ai/remove", { id }); break;
+      case "make": {
+        const name = ($("aiNameIn").value || "").trim();
+        const r = await press("ai/connect_local", { name, vendor: $("aiVendorIn").value });
+        if (!r || !r.line) break;
+        aiFresh = r;
+        setHtml($("aiLine"), aiLineHtml(r));
+        $("aiNameIn").value = "";
+        break;
+      }
+      case "copy": if (aiFresh) { const ok = await copyText($("aiLineText").textContent); toast(tr(ok ? "Kopierat." : "Markera raderna och kopiera dem själv")); } return;
+      case "line_done": aiFresh = null; setHtml($("aiLine"), ""); return go("connect");
+      case "code": await press("ai/code", d.projId ? { project: d.projId } : {}); break;
+      case "code_cancel": await press("ai/cancel", {}); break;
+      case "copy_help": { const ok = await copyText($("aiHelpUrl").textContent); toast(tr(ok ? "Kopierat." : "Markera raderna och kopiera dem själv")); return; }
+      case "copy_url": { const el = b.closest(".meeting") && b.closest(".meeting").querySelector("pre"); const ok = el ? await copyText(el.textContent) : false; toast(tr(ok ? "Kopierat." : "Markera raderna och kopiera dem själv")); return; }
+      case "answer": await press("ai/answer", { id, yes: d.yes === "1", name: ($("aiConnectName") ? $("aiConnectName").value : "").trim() }); break;
+      case "seen": await press("ai/seen", { id }); break;
+      default: return;
+    }
+    return refresh();
+  }
+  // [Välj AI] (§4.4): the confirmed connections by the names the owner gave them, or Ingen AI.
+  function projAiPickHtml(p) {
+    const id = esc(p.id);
+    const list = aiConfirmed();
+    if (projAiWarn && projAiWarn.id === p.id) {
+      const c = aiById(projAiWarn.conn);
+      const fc = state.contacts.filter((x) => x.dap_id === projAiWarn.friend)[0];
+      return `<div class="levelAsk" id="projAiWarn"><span>${esc(tr("{ai} arbetar redan i ett projekt med {name}. Samma AI kan bära text mellan projekten.", { ai: c ? c.name : "", name: fc ? fc.display_name : tr("en annan vän") }))}</span><span><button class="danger" data-proj="ai_pick" data-proj-id="${id}" data-conn="${esc(projAiWarn.conn)}" data-override="1">${esc(tr("Välj ändå"))}</button> <button class="quiet" data-proj="ai_close">${esc(tr("Avbryt"))}</button></span></div>`;
+    }
+    const cur = p.ai && p.ai.conn;
+    return `<div class="projSummary" id="projAiPick"><b>${esc(tr("Välj AI"))}</b>`
+      + list.map((c) => `<button class="frow${cur === c.id ? " on" : ""}" data-proj="ai_pick" data-proj-id="${id}" data-conn="${esc(c.id)}"><span class="fname">${esc(c.name)}</span><span class="small">${esc([c.vendor_label, tr("tillagd {date}", { date: aiDay(c.added_at) }), c.last_call_at ? tr("senast {when}", { when: aiWhen(c.last_call_at) }) : tr("inget anrop än")].join(" · "))}</span></button>`).join("")
+      + `<button class="frow${cur ? "" : " on"}" data-proj="ai_pick" data-proj-id="${id}" data-conn=""><span class="fname">${esc(tr("Ingen AI"))}</span></button>`
+      + (list.length ? "" : `<div class="small">${esc(tr("Ingen bekräftad AI än."))} <button class="quiet tiny" data-go="connect">${esc(tr("Koppla en AI"))}</button></div>`)
+      + projAiDoorHtml(p)
+      + `<button class="quiet tiny" data-proj="ai_close">${esc(tr("Stäng"))}</button></div>`;
+  }
+  // *Koppla en ny AI för det här projektet* (§1.2, per-project address): a code made with its own connect id.
+  function projAiDoorHtml(p) {
+    const door = state.ai && state.ai.door;
+    if (!door || !door.available || !aiOwn(!!state.me.remote)) return "";
+    if (door.code && door.code.project === p.id) return aiCodeHtml(door.code);
+    return `<button class="quiet tiny" id="projAiCodeBtn" data-ai="code" data-proj-id="${esc(p.id)}">${esc(tr("Koppla en ny AI för det här projektet"))}</button>`;
+  }
+  // What the owner's AI gets, said as §4.4's second line: "Min Claude läser det och skickar det till Anthropic".
+  function projAiSentence(p) {
+    const a = p.ai;
+    if (!a || !a.conn) return "";
+    const c = aiById(a.conn);
+    const co = c ? AI_COMPANY[c.vendor] : null;
+    const mine = co ? tr("{ai} läser det och skickar det till {company}", { ai: a.name || "", company: co }) : tr("{ai} läser det och skickar det till sin AI-tjänst", { ai: a.name || "" });
+    const theirs = p.friend_ai_label ? tr("{name}s {ai} på {name}s abonnemang", { name: p.friend_name, ai: p.friend_ai_label }) : tr("{name}s AI på {name}s abonnemang", { name: p.friend_name });
+    return mine + (a.friend_has_ai ? " · " + theirs : "");
+  }
+  // A line of the reports under Mer (dap_projects.report_lines), in the screen's language: my own
+  // count is DAP-Share's, the friend's their claim (§5.3, §7.2). The report text itself stays as written.
+  const COUNT_RE = /^([\d ]+) verktygsanrop · ([\d ]+) tecken lästa · ([\d ]+) skrivna sedan förra rapporten$/;
+  function projReportLine(p, line) {
+    if (LANG !== "en") return line;
+    const counts = (rest) => { const m = COUNT_RE.exec(rest); return m ? tr("{calls} verktygsanrop · {read} tecken lästa · {written} skrivna sedan förra rapporten", { calls: m[1], read: m[2], written: m[3] }) : rest; };
+    if (line.indexOf("  DAP-Share räknade: ") === 0) return "  " + tr("DAP-Share räknade: {counts}", { counts: counts(line.slice(21)) });
+    const claim = "  " + p.friend_name + " skriver att: ";
+    if (line.indexOf(claim) === 0) return "  " + tr("{name} skriver att: {counts}", { name: p.friend_name, counts: counts(line.slice(claim.length)) });
+    if (line.indexOf("Jag · ") === 0) return tr("Jag") + " · " + line.slice(6);
+    return line;
+  }
+  // The cadence of the copied schedule, anchored to Start in this owner's time (§5.1).
+  function projScheduleHtml(p) {
+    const a = p.ai || {};
+    const cont = p.report_every === "continuous";
+    // Continuous: the AI is woken every hour and reports every 6 hours (§5.2); otherwise one run per report time.
+    const word = tr(cont ? REPORT_WORD[1] : REPORT_WORD[p.report_every] || REPORT_WORD[24]);
+    const every = word.charAt(0).toLowerCase() + word.slice(1); // inside a sentence
+    const first = a.next_report_at ? projWhen(p, a.next_report_at) : "";
+    const app = aiAppOf(a);
+    // The steps by the connection's vendor and door (§5.1): a local door needs the computer awake and that app open.
+    const step = a.door === "remote"
+      ? tr("Gör en schemalagd uppgift i molnet i {app}: {every}, första gången {time}. Klistra in texten.", { app: app || tr("din AI-app"), every, time: first })
+      : a.vendor === "codex" ? tr("Gör en automation i Codex: {every}, första gången {time}. Klistra in texten.", { every, time: first })
+      : a.vendor === "claude-code" ? tr("Gör en schemalagd uppgift i Claude Code: {every}, första gången {time}. Klistra in texten.", { every, time: first })
+      : a.vendor === "claude" ? tr("Gör en schemalagd uppgift i Claude-appen: {every}, första gången {time}. Klistra in texten.", { every, time: first })
+      : tr("Gör en schemalagd uppgift i din AI-app: {every}, första gången {time}. Klistra in texten.", { every, time: first });
+    const awake = a.door === "remote" ? "" : app ? tr("Rapporterna kräver att datorn är vaken och {app} öppen.", { app }) : tr("Rapporterna kräver att datorn är vaken och din AI-app öppen.");
+    return `<div class="projSummary" id="projScheduleBox"><b>${esc(tr("Kopiera schemat"))}</b>`
+      + (a.schedule ? `<pre class="projText" id="projScheduleText">${esc(a.schedule)}</pre>` : "")
+      + `<div class="projLine" id="projScheduleStep">${esc(step)}</div>`
+      + (cont ? `<div class="projLine small">${esc(tr("Kontinuerligt: din AI väcks varje timme och skriver en rapport var 6:e timme."))}</div>` : "")
+      + (awake ? `<div class="projLine small">${esc(awake)}</div>` : "")
+      + `<div class="projLine"><b>${esc(tr("Ge uppgiften bara DAP-Share-kopplingen, inga andra."))}</b> ${esc(tr("Ta bort Gmail, Drive och alla andra kopplingar ur uppgiften, så att bara DAP-Share är kvar."))}</div>`
+      + (projCan(p, "projects/only_dap") ? `<label class="chk"><input type="checkbox" id="projOnlyDap" data-proj-only="${esc(p.id)}"${a.only_dap ? " checked" : ""}> ${esc(tr("Jag har bara DAP-Share i uppgiften"))}</label>` : "")
+      + `</div>`;
+  }
+  // The lines of §5.1 and §5.3: is anything reaching DAP-Share, and is a report late. Never an alarm.
+  function projHeardHtml(p) {
+    const a = p.ai;
+    if (!a) return "";
+    const out = [];
+    if (a.conn) out.push(a.last_heard ? tr("Din AI hördes senast {time}", { time: aiWhen(a.last_heard) }) : tr("Din AI har inte hörts av sedan start"));
+    if (a.late && a.late.me) out.push(tr("Din rapport är sen (väntad {time})", { time: aiWhen(a.late.me) }));
+    if (a.friend_off) out.push(tr("{name}s dator var av kl {time}", { name: p.friend_name, time: projTime(a.friend_off, null) }));
+    if (a.late && a.late.friend) out.push(tr("{name}s rapport är sen (väntad {time})", { name: p.friend_name, time: aiWhen(a.late.friend) }));
+    // §4.5: I changed the deadline and the friend has not: my AI works on with their side as it was.
+    if (a.friend_until) out.push(tr("{name}s sida, fram till {date} ({name} har inte ändrat deadline)", { name: p.friend_name, date: projWhen(p, a.friend_until) }));
+    if (a.friend_lets_in) out.push(a.friend_lets_in === "direkt" ? tr("{name}s sida släpper in dina ändringar: direkt", { name: p.friend_name })
+      : tr("{name}s sida släpper in dina ändringar: efter {name}s ja ({n} väntar)", { name: p.friend_name, n: a.friend_waiting || 0 }));
+    return out.length ? `<div id="projHeard">${out.map((l) => `<div class="small projLine">${esc(l)}</div>`).join("")}</div>` : "";
+  }
+  // The line above the files tile (§7.1): a thing that needs the owner, one line.
+  function projAiLineHtml(p, far) {
+    if (p.ai && p.ai.conn && ["stopped", "ended", "done"].indexOf(p.state) >= 0) {
+      // §4.7: the waker outside DAP-Share still runs and costs; say so, and count the runs since.
+      const app = aiAppOf(p.ai) || p.ai.vendor_label || "";
+      return `<div class="projLine" id="projAiStop">${esc(tr("Ta bort den schemalagda uppgiften i {vendor} (den kostar annars lite varje gång den körs).", { vendor: app }))}`
+        + (p.ai.woken_since_stop ? `<div class="small">${esc(tr("din AI har väckts {n} gånger sedan stopp", { n: p.ai.woken_since_stop }))}</div>` : "") + `</div>`;
+    }
+    if (!p.ai || ["started", "paused"].indexOf(p.state) < 0) return "";
+    const id = esc(p.id);
+    if (!p.ai.conn) {
+      const away = far || state.me.lan;
+      if (!away && !projCan(p, "projects/ai")) return "";
+      const need = away ? esc(tr("Ingen AI än: välj på datorn"))
+        : `${esc(tr("Ingen AI arbetar för dig än"))} <button class="quiet tiny" data-proj="ai_open" data-proj-id="${id}">${esc(tr("Välj AI"))}</button>`;
+      return `<div class="${away ? "small projLine" : "projLine"}" id="projAiNeed">${need}</div>`;
+    }
+    let out = aiConfigHtml();
+    if (!p.ai.only_dap) out += `<div class="projLine" id="projAiLeft">${esc(tr("1 sak kvar för din AI"))} <button class="quiet tiny" data-proj="schedule" data-proj-id="${id}">${esc(tr("Kopiera schemat"))}</button></div>`;
+    // §5.2: my AI said done and the friend's works on: the scheduled task still wakes mine (the owner may pause or delete it)
+    if (p.ai.my_ai_done) out += `<div class="projLine small" id="projAiDone">${esc(tr("Din AI är klar. {name}s AI arbetar vidare.", { name: p.friend_name }))}</div>`;
+    return out;
+  }
+  // An AI's BRIEF proposal (§3.7, §4.6): on the project page and the soft line, never the home button.
+  function projProposalHtml(p) {
+    const bp = p.brief_proposal;
+    if (!bp || ["started", "paused"].indexOf(p.state) < 0) return "";
+    const id = esc(p.id);
+    return `<div class="projSummary" id="projProposalBox"><b>${esc(tr("Din AI föreslår en ny BRIEF"))}</b><pre class="projText">${esc(bp.text || "")}</pre>`
+      + (projCan(p, "projects/brief_answer") ? `<div class="projBtns"><button data-proj="brief_answer" data-proj-id="${id}" data-yes="1">${esc(tr("Föreslå för {name}", { name: p.friend_name }))}</button> <button class="quiet" data-proj="brief_answer" data-proj-id="${id}" data-yes="0">${esc(tr("Nej"))}</button></div>` : "")
+      + `</div>`;
+  }
+  // The soft line's project parts (§5.3, §7.1): "Bokförslag: Dons rapport 14:00 · slutar i morgon".
+  function projSoftParts() {
+    const out = [];
+    const day = (iso) => { const t = Date.parse(iso); return isNaN(t) ? null : new Date(t).toDateString(); };
+    const today = new Date().toDateString(), tomorrow = new Date(Date.now() + 86400000).toDateString();
+    projects().forEach((p) => {
+      const a = p.ai || {};
+      // §4.1: ended, done or stopped, and the AI company's schedule still wakes the AI for nothing.
+      // Only while the task still wakes it: once the owner deleted it, no wake comes and the part goes.
+      if (["stopped", "ended", "done"].indexOf(p.state) >= 0 && a.conn && a.woken_since_stop && a.woken_recent) {
+        const app = aiAppOf(a) || a.vendor_label || "";
+        out.push(`<button data-proj="go" data-proj-id="${esc(p.id)}">${esc(p.name)}: ${esc(tr("ta bort den schemalagda uppgiften i {vendor} (väckt {n} gånger sedan stopp)", { vendor: app, n: a.woken_since_stop }))}</button>`);
+        return;
+      }
+      if (["started", "paused"].indexOf(p.state) < 0) return;
+      const parts = [];
+      if (a.late && a.late.me) parts.push(tr("din rapport är sen"));
+      if (a.late && a.late.friend) parts.push(tr("{name}s rapport är sen", { name: p.friend_name }));
+      else if (a.friend_last_report && day(a.friend_last_report) === today) parts.push(tr("{name}s rapport {time}", { name: p.friend_name, time: projTime(a.friend_last_report, null) }));
+      const end = day(p.my_deadline || p.deadline);
+      if (end === today) parts.push(tr("slutar i dag"));
+      else if (end === tomorrow) parts.push(tr("slutar i morgon"));
+      if (p.brief_proposal) parts.push(tr("din AI föreslår en ny BRIEF"));
+      // a change round changed the report time: the AI company's task still runs on the old one (§5.1)
+      if (a.conn && a.schedule_changed) parts.push(tr("ny rapporttid: ändra den schemalagda uppgiften"));
+      if (a.my_ai_done) parts.push(tr("din AI är klar"));
+      if (parts.length) out.push(`<button data-proj="go" data-proj-id="${esc(p.id)}">${esc(p.name)}: ${parts.map((x) => esc(x)).join(" · ")}</button>`);
+    });
+    return out;
+  }
+  // Home's white button after a Start that named no AI, on a computer that has a confirmed one (§4.4).
+  const projNeedsAi = (far) => (aiOwn(far) && aiConfirmed().length ? projects().filter((p) => p.ai && !p.ai.conn && p.state === "started" && projCan(p, "projects/ai") && !aiNone[p.id])[0] : null);
+
   // ---- Settings (docs/SCREEN.md §7): the value of each row, and the standing yes per friend ----
   function renderSettings(far) {
     const adv = state.advisor, comp = far ? undefined : state.me.computer;
@@ -1333,8 +2762,9 @@
     if (dir && dir.listed) allow.push(tr("hitta dig"));
     if (state.me.live_folder) allow.push(tr("se mappen"));
     if (friends.some((c) => c.receive_without_button)) allow.push(tr("rakt in"));
+    if (friends.some((c) => hasLevel(c) && levelNow(c) === 3)) allow.push(tr("nivå 3"));
     $("allowVal").textContent = allow.join(" · ");
-    $("rowConnect").hidden = !(adv && adv.connect && !adv.off && !far);
+    renderAi(far); // Koppla en AI (docs/AGENTS.md §7.1): the row, its page and the AI connections
     $("rowComputer").hidden = far;
     const cv = [];
     if (comp && comp.keep_awake && comp.keep_awake.on) cv.push(tr("vaken"));
@@ -1342,7 +2772,11 @@
     $("computerVal").textContent = cv.join(" · ");
     $("aboutVal").textContent = LANG === "en" ? "English" : "Svenska";
     renderCloud(far);
+    // Every friend's level (docs/AGENTS.md §7.1, *Vänner får*); a press opens the friend's page, where it is set.
+    $("allowHead").textContent = tr(friends.some(hasLevel) ? "Vad som går rakt in" : "Gröna filer som går rakt in");
+    $("allowWhy").textContent = tr(friends.some(hasLevel) ? "Nivå per vän. Inget som kommer in startas någonsin." : "Bara filer granskningen fann rena, aldrig program. Gula och röda väntar alltid på ditt tryck.");
     setHtml($("allowFriends"), friends.map((c) => {
+      if (hasLevel(c)) return `<button class="frow" data-person="${esc(c.dap_id)}"><span class="fname">${esc(c.display_name)}</span><span class="small">${esc(tr(LEVEL_NAME[c.level]))}${c.paused ? " · " + esc(tr(c.level === 3 ? "Pausad: något var fel" : "Pausad: något {colour} kom", { colour: tr(c.paused.colour === "red" ? "rött" : "gult") })) : ""}</span></button>`;
       const on = !!c.receive_without_button;
       return `<div class="srow"><span>${esc(c.display_name)}${c.paused ? `<span class="small why">${esc(tr("Pausad: något {colour} kom", { colour: tr(c.paused.colour === "red" ? "rött" : "gult") }))}</span>` : ""}</span><span class="sset"><span class="badge${on ? "" : " off"}">${esc(tr(on ? "på" : "av"))}</span> <button class="quiet tiny" data-direction="${esc(c.dap_id)}" data-on="${on ? "0" : "1"}"${far && !(state && state.me.owner_page) && !on ? " disabled" : ""}>${esc(tr(on ? "Stäng av" : "Slå på"))}</button></span></div>`;
     }).join("") || `<div class="empty">${esc(tr("Inga vänner än."))}</div>`);
@@ -1459,11 +2893,17 @@
     state.inbox.forEach((d) => {
       if (d.status === "discarded") return;
       const j = jrows.filter((x) => x.time === d.received_at && x.dap_id === d.sender.dap_id)[0] || {};
-      const straight = d.released_by === "standing_yes" || j.by === "standing_yes";
-      const words = [].concat(or(d.report.findings, []), or(d.report.notes, [])).map((x) => esc(trServer(x))).join("<br>");
-      const status = d.status === "held" ? tr("väntar") : d.status === "released" ? (straight ? tr("gick rakt in") : tr("i hubben ({f})", { f: d.released_to })) : d.status;
+      const by = d.status === "released" ? or(d.released_by, j.by) : null;
+      // Let in unseen at level 3 (docs/AGENTS.md §2.3): the colour is shown and stopped nothing; the file is marked (choice AE).
+      const unseen = by === "level3" || by === "project";
+      const straight = by === "standing_yes" || unseen;
+      const findings = or(d.report.findings, []);
+      const words = [].concat(findings, or(d.report.notes, [])).map((x) => esc(trServer(x))).join("<br>");
+      const colourWord = tr(d.report.colour === "red" ? "röd" : d.report.colour === "yellow" ? "gul" : "grön");
+      const level3 = by === "project" ? tr("Rakt in i ett projekt") : tr("Rakt in på nivå 3") + " · " + colourWord + (d.report.colour !== "green" && findings.length ? ": " + trServer(findings[0]) : "");
+      const status = d.status === "held" ? tr("väntar") : d.status === "released" ? (unseen ? level3 + " · " + tr("kom in utan att du såg den") : straight ? tr("gick rakt in") : tr("i hubben ({f})", { f: d.released_to })) : d.status;
       rows.push({ time: d.received_at, colour: d.report.colour, file: d.item.filename, who: or(d.sender.display_name, d.sender.dap_id), what: esc(trServer(d.report.what)) + (words ? "<br>" + words : ""),
-        status: status + (j.paused ? " · " + tr("pausade det gröna flödet") : ""), kind: "received", friend: d.lane === "friend", straight });
+        status: status + (j.paused ? " · " + tr("pausade det gröna flödet") : ""), kind: "received", friend: d.lane === "friend", straight, unseen });
     });
     ((state.today && state.today.lines) || []).forEach((l) => {
       if (l.kind !== "picked" && l.kind !== "out") return;
@@ -1475,9 +2915,17 @@
       rows.push({ time: l.time, colour: "", file: or(l.filename, ""), who: or(l.display_name, l.dap_id), what: esc(tr("delning ute")),
         status: l.status === "waiting" ? tr("Väntar på att nå {name}", { name: or(l.display_name, l.dap_id) }) : tr("Kom inte fram innan det tog slut"), kind: "sent", friend: !!friendIds[l.dap_id], straight: false });
     });
+    // What the owner's AI wrote in a project (docs/AGENTS.md §4.3): "skrivet av Dons AI (Claude)".
+    ((state.ai && state.ai.writes) || []).forEach((w) => {
+      const pr = projects().filter((x) => x.id === w.project)[0];
+      rows.push({ time: w.time, colour: "", file: or(w.path, w.tool), who: pr ? pr.name : "", what: esc(tr("skrivet av {name}s AI ({ai})", { name: state.me.display_name, ai: w.vendor_label || "" })),
+        status: "", kind: "sent", friend: true, straight: false, ai: true });
+    });
     rows.sort((a, b) => (a.time < b.time ? 1 : a.time > b.time ? -1 : 0));
     const f = journalFilter;
-    const shown = rows.filter((r) => f === "all" || (f === "received" && r.kind === "received") || (f === "sent" && r.kind === "sent") || (f === "friends" && r.friend) || (f === "straight_in" && r.straight)).slice(0, 50);
+    // *Rakt in (nivå 3)* shows only while there is something for it, or while a friend is at level 3.
+    $("journalLevel3").hidden = !(rows.some((r) => r.unseen) || anyLevel3() || f === "level3");
+    const shown = rows.filter((r) => f === "all" || (f === "received" && r.kind === "received") || (f === "sent" && r.kind === "sent") || (f === "friends" && r.friend) || (f === "straight_in" && r.straight) || (f === "level3" && r.unseen)).slice(0, 50);
     [].forEach.call(document.querySelectorAll("#journalFilter button"), (b) => { b.className = "quiet" + (b.getAttribute("data-filter") === f ? " on" : ""); });
     setHtml($("inbox"), shown.map((r) => `<tr><td>${r.colour ? `<span class="dot ${esc(r.colour)}"></span>` : ""}</td><td class="small">${esc(when(r.time))}</td><td>${esc(r.file)}</td><td>${esc(r.who)}</td><td class="small">${r.what}</td><td class="small">${esc(r.status)}</td></tr>`).join("") || '<tr><td colspan="6" class="empty">' + esc(tr("Tomt.")) + "</td></tr>");
   }
@@ -1612,7 +3060,7 @@
       const aud = AUD();
       $("advisorHint").textContent = adv.off
         ? tr("Avstängd. Ingen AI-agent kommer åt DAP-Share.")
-        : tr("En modell kan tala med agenten ({level}). Den når aldrig knappen, slussen, vännerna eller innehållet.", { level: LEVEL()[adv.level] }) + (adv.level === 2 && adv.rules ? tr(" Regler: {aud}, högst {h} h, högst {f} filer åt gången", { aud: adv.rules.audiences.map((a) => or(aud[a], a)).join(", "), h: adv.rules.max_hours, f: adv.rules.max_files }) + (adv.rules.kinds ? tr(", bara {x}", { x: adv.rules.kinds.join(", ") }) : "") + (adv.rules.files ? tr(", bara {x}", { x: adv.rules.files.join(", ") }) : "") + "." : "");
+        : tr("En modell kan tala med agenten ({level}). Den når aldrig knappen, slussen, vännerna eller innehållet, utom filerna i ditt bibliotek om du tillåtit det.", { level: LEVEL()[adv.level] }) + (adv.level === 2 && adv.rules ? tr(" Regler: {aud}, högst {h} h, högst {f} filer åt gången", { aud: adv.rules.audiences.map((a) => or(aud[a], a)).join(", "), h: adv.rules.max_hours, f: adv.rules.max_files }) + (adv.rules.kinds ? tr(", bara {x}", { x: adv.rules.kinds.join(", ") }) : "") + (adv.rules.files ? tr(", bara {x}", { x: adv.rules.files.join(", ") }) : "") + "." : "");
       // The level can be chosen here when the agent lets the screen choose it (the Python agent and the Mac app).
       $("levelRow").hidden = !adv.connect || far;
       $("readLibRow").hidden = !adv.connect || far;
@@ -1637,6 +3085,7 @@
     renderFriends(far, w);
     renderPerson(far);
     renderShare();
+    renderProjects(far);
     renderSettings(far);
     renderJournal();
   }
@@ -1695,7 +3144,9 @@
   // screen's code: what it throws, or a promise of it that fails, is said as a folder that did not open.
   const FOLDER_OPEN = { share: "folder/open", received: "received/open", library: "library/open" };
   async function openFolder(place) {
-    if (!FOLDER_OPEN[place] || !state) return;
+    if (!state) return;
+    // A project's own files (docs/AGENTS.md §3.8) are shown only by the page around a remote's screen.
+    if (!FOLDER_OPEN[place] && !(state.me.remote && /^project:[0-9a-f]{16}$/.test(place))) return;
     if (state.me.remote) {
       try { if (FOLDER) await FOLDER(place); } catch (e) { toast(tr("Mappen gick inte att öppna")); }
       return;
@@ -1734,8 +3185,8 @@
   };
 
   // ---- the views (docs/SCREEN.md §1): four reached with the icons, the places under them one tap away ----
-  const PARENT = { waiting: "home", person: "friends", meet: "friends", send: "share", receive: "share", advisor: "settings", likes: "settings", allow: "settings", phone: "settings", connect: "settings", computer: "settings", cloud: "settings", journal: "settings", about: "settings" };
-  const VIEWS = ["home", "waiting", "friends", "person", "meet", "share", "send", "receive", "settings", "advisor", "likes", "allow", "phone", "connect", "computer", "cloud", "journal", "about"];
+  const PARENT = { waiting: "home", person: "friends", meet: "friends", send: "share", receive: "share", projects: "share", project: "share", advisor: "settings", likes: "settings", allow: "settings", phone: "settings", connect: "settings", ailocal: "connect", aihelp: "connect", computer: "settings", cloud: "settings", journal: "settings", about: "settings" };
+  const VIEWS = ["home", "waiting", "friends", "person", "meet", "share", "send", "receive", "settings", "advisor", "likes", "allow", "phone", "connect", "computer", "cloud", "journal", "about", "projects", "project", "ailocal", "aihelp"];
   let view = "home";
   let step = 1;
   // What is in front, for a page around the screen that is only met while it shows it (docs/CLOUD.md
@@ -1791,12 +3242,20 @@
   function flushDiscards() { Object.keys(discarding).forEach(discardNow); }
   function go(to) {
     if (to !== "cloud") lockShown = null; // a lock code is shown once: leaving the page forgets it
+    if (to !== "person") levelAsk = null; // the question before level 3 is asked again from the start
+    if (to !== "person") releaseAsk = null; // offered once, on the person's page
+    if (to !== "ailocal" && aiFresh) { aiFresh = null; setHtml($("aiLine"), ""); } // the line is shown once (docs/AGENTS.md §1.3)
+    if (to !== "connect") { aiRemoveAsk = null; aiRenameOpen = null; }
+    if (to !== "project") { projAiOpen = null; projAiWarn = null; projScheduleOpen = null; }
+    if (to !== "project") { projForm = null; projStopAsk = null; projStartAsk = null; projExtendOpen = null; projPeek = null; } // a question on the project page is asked again from the start
     if (VIEWS.indexOf(to) < 0) to = "home";
+    if (to === "project" && !projOpen && !projForm) to = "projects";
     if (to === "person" && !personOpen) to = "friends";
     if (view === "waiting" && to !== "waiting") flushDiscards();
     view = to;
     [].forEach.call(document.querySelectorAll(".view"), (el) => { el.hidden = el.getAttribute("data-view") !== to; });
-    const top = or(PARENT[to], to);
+    let top = to;
+    while (PARENT[top] !== undefined) top = PARENT[top]; // a place under a place lights its view's icon
     [].forEach.call(document.querySelectorAll("#tabs button"), (b) => { b.classList.toggle("on", b.getAttribute("data-go") === top); });
     $("backBtn").hidden = PARENT[to] === undefined; // not on the four views themselves, where the icons already lead (docs/SCREEN.md §1)
     $("backBtn").dataset.go = or(PARENT[to], "home"); // back goes to the view the place belongs to
@@ -1808,6 +3267,21 @@
     try { if (location.hash.slice(1) !== (to === "home" ? "" : to)) history.pushState(null, "", to === "home" ? location.pathname + location.search : "#" + to); } catch (e) {}
     window.scrollTo(0, 0);
     if (state) refresh();
+  }
+  // A friend's level set (docs/AGENTS.md §2.6). An agent before levels is asked friends/direction (on is 2, off 1).
+  // A lowering on a device is done on the phone at once and by the computer at its turn: the screen says so.
+  async function setLevel(dap_id, level) {
+    const c = state.contacts.filter((x) => x.dap_id === dap_id)[0];
+    const lower = !!c && level < levelNow(c);
+    const raise = !!c && level > levelNow(c);
+    const r = hasLevel(c) ? await post("friends/level", { dap_id, level }) : await post("friends/direction", { dap_id, receive_without_button: level >= 2 });
+    if (r && r.error) return toast(tr("Gick inte: ") + trServer(r.error));
+    if (r && r.ok === false) return toast(tr("Gick inte: ") + trServer(r.reason || ""));
+    if (lower && state.me.device && !state.me.owner_page) toast(tr("Sänkt nu. Datorn följer när den är på."));
+    // A raise does not let in what already waits (§2.7): the screen offers it once.
+    const n = raise ? heldFrom(dap_id).length : 0;
+    releaseAsk = n ? { dap_id, n } : null;
+    if (n && state) refresh();
   }
   function openPerson(dap_id) {
     personOpen = dap_id;
@@ -1883,6 +3357,8 @@
     const d = b.dataset;
     if (d.send) return sendInvite(d.send);
     if (d.go) return go(d.go);
+    if (d.proj) return projectPress(b, d); // docs/AGENTS.md §7: every project press
+    if (d.ai) return aiPress(b, d); // docs/AGENTS.md §1.3: the owner's AI connections
     if (d.folder) return openFolder(d.folder);
     if (d.stepGo) return setStep(Number(d.stepGo));
     if (d.fold) { const body = $(d.fold); body.hidden = !body.hidden; b.classList.toggle("open", !body.hidden); return; }
@@ -1981,6 +3457,24 @@
     else if (d.unask) { const r = await post("friends/unask", { dap_id: d.unask }); if (r && r.error) toast(tr("Gick inte: ") + trServer(r.error)); else toast(tr("Förfrågan är tillbakatagen")); }
     // The standing yes per friend (docs/SCREEN.md §4): on or off, and either answer clears the pause.
     else if (d.direction) { const r = await post("friends/direction", { dap_id: d.direction, receive_without_button: d.on === "1" }); if (r && r.error) toast(tr("Gick inte: ") + trServer(r.error)); }
+    // A friend's level (docs/AGENTS.md §2.6): lower at once; level 3 is asked first, in red (the second press sets it).
+    else if (d.level && d.levelFor) {
+      const lv = Number(d.level);
+      if (lv === 3) { levelAsk = d.levelFor; if (view !== "person" || personOpen !== d.levelFor) return openPerson(d.levelFor); }
+      else { levelAsk = null; await setLevel(d.levelFor, lv); }
+    }
+    else if (d.levelYes) { levelAsk = null; await setLevel(d.levelYes, 3); }
+    else if (d.levelNo) { levelAsk = null; }
+    // The files that waited before a raise (§2.7): the owner's own press on each; red stays, as for any press.
+    else if (d.releaseWaiting) {
+      releaseAsk = null;
+      const held = heldFrom(d.releaseWaiting);
+      let done = 0;
+      for (const x of held) { const r = await post("release", { delivery_id: x.id }); if (r && r.ok) done += 1; }
+      toast(done === held.length ? tr("{n} insläppta", { n: done }) : tr("{n} insläppta, {m} väntar kvar", { n: done, m: held.length - done }));
+      refresh();
+    }
+    else if (d.releaseNot) { releaseAsk = null; refresh(); }
     else if (d.removeFor) { const r = await post("policy/remove_for", { dap_id: d.removeFor }); toast(r && r.ok ? tr(r.removed === 1 ? "{n} delning stoppad" : "{n} delningar stoppade", { n: r.removed }) : tr("Gick inte: ") + trServer(r && r.error)); }
     else if (d.live) { await post("live", { on: d.live === "yes" }); toast(tr(d.live === "yes" ? "Dina vänner ser nu din delningsmapp" : "Dina vänner ser inte mappen")); }
     else if (d.browse) {
