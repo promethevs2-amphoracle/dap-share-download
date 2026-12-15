@@ -18,7 +18,7 @@
 <script src="vendor/qrcode.js"></script>
 <script src="vendor/jsQR.js"></script>
 <style>
-  :root { --bg: #0b0c10; --panel: #13151c; --accent: #39FF14; --warn: #f43f5e; --text: #e2e8f0; --muted: #64748b; --border: #1e293b; --amber: #fbbf24; }
+  :root { --bg: #0b0c10; --panel: #13151c; --accent: #39FF14; --warn: #f43f5e; --text: #e2e8f0; --muted: #64748b; --border: #1e293b; --amber: #fbbf24; --soft: var(--soft); --soft2: var(--soft2); --line2: var(--line2); --chip: #1e293b; --ink: #052e16; --accent-text: #39FF14; --accent-edge: #39FF14; }
   /* A plain value before each env() and clamp(): a browser that does not know them (Chrome 67) drops that whole declaration and keeps the plain one. */
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px 16px 76px; padding: 16px 16px calc(76px + env(safe-area-inset-bottom)); }
   .container { max-width: 760px; margin: 0 auto; }
@@ -26,14 +26,14 @@
   h1, h2, h3 { margin: 0; font-weight: 600; } h1 { font-size: 1.3rem; } h2 { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
   .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-  .badge { border-radius: 20px; padding: 4px 10px; font-size: .8rem; border: 1px solid rgba(57,255,20,.25); color: var(--accent); background: rgba(57,255,20,.08); }
+  .badge { border-radius: 20px; padding: 4px 10px; font-size: .8rem; border: 1px solid rgba(57,255,20,.25); color: var(--accent-text); background: rgba(57,255,20,.08); }
   .badge.off { color: var(--muted); border-color: var(--border); background: transparent; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; color: var(--muted); word-break: break-all; }
   .meeting { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; flex-wrap: wrap; }
   .meeting .line { font-size: 1.05rem; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
   .dot.green { background: var(--accent); } .dot.red { background: var(--warn); } .dot.yellow { background: var(--amber); }
-  button { background: var(--accent); color: #052e16; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; font-size: .95rem; }
+  button { background: var(--accent); color: var(--ink); border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; font-size: .95rem; }
   button.big { font-size: 1.05rem; padding: 12px 22px; }
   button.quiet { background: transparent; color: var(--text); border: 1px solid var(--border); }
   button.danger { background: transparent; color: var(--warn); border: 1px solid rgba(244,63,94,.4); }
@@ -55,7 +55,7 @@
   /* What needs the owner's answer stands out: a friend request, a proposal from the AI agent, the two questions. */
   #requests .meeting, #waitProjects .meeting, #asks .meeting, #liveAsk .meeting, #listAsk .meeting, #waitAsk .meeting, #pairAsk .meeting { border-color: rgba(57,255,20,.5); background: rgba(57,255,20,.07); border-radius: 12px; padding: 14px 16px; font-size: 1.02rem; }
   button.folderTile { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: rgba(57,255,20,.06); color: var(--text); border: 1px solid rgba(57,255,20,.35); border-radius: 12px; padding: 10px 14px; margin: 2px 0 12px; font-weight: 400; }
-  button.folderTile:hover:not(:disabled) { background: rgba(57,255,20,.12); border-color: var(--accent); }
+  button.folderTile:hover:not(:disabled) { background: rgba(57,255,20,.12); border-color: var(--accent-edge); }
   button.folderTile:disabled { opacity: 1; cursor: default; border-color: var(--border); background: transparent; }
   button.folderTile img { flex: none; display: block; }
   button.folderTile.received { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.3); margin: 16px 0 0; }
@@ -64,7 +64,7 @@
   button.folderTile.library { margin: 14px 0 0; }
   .ft { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .ftName { font-weight: 600; font-size: 1rem; overflow-wrap: anywhere; }
-  .ftAct { color: var(--accent); font-size: .85rem; font-weight: 600; }
+  .ftAct { color: var(--accent-text); font-size: .85rem; font-weight: 600; }
   button.folderTile:disabled .ftAct { display: none; }
   label.fld { display: flex; flex-direction: column; gap: 4px; }
   [hidden] { display: none !important; } /* a class that sets display must not un-hide what is hidden */
@@ -86,28 +86,28 @@
   button.homeBtn img { display: block; border-radius: 10px; }
   .view { margin-top: 8px; }
   h2.q { font-size: clamp(1.6rem, 4vw, 2.1rem); color: var(--text); text-transform: none; letter-spacing: -.01em; font-weight: 700; text-align: center; margin: clamp(16px, 6vh, 56px) 0 8px; }
-  .lead { color: #94a3b8; text-align: center; margin: 0 0 clamp(20px, 4vh, 36px); font-size: 1rem; }
+  .lead { color: var(--soft); text-align: center; margin: 0 0 clamp(20px, 4vh, 36px); font-size: 1rem; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: clamp(18px, 3vw, 30px); max-width: 660px; margin: 0 auto; }
   .grid > .card, .card.widecard { max-width: none; min-width: 0; margin: 0; }
   .qrwrap { text-align: center; } .qrwrap .qrbox { margin: 6px 0 12px; }
   h2.t { font-size: 1.4rem; color: var(--text); text-transform: none; letter-spacing: 0; font-weight: 700; margin: 0 0 6px; }
-  .lead2 { color: #94a3b8; margin: 0 0 18px; }
+  .lead2 { color: var(--soft); margin: 0 0 18px; }
   button.full { display: block; width: 100%; margin-top: 12px; }
   button.big.full { padding: 14px; font-size: 1.05rem; border-radius: 12px; margin-top: 18px; }
   button.back { margin: 0; }
   #backBtn { margin-left: auto; flex: none; } /* at the right, also when it is alone on a second line of a very narrow header */
   .stepper { list-style: none; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0; margin: 4px 0 22px; flex-wrap: wrap; }
   .stepper li { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
-  .stepper li + li:before { content: ""; width: 32px; height: 1px; background: #334155; margin-right: 2px; }
-  .stepper i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #334155; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; font-size: .8rem; }
+  .stepper li + li:before { content: ""; width: 32px; height: 1px; background: var(--line2); margin-right: 2px; }
+  .stepper i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line2); display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; font-size: .8rem; }
   .stepper li.on { color: var(--text); } .stepper li.on i { background: var(--accent); border-color: var(--accent); color: #000; }
-  .stepper li.done i { border-color: var(--accent); color: var(--accent); }
+  .stepper li.done i { border-color: var(--accent-edge); color: var(--accent-text); }
   .row.codeIn input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.1rem; letter-spacing: .04em; padding: 12px; flex: 3; }
   .row.codeIn button { flex: 1; min-width: 100px; }
-  .codeBig { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(1.3rem, 4.5vw, 2rem); letter-spacing: .12em; color: var(--accent); text-align: center; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px 10px; margin: 0 0 14px; overflow-wrap: anywhere; user-select: all; }
+  .codeBig { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(1.3rem, 4.5vw, 2rem); letter-spacing: .12em; color: var(--accent-text); text-align: center; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px 10px; margin: 0 0 14px; overflow-wrap: anywhere; user-select: all; }
   .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } @media (max-width: 520px) { .apps { grid-template-columns: repeat(2, 1fr); } }
   button.app { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 14px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: .9rem; }
-  button.app:hover { border-color: var(--accent); }
+  button.app:hover { border-color: var(--accent-edge); }
   svg.brand { width: 30px; height: 30px; display: block; }
   .card label.fld { margin-bottom: 12px; } .card label.fld input { padding: 12px; font-size: 1rem; border-radius: 10px; }
   h2.q.sq { margin-top: 8px; text-align: left; font-size: 1.6rem; }
@@ -126,19 +126,19 @@
   .phoneRow .qrbox { margin: 0; }
   .phoneText { flex: 1; min-width: 220px; } .phoneText .tip { margin: 0 0 12px; border-left: 2px solid var(--amber); padding-left: 10px; } .phoneText ol { padding-left: 18px; line-height: 1.7; margin: 0 0 12px; }
   /* The owner's phone as a remote: the four digits to compare with the phone, and the second press before a phone is removed. */
-  .digits { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(2rem, 7vw, 2.8rem); font-weight: 700; letter-spacing: .3em; color: var(--accent); margin: 8px 0 6px; }
+  .digits { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(2rem, 7vw, 2.8rem); font-weight: 700; letter-spacing: .3em; color: var(--accent-text); margin: 8px 0 6px; }
   .pairName { font-size: 1.05rem; margin-top: 2px; overflow-wrap: anywhere; }
   .srow .confirm { text-align: right; } .srow .confirm .small { display: block; margin-bottom: 6px; }
   #remotePhones { margin-bottom: 14px; } #remotePhones .srow:first-child { border-top: 0; padding-top: 0; }
-  #remoteHere { color: var(--accent); }
+  #remoteHere { color: var(--accent-text); }
   /* The two settings of the computer itself: a sentence under each, and the switch kept on one line. */
   .srow .why { display: block; margin-top: 4px; line-height: 1.5; } .srow .sset { flex: none; white-space: nowrap; }
   /* The listing badge carries the owner's name ("ja, som <name>"): that row wraps instead of widening the page. */
   #listedRow .sset { flex: 0 1 auto; min-width: 0; white-space: normal; text-align: right; }
   #listedBadge { display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
   textarea { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font: inherit; font-size: 1rem; width: 100%; box-sizing: border-box; resize: vertical; }
-  #findHint a, #listAsk a, #waitAsk a, #aboutBox a { color: var(--accent); }
-  .likes { color: #cbd5e1; font-size: .85rem; margin-top: 4px; font-style: italic; }
+  #findHint a, #listAsk a, #waitAsk a, #aboutBox a { color: var(--accent-text); }
+  .likes { color: var(--soft2); font-size: .85rem; margin-top: 4px; font-style: italic; }
   label.chk.friendChk { margin: 6px 0 2px; color: var(--text); }
   .toast { position: fixed; bottom: 80px; bottom: calc(80px + env(safe-area-inset-bottom)); right: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; max-width: 360px; max-width: min(360px, calc(100vw - 32px)); overflow-wrap: anywhere; display: none; z-index: 40; }
   /* ---- one line, one button, four icons (docs/SCREEN.md) ---- */
@@ -147,7 +147,7 @@
   #tabs button { flex: 1; background: none; border: 0; border-radius: 0; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px 7px; font-size: .72rem; font-weight: 500; position: relative; }
   #tabs button.on { color: var(--text); }
   #tabs svg { width: 24px; height: 24px; display: block; }
-  #tabs .count { position: absolute; top: 3px; left: calc(50% + 4px); background: var(--accent); color: #052e16; border-radius: 10px; min-width: 18px; height: 18px; font-size: .7rem; font-weight: 700; font-style: normal; display: flex; align-items: center; justify-content: center; padding: 0 5px; box-sizing: border-box; }
+  #tabs .count { position: absolute; top: 3px; left: calc(50% + 4px); background: var(--accent); color: var(--ink); border-radius: 10px; min-width: 18px; height: 18px; font-size: .7rem; font-weight: 700; font-style: normal; display: flex; align-items: center; justify-content: center; padding: 0 5px; box-sizing: border-box; }
   /* The three folders (docs/SCREEN.md §1): beside the eyes, at the top right of a narrow screen; in the rail, under the four icons, on a wide one. */
   #folderBar { display: flex; flex: none; gap: 2px; }
   /* The words are as large as the four icons' words; a button is never narrower or lower than a finger (44 px). */
@@ -175,9 +175,9 @@
   .sheet .srow:first-child { border-top: 0; padding-top: 0; }
   .sheet .qrbox { margin: 0 0 8px; }
   .under { color: var(--muted); margin: 0 0 16px; line-height: 1.5; } .under div + div { margin-top: 6px; }
-  .notice { display: block; width: 100%; text-align: left; background: var(--accent); color: #052e16; border: 0; border-radius: 14px; padding: 16px 18px; margin: 0 0 12px; box-sizing: border-box; }
+  .notice { display: block; width: 100%; text-align: left; background: var(--accent); color: var(--ink); border: 0; border-radius: 14px; padding: 16px 18px; margin: 0 0 12px; box-sizing: border-box; }
   .notice .noticeBtn { display: block; width: 100%; text-align: left; background: none; color: inherit; border: 0; padding: 0; font: inherit; }
-  .notice .noticeBtn b { display: block; font-size: 1.15rem; margin-bottom: 2px; } .notice .noticeBtn .small { color: #052e16; opacity: .8; }
+  .notice .noticeBtn b { display: block; font-size: 1.15rem; margin-bottom: 2px; } .notice .noticeBtn .small { color: var(--ink); opacity: .8; }
   /* The pairing question takes the button's place, in white: the digits to compare with the phone. */
   .notice.pair { background: #fff; color: #000; }
   .notice.pair .meeting { border: 0; background: none; padding: 0; margin: 0; } .notice.pair .small { color: #444; } .notice.pair .digits { color: #000; }
@@ -193,12 +193,12 @@
   .wrow.open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 0; }
   .wrow .wmain { min-width: 0; flex: 1 1 200px; } .wrow b { overflow-wrap: anywhere; }
   .wrow .wbtns { display: flex; gap: 8px; flex: none; }
-  .exp { border: 1px solid var(--border); border-top: 0; border-radius: 0 0 12px 12px; padding: 10px 12px; margin-bottom: 8px; font-size: .9rem; color: #cbd5e1; line-height: 1.5; }
+  .exp { border: 1px solid var(--border); border-top: 0; border-radius: 0 0 12px 12px; padding: 10px 12px; margin-bottom: 8px; font-size: .9rem; color: var(--soft2); line-height: 1.5; }
   .exp .small { display: block; margin: 4px 0; }
   .paused { border: 1px solid rgba(251,191,36,.5); background: rgba(251,191,36,.07); border-radius: 12px; padding: 12px 14px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   /* Friends: one row per friend; the folds under them. */
   button.frow { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 0 0 8px; font-weight: 400; }
-  button.frow .fname { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; } button.frow .check { color: var(--accent); font-style: normal; margin-left: 6px; }
+  button.frow .fname { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; } button.frow .check { color: var(--accent-text); font-style: normal; margin-left: 6px; }
   .frow.asked { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 0 0 8px; }
   button.fold { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; background: none; color: var(--text); border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 12px 2px; font-weight: 500; }
   button.fold:after { content: "›"; color: var(--muted); font-size: 1.3rem; transform: rotate(90deg); } button.fold.open:after { transform: rotate(-90deg); }
@@ -206,13 +206,16 @@
   /* Share and Settings: rows that open a page. */
   button.rowBtn { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin: 0 0 10px; font-weight: 400; }
   button.rowBtn b { display: block; font-size: 1.05rem; } button.rowBtn .small { display: block; margin-top: 2px; }
-  button.rowBtn.accent { background: var(--accent); color: #052e16; border-color: var(--accent); } button.rowBtn.accent .small { color: #052e16; opacity: .8; }
+  button.rowBtn.accent { background: var(--accent); color: var(--ink); border-color: var(--accent); } button.rowBtn.accent .small { color: var(--ink); opacity: .8; }
   button.rowBtn .ricon { flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; } button.rowBtn .ricon svg { width: 28px; height: 28px; display: block; }
   button.sbtn { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; color: var(--text); border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 14px 2px; font-weight: 500; }
   button.sbtn .small { text-align: right; flex: none; max-width: 50%; overflow-wrap: anywhere; } button.sbtn:after { content: "›"; color: var(--muted); font-size: 1.3rem; }
   .slist { margin-top: 8px; } .slist .srow { padding: 14px 2px; }
   /* A friend's level (docs/AGENTS.md §2): the three levels as buttons, the one set filled; the question before level 3 in red. */
   .levelRow { margin-top: 14px; } .levelRow .levels { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .levelRow .levels.seg { align-items: center; gap: 0; } .levels.seg .segLabel { color: var(--muted); font-size: .9rem; margin-right: 10px; }
+  .levels.seg button { min-width: 52px; min-height: 40px; border-radius: 0; margin-left: -1px; font-weight: 700; } .levels.seg button:first-of-type { border-radius: 10px 0 0 10px; margin-left: 0; } .levels.seg button:last-of-type { border-radius: 0 10px 10px 0; }
+  .levelRow .why .levelName { color: var(--text); }
   .levelRow .levels button.on { background: var(--text); color: var(--bg); border-color: var(--text); opacity: 1; }
   /* Projects (docs/AGENTS.md §7.1): the friend's text always as text, in a box that wraps and never widens the page. */
   .projText { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font: inherit; font-size: .9rem; max-height: 320px; overflow-y: auto; }
@@ -225,37 +228,61 @@
   /* Home's two tiles, the feed, and the two flows (docs/SCREEN.md §2) */
   .homeStart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
   @media (max-width: 560px) { .homeStart { grid-template-columns: 1fr; } }
+  .projLast { flex-basis: 100%; margin-top: 10px; } .projLast .projText { margin-top: 4px; }
+  .tile.line { flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 18px; grid-column: 1 / -1; } .tile.line ~ .tile { grid-column: 1 / -1; } .tile.line p { color: var(--text); font-weight: 600; }
+  .status .partBtn { background: none; border: 0; border-radius: 0; min-height: 0; padding: 0; color: inherit; font: inherit; white-space: nowrap; text-decoration: underline dotted; text-decoration-color: var(--line2); text-underline-offset: 4px; }
   .tile { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
-  .tile h3 { margin: 0; font-size: 1.05rem; } .tile p { margin: 0; color: #94a3b8; font-size: .9rem; }
+  .tile h3 { margin: 0; font-size: 1.05rem; } .tile p { margin: 0; color: var(--soft); font-size: .9rem; }
   .tile .tileBtns { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-  .tile .on { color: var(--accent); }
+  .tile .on { color: var(--accent-text); }
   #feed { margin-top: 8px; } .feedHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .feedHead h3 { margin: 8px 0; font-size: 1rem; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  button.chip { background: transparent; color: #94a3b8; border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px; font-size: .8rem; font-weight: 500; }
-  button.chip.on { color: #052e16; background: var(--accent); border-color: var(--accent); }
+  button.chip { background: transparent; color: var(--soft); border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px; font-size: .8rem; font-weight: 500; }
+  button.chip.on { color: var(--ink); background: var(--accent); border-color: var(--accent); }
   .fItem { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); }
-  .fItem .av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1e293b; color: var(--text); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
-  .fItem .av.me { background: rgba(57,255,20,.15); color: var(--accent); } .fItem .av.soon { background: rgba(251,191,36,.15); color: var(--amber); }
-  .fItem .fBody { flex: 1; min-width: 0; } .fItem .fWhat { overflow-wrap: anywhere; } .fItem .fDetail { color: #94a3b8; font-size: .85rem; overflow-wrap: anywhere; }
-  .fItem .fWhen { color: #94a3b8; font-size: .8rem; flex: none; }
-  .fItem .projChip { font-size: .75rem; color: #94a3b8; border: 1px solid var(--border); border-radius: 10px; padding: 1px 7px; margin-left: 6px; }
+  .fItem[data-feed-proj] { cursor: pointer; } .fItem[data-feed-proj]:hover .fWhat, .fItem[data-feed-proj]:focus .fWhat { text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; } .fItem[data-feed-proj]:focus { outline: 2px solid var(--accent-edge); outline-offset: 2px; border-radius: 6px; }
+  .fromFeed { outline: 2px solid var(--accent-edge); outline-offset: 3px; border-radius: 8px; }
+  .fItem .av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--chip); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
+  .fItem .av.me { background: rgba(57,255,20,.15); color: var(--accent-text); } .fItem .av.soon { background: rgba(251,191,36,.15); color: var(--amber); }
+  .fItem .fBody { flex: 1; min-width: 0; } .fItem .fWhat { overflow-wrap: anywhere; } .fItem .fDetail { color: var(--soft); font-size: .85rem; overflow-wrap: anywhere; }
+  .fItem .fWhen { color: var(--soft); font-size: .8rem; flex: none; }
+  .fItem .projChip { font-size: .75rem; color: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 1px 7px; margin-left: 6px; }
   .flow { max-width: 620px; margin: 0 auto; }
-  .flowTop { color: #94a3b8; font-size: .85rem; margin-bottom: 6px; }
+  .flowTop { color: var(--soft); font-size: .85rem; margin-bottom: 6px; }
   .flowBar { height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 18px; } .flowBar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
-  .flow h2.t { margin: 0 0 10px; } .flow p { color: #94a3b8; } .flow a { color: var(--accent); }
+  .flow h2.t { margin: 0 0 10px; } .flow p { color: var(--soft); } .flow a { color: var(--accent-text); }
   .flow ol.how { padding-left: 20px; color: var(--text); } .flow ol.how li { margin: 6px 0; }
   .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
   @media (max-width: 560px) { .pick { grid-template-columns: 1fr; } }
   button.pickBtn { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: left; display: flex; gap: 10px; align-items: center; font-weight: 600; }
-  button.pickBtn.on, button.pickBtn:hover { border-color: var(--accent); } button.pickBtn .small { display: block; font-weight: 400; color: #94a3b8; }
+  button.pickBtn.on, button.pickBtn:hover { border-color: var(--accent-edge); } button.pickBtn .small { display: block; font-weight: 400; color: var(--soft); }
   button.pickBtn svg.brand { width: 26px; height: 26px; flex: none; }
-  .bigCode { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(1.6rem, 6vw, 2.4rem); letter-spacing: .1em; color: var(--accent); text-align: center; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px 10px; margin: 12px 0; user-select: all; overflow-wrap: anywhere; }
+  .bigCode { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(1.6rem, 6vw, 2.4rem); letter-spacing: .1em; color: var(--accent-text); text-align: center; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px 10px; margin: 12px 0; user-select: all; overflow-wrap: anywhere; }
+  svg.brand.gh { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; } .ghCode { font-size: 2.4rem; letter-spacing: 6px; font-weight: 700; margin: 6px 0 14px; } #ghTile .ghBtns, .ghBox .ghBtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; } .ghBox { margin-top: 10px; } .ghBox input { max-width: 320px; }
   .flowBtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-  .sumGrid { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 12px 0; } .sumGrid span:nth-child(odd) { color: #94a3b8; }
+  .sumGrid { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 12px 0; } .sumGrid span:nth-child(odd) { color: var(--soft); }
   .levelAsk { border: 1px solid rgba(248,113,113,.6); background: rgba(248,113,113,.08); border-radius: 12px; padding: 12px 14px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   #journalFilter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; } #journalFilter button { padding: 6px 12px; font-size: .85rem; } #journalFilter button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   .lic { margin-top: 14px; line-height: 1.6; }
+  /* ---- Light (docs/SCREEN.md): the same screen on a light ground. Dark is what a browser shows that knows none of this.
+     The neon green stays as a fill, with a thin darker edge so it shows on white; green as text is a darker green that can be read. ---- */
+  html[data-theme="light"] { --bg: #f4f7f2; --panel: #ffffff; --text: #0f1a12; --muted: #5a665e; --border: #d5ddd1; --warn: #be123c; --amber: #b45309; --soft: #56635a; --soft2: #33413a; --line2: #b9c6b4; --chip: #e4ebe1; --accent-text: #0f7a00; --accent-edge: #22b804; }
+  html[data-theme="light"] button, html[data-theme="light"] .notice, html[data-theme="light"] #tabs .count, html[data-theme="light"] .flowBar i, html[data-theme="light"] .dot.green { box-shadow: inset 0 0 0 1px var(--accent-edge); }
+  html[data-theme="light"] button.quiet, html[data-theme="light"] button.danger, html[data-theme="light"] button.chip:not(.on), html[data-theme="light"] button.app, html[data-theme="light"] button.frow, html[data-theme="light"] button.fold, html[data-theme="light"] button.sbtn, html[data-theme="light"] button.rowBtn:not(.accent), html[data-theme="light"] button.folderTile, html[data-theme="light"] button.homeBtn, html[data-theme="light"] .nameBtn, html[data-theme="light"] .noticeBtn, html[data-theme="light"] button.greenBar, html[data-theme="light"] button.pickBtn, html[data-theme="light"] #tabs button, html[data-theme="light"] #folderBar button, html[data-theme="light"] .soft button, html[data-theme="light"] .levels button.on, html[data-theme="light"] #journalFilter button.on, html[data-theme="light"] .notice.pair, html[data-theme="light"] .status .partBtn { box-shadow: none; }
+  html[data-theme="light"] .badge { background: #e3ffdc; border-color: #8fdc7d; } html[data-theme="light"] .badge.off { background: transparent; border-color: var(--border); }
+  html[data-theme="light"] #requests .meeting, html[data-theme="light"] #waitProjects .meeting, html[data-theme="light"] #asks .meeting, html[data-theme="light"] #liveAsk .meeting, html[data-theme="light"] #listAsk .meeting, html[data-theme="light"] #waitAsk .meeting, html[data-theme="light"] #pairAsk .meeting, html[data-theme="light"] button.greenBar, html[data-theme="light"] button.folderTile { background: #ecffe7; border-color: #7fd96b; }
+  html[data-theme="light"] button.folderTile:hover:not(:disabled) { background: #dcffd4; border-color: var(--accent-edge); }
+  html[data-theme="light"] button.folderTile:disabled { background: transparent; border-color: var(--border); }
+  html[data-theme="light"] button.folderTile.received { background: var(--panel); border-color: var(--line2); } html[data-theme="light"] button.folderTile.received:hover:not(:disabled) { background: var(--panel); border-color: var(--text); } html[data-theme="light"] button.folderTile.received .ftAct { color: var(--text); }
+  html[data-theme="light"] .fItem .av.me { background: #dcffd4; } html[data-theme="light"] .fItem .av.soon { background: #fdecc8; color: #92400e; }
+  html[data-theme="light"] .paused { background: #fff8e6; border-color: #e2b34a; }
+  html[data-theme="light"] .status .nameBtn { text-decoration-color: rgba(15,26,18,.45); }
+  html[data-theme="light"] .notice.pair { box-shadow: inset 0 0 0 2px var(--text); } html[data-theme="light"] .qrbox { border: 1px solid var(--border); }
+  html[data-theme="light"] .panel, html[data-theme="light"] .card, html[data-theme="light"] .scard, html[data-theme="light"] .tile { box-shadow: 0 1px 2px rgba(15,26,18,.05); }
+  html[data-theme="light"] svg [stroke="#39FF14"] { stroke: var(--accent-text); }
+  /* The choice itself (Settings): three buttons, the one set filled, as a friend's levels are. */
+  .themeSet { display: flex; gap: 6px; flex: none; } .themeSet button.on { background: var(--text); color: var(--bg); border-color: var(--text); opacity: 1; box-shadow: none; }
 </style>
 <link rel="stylesheet" href="remote.css">
 </head>
@@ -449,6 +476,7 @@
       <div id="projAiLine"></div>
       <div id="projProposal"></div>
       <div id="projFiles"></div>
+      <div id="projGh"></div>
       <div class="projBtns" id="projLife"></div>
       <div id="projStopAsk"></div>
       <button class="fold" id="projMore" data-proj="more" hidden>Mer</button>
@@ -547,7 +575,7 @@
       <!-- The cloud (docs/CLOUD.md §9.6): on the computer's own screen only, where the agent tells it (me.deputy). -->
       <button class="sbtn" id="cloudRow" data-go="cloud" hidden><span>Molnet</span><span class="small" id="cloudVal"></span></button>
       <button class="sbtn" id="rowComputer" data-go="computer"><span>Den här datorn</span><span class="small" id="computerVal"></span></button>
-      <button class="sbtn" id="rowJournal" data-go="journal"><span>Inkorg och journal</span><span class="small"></span></button>
+      <div class="srow" id="themeRow"><span>Utseende</span><span class="themeSet" id="themeSet"><button class="quiet tiny" data-theme-set="auto">Auto</button><button class="quiet tiny" data-theme-set="light">Ljust</button><button class="quiet tiny" data-theme-set="dark">Mörkt</button></span></div>
       <button class="sbtn" id="rowAbout" data-go="about"><span>Språk · Om · Integritet</span><span class="small" id="aboutVal"></span></button>
       <div class="srow" id="quitRow"><span>Stäng av DAP-Share</span><button class="danger tiny" id="quitBtn" hidden>Stäng av DAP-Share</button></div>
     </div>
@@ -627,6 +655,7 @@
     <section class="scard swide" id="aiPanel" hidden>
       <div class="shead"><h3>Koppla en AI</h3><span class="small" id="aiAtComputer">Görs vid datorn: ha den framför dig.</span></div>
       <p class="small" id="aiReach">Din AI når aldrig knappen, slussen, vännerna eller innehållet, utom i de projekt du väljer den för, när ni båda startat dem. Lägg aldrig båda raderna i samma AI.</p>
+      <button class="full" id="homeAiMore" data-af="start" hidden>Koppla en AI till</button>
       <div id="aiConfigLine"></div>
       <h3 class="how" id="aiListHead">Kopplade AI:er</h3>
       <div id="aiList"></div>
