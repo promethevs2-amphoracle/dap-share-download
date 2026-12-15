@@ -14,6 +14,25 @@
     return l;
   })();
   const LOCALE = LANG === "en" ? "en-GB" : "sv-SE";
+  // ---- light or dark (docs/SCREEN.md): the owner's choice on this device, remembered here; until they choose, what the
+  // device itself is set to. A browser that cannot say (Chrome 67 knows no prefers-color-scheme) shows dark. ----
+  const THEME_KEY = "beta-dap_theme";
+  const themeChoice = function () { let t = null; try { t = localStorage.getItem(THEME_KEY); } catch (e) { t = null; } return t === "light" || t === "dark" ? t : "auto"; };
+  const themeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  function applyTheme() {
+    const c = themeChoice(), light = c === "light" || (c === "auto" && !!themeMedia && themeMedia.matches);
+    if (light) document.documentElement.setAttribute("data-theme", "light"); else document.documentElement.removeAttribute("data-theme");
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", light ? "#f4f7f2" : "#0b0c10");
+    [].forEach.call(document.querySelectorAll("[data-theme-set]"), function (b) { b.className = "quiet tiny" + (b.getAttribute("data-theme-set") === c ? " on" : ""); });
+  }
+  applyTheme();
+  if (themeMedia) { if (themeMedia.addEventListener) themeMedia.addEventListener("change", applyTheme); else if (themeMedia.addListener) themeMedia.addListener(applyTheme); }
+  document.addEventListener("click", function (e) {
+    const b = e.target && e.target.closest ? e.target.closest("[data-theme-set]") : null; if (!b) return;
+    const c = b.getAttribute("data-theme-set");
+    try { if (c === "auto") localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, c); } catch (err) {}
+    applyTheme();
+  });
   // The Swedish text is the key; English is looked up. A missing entry shows the Swedish.
   const EN = {
       "Min agent": "My agent",
@@ -62,6 +81,7 @@
       "Den här datorn": "This computer",
       "Synlig på nätverket": "Visible on the network",
       "Språk": "Language",
+      "Utseende": "Appearance", "Ljust": "Light", "Mörkt": "Dark",
       "Håll den här Macen vaken medan DAP-Share är igång": "Keep this Mac awake while DAP-Share runs",
       "Då når telefonen den dygnet runt, när den sitter i laddaren med locket öppet. En bärbar Mac med stängt lock sover ändå, och utan laddare tar batteriet slut.": "Then your phone reaches it day and night, when it is on its charger with the lid open. A laptop with its lid closed sleeps anyway, and without the charger the battery runs out.",
       "Starta DAP-Share när jag loggar in": "Start DAP-Share when I log in",
@@ -362,6 +382,81 @@
       "Hämta": "Fetch",
       "Fler val": "More choices",
       "Mer": "More",
+      "nivå {n}": "level {n}",
+      "pausad": "paused",
+      "Nivå": "Level",
+      "Senaste rapporten": "Latest report",
+      "Visa i Finder": "Show in Finder",
+      "{n} från din vän som väntar på ditt ja": "{n} from your friend that wait for your yes",
+      "Skicka också {name}s fil ({n})": "Send {name}'s file too ({n})",
+      "Skicka också {name}s filer ({n})": "Send {name}'s files too ({n})",
+      "Kör repot program på en pull request (GitHub Actions), körs de på det som ligger på grenen.": "If the repository runs programs on a pull request (GitHub Actions), they run on what is on the branch.",
+      "Skickat till GitHub": "Sent to GitHub",
+      "{name}s filer går dit av sig själva bara på nivå 3; annars frågar DAP-Share dig först. Kör repot program på en pull request (GitHub Actions), körs de på det som ligger på grenen.": "{name}'s files go there by themselves only at level 3; otherwise DAP-Share asks you first. If the repository runs programs on a pull request (GitHub Actions), they run on what is on the branch.",
+      "På den här datorn: öppna github.com/login/device och skriv koden:": "On this computer, open github.com/login/device and type this code:",
+      "Väntar på GitHub … Koden gäller till {time}.": "Waiting for GitHub … The code is good until {time}.",
+      "På GitHubs sida väljer du vilka repon DAP-Share får nå.": "On GitHub's page you choose which repositories DAP-Share may reach.",
+      "Öppna GitHub": "Open GitHub",
+      "Titta igen": "Look again",
+      "Välj repon på GitHubs sida": "Choose repositories on GitHub's page",
+      "DAP-Share når inget repo än. Välj ett på GitHubs sida, och tryck sedan Titta igen.": "DAP-Share reaches no repository yet. Choose one on GitHub's page, then press Look again.",
+      "privat": "private",
+      "öppet för alla": "public",
+      "Mapp i repot (tom = hela repot)": "Folder in the repository (empty = the whole repository)",
+      "Ett projekt rymmer högst 50 filer en sida, en mappnivå djupt: välj mappen arbetet ligger i. Filer under .github/ ändras aldrig: de är program som GitHub kör.": "A project holds at most 50 files a side, one folder level deep: choose the folder the work is in. Files under .github/ are never changed: they are programs GitHub runs.",
+      "Koppla": "Connect",
+      "Saknas repot?": "Is the repository missing?",
+      "{n} djupare än en mapp": "{n} deeper than one folder",
+      "{n} över 25 MiB": "{n} over 25 MiB",
+      "{n} program som väntar": "{n} programs that wait",
+      "{n} som projektet redan ändrat": "{n} the project already changed",
+      "{n} som inte fick plats": "{n} that did not fit",
+      "Följer inte med: ": "Left out: ",
+      "Logga in på GitHub igen": "Sign in to GitHub again",
+      "DAP-Share når inte det repot. Välj det på GitHubs sida.": "DAP-Share cannot reach that repository. Choose it on GitHub's page.",
+      "GitHub svarar inte. Försök igen.": "GitHub does not answer. Try again.",
+      "Grenen ändrades på GitHub. DAP-Share försöker igen.": "The branch was changed on GitHub. DAP-Share tries again.",
+      "GitHub sa nej": "GitHub said no",
+      "det finns ingen öppen pull request": "there is no open pull request",
+      "Grenen har ändringar som DAP-Share inte gjort. Titta på GitHub och slå ihop där.": "The branch has changes DAP-Share did not make. Look on GitHub and merge there.",
+      "GitHub kan inte slå ihop den nu (en krock, eller repots regler). Öppna pull requesten.": "GitHub cannot merge it now (a conflict, or the repository's rules). Open the pull request.",
+      "öppen": "open",
+      "sammanslagen": "merged",
+      "stängd": "closed",
+      "Pull request #{n}": "Pull request #{n}",
+      "{n} fil ändrad": "{n} file changed",
+      "{n} filer ändrade": "{n} files changed",
+      "uppdaterad {when}": "updated {when}",
+      "Ingen pull request än. Den görs vid nästa rapport.": "No pull request yet. It is made at the next report.",
+      "mapp {folder}/": "folder {folder}/",
+      "Ingen AI kan slå ihop. Det gör du: här, eller på GitHub.": "No AI can merge. You do: here, or on GitHub.",
+      "Öppna pull request": "Open the pull request",
+      "Hämta senaste från {base}": "Fetch the latest from {base}",
+      "Logga in på GitHub": "Sign in to GitHub",
+      "Vilket repo?": "Which repository?",
+      "Koppla bort {repo}? Grenen och pull requesten blir kvar på GitHub. Inget mer skickas dit.": "Disconnect {repo}? The branch and the pull request stay on GitHub. Nothing more is sent there.",
+      "Ja, koppla bort": "Yes, disconnect",
+      "Slå ihop": "Merge",
+      "Slå ihop pull request #{n} till {base} i {repo}? Arbetet blir en del av repot. Det går inte att ångra härifrån.": "Merge pull request #{n} into {base} in {repo}? The work becomes part of the repository. It cannot be undone from here.",
+      "Ja, slå ihop": "Yes, merge",
+      "Pull request #{n} är sammanslagen": "Pull request #{n} is merged",
+      "mappen går inte att använda": "the folder cannot be used",
+      "GitHub kopplat": "GitHub connected",
+      "{n} fil hämtad från GitHub": "{n} file fetched from GitHub",
+      "{n} filer hämtade från GitHub": "{n} files fetched from GitHub",
+      "Inget nytt på GitHub": "Nothing new on GitHub",
+      "Koppla GitHub": "Connect GitHub",
+      "Koppla bort GitHub": "Disconnect GitHub",
+      "Pull request #{pr} öppnad": "Pull request #{pr} opened",
+      "Pull request #{pr} uppdaterad: {n} fil": "Pull request #{pr} updated: {n} file",
+      "Pull request #{pr} uppdaterad: {n} filer": "Pull request #{pr} updated: {n} files",
+      "Pull request #{pr} sammanslagen": "Pull request #{pr} merged",
+      "Pull request #{pr} stängd": "Pull request #{pr} closed",
+      "Arbeta i ett GitHub-repo?": "Work in a GitHub repository?",
+      "Båda AI:ernas arbete går till en gren och en pull request, vid varje rapport.": "Both AIs' work goes to a branch and one pull request, at each report.",
+      "Om du vill. Din AI och {name}s AI arbetar i projektet som vanligt. DAP-Share lägger deras arbete på en gren och i en pull request. Ingen AI kan slå ihop: det gör du.": "Optional. Your AI and {name}'s AI work in the project as usual. DAP-Share puts their work on a branch and in one pull request. No AI can merge: you do.",
+      "Ingen AI får en GitHub-nyckel. Ingen AI kan slå ihop. {name} ser repot i uppdraget före start.": "No AI gets a GitHub key. No AI can merge. {name} sees the repository in the brief before Start.",
+      "GitHub: filerna under files/ i det här projektet går till {repo}, på en gren och i en pull request, vid varje rapport. Ingen AI kan slå ihop.": "GitHub: the files under files/ in this project go to {repo}, on a branch and in one pull request, at each report. No AI can merge.",
       "Möt på andra sätt": "Other ways to meet",
       "Nätverk": "Network",
       "Här visas det du tar emot.": "What you receive shows up here.",
@@ -1164,6 +1259,19 @@
   // What the agent says in its reports is Swedish, from a small fixed set of phrases (rules and reviewer).
   // In English they are rewritten here; anything not recognised is shown as it came.
   const SERVER_EN = [
+    [/^GitHub\ är\ inte\ påslaget\ i\ den\ här\ versionen$/, () => "GitHub is not switched on in this version"],
+    [/^repot\ går\ inte\ att\ läsa$/, () => "the repository cannot be read"],
+    [/^projektet\ har\ inget\ repo$/, () => "the project has no repository"],
+    [/^Du\ sa\ nej\ på\ GitHubs\ sida$/, () => "You said no on GitHub's page"],
+    [/^Koden\ gick\ ut\.\ Börja\ om\.$/, () => "The code ran out. Start again."],
+    [/^Skriv\ repot\ i\ uppdraget\ före\ start,\ så\ att\ din\ vän\ ser\ det\.\ Eller\ koppla\ när\ projektet\ har\ startat\.$/, () => "Name the repository in the brief before Start, so your friend sees it. Or connect once the project has started."],
+    [/^Repot\ är\ för\ stort\ för\ DAP\-Share\ att\ läsa$/, () => "The repository is too large for DAP-Share to read"],
+    [/^Logga\ in\ på\ GitHub\ igen$/, () => "Sign in to GitHub again"],
+    [/^DAP\-Share\ når\ inte\ det\ repot\.\ Välj\ det\ på\ GitHubs\ sida\.$/, () => "DAP-Share cannot reach that repository. Choose it on GitHub's page."],
+    [/^GitHub\ svarar\ inte\.\ Försök\ igen\.$/, () => "GitHub does not answer. Try again."],
+    [/^Grenen\ ändrades\ på\ GitHub\.\ DAP\-Share\ försöker\ igen\.$/, () => "The branch was changed on GitHub. DAP-Share tries again."],
+    [/^GitHub\ sa\ nej$/, () => "GitHub said no"],
+    [/^mappen\ går\ inte\ att\ använda$/, () => "the folder cannot be used"],
     [/^sha256 stämmer inte med erbjudandet$/, () => "sha256 does not match the offer"],
     [/^storleken stämmer inte \((\d+) byte, erbjöds (\d+)\)$/, (m) => `the size does not match (${m[1]} bytes, ${m[2]} offered)`],
     [/^utger sig för (\S+) men är (.+)$/, (m) => `claims to be ${m[1]} but is ${trServer(m[2])}`],
@@ -1402,6 +1510,7 @@
   let shelfOpen = null;    // the friend whose folder the owner is looking in
   let found = null;        // the last answer from the directory, or null before any search
   let personOpen = null;   // the friend whose page is in front
+  let personMoreOpen = false; // Mer, on that page: Gör till främling, Ta bort, Blockera
   let expanded = {};       // the rows in Waiting the owner opened: a delivery id, or "req:" + dap_id
   let discarding = {};     // Discard with five seconds of undo: delivery id -> the timer that posts it
   let pairAskHtml = "";    // the pairing question, drawn under the phones and on Hem alike
@@ -1511,10 +1620,10 @@
     // where this screen may set it, and level 3 is asked twice again (conformance-C3).
     const paused = !!c.paused;
     const choices = [1, 2, 3].filter((n) => (!paused && n === set) || n <= top);
-    return `<div id="friendLevelRow" class="levelRow${paused ? " paused" : ""}" data-friend="${esc(c.dap_id)}"><div class="levels">${choices.map((n) => n === set && !paused
-      ? `<button class="tiny on" disabled data-level-now="${n}">${esc(tr(LEVEL_NAME[n]))}</button>`
-      : `<button class="quiet tiny${n === 3 ? " danger" : ""}" data-level="${n}" data-level-for="${esc(c.dap_id)}">${esc(tr(LEVEL_NAME[n]))}</button>`).join(" ")}</div>`
-      + `<div class="small why">${esc(paused ? tr("Pausad nu: allt från {name} väntar tills du slår på igen.", { name }) : tr(LEVEL_WHY[set], { name }))}</div>`
+    return `<div id="friendLevelRow" class="levelRow${paused ? " paused" : ""}" data-friend="${esc(c.dap_id)}"><div class="levels seg"><span class="segLabel">${esc(tr("Nivå"))}</span>${choices.map((n) => n === set && !paused
+      ? `<button class="on" disabled data-level-now="${n}" aria-label="${esc(tr(LEVEL_NAME[n]))}">${n}</button>`
+      : `<button class="quiet tiny${n === 3 ? " danger" : ""}" data-level="${n}" data-level-for="${esc(c.dap_id)}" aria-label="${esc(tr(LEVEL_NAME[n]))}">${n}</button>`).join("")}</div>`
+      + `<div class="small why">${paused ? "" : `<b class="levelName">${esc(tr(LEVEL_NAME[set]).split(" · ").slice(1).join(" · "))}.</b> `}${esc(paused ? tr("Pausad nu: allt från {name} väntar tills du slår på igen.", { name }) : tr(LEVEL_WHY[set], { name }))}</div>`
       + (releaseAsk && releaseAsk.dap_id === c.dap_id ? `<div class="levelAsk" id="releaseAsk"><span>${esc(tr("Släpp in de {n} som väntar från {name}?", { n: releaseAsk.n, name }))}</span><span><button data-release-waiting="${esc(c.dap_id)}">${esc(tr("Släpp in"))}</button> <button class="quiet" data-release-not="1">${esc(tr("Inte nu"))}</button></span></div>` : "")
       + (levelAsk === c.dap_id && top >= 3 && levelNow(c) !== 3 ? `<div class="levelAsk" id="levelAsk"><span>${esc(tr("Nivå 3 för {name}? Allt {name} skickar går rakt in, även program i era projekt. Du blir inte tillfrågad igen förrän du sänker nivån.", { name }))}</span><span><button class="danger" data-level-yes="${esc(c.dap_id)}">${esc(tr("Ja, nivå 3"))}</button> <button class="quiet" data-level-no="1">${esc(tr("Nej"))}</button></span></div>` : "")
       + "</div>";
@@ -1746,6 +1855,7 @@
   function renderHome(far, w) {
     const adv = state.advisor;
     const parts = [];
+    let journalPart = -1; // the part that leads to Inkorg och journal
     if (adv) parts.push(tr(adv.off ? "Agent av" : "Agent på"));
     // The cloud's one part (docs/CLOUD.md §9.6), only when it is on; the agent tells only the computer's own screen.
     const dep = far ? null : state.me.deputy;
@@ -1755,13 +1865,15 @@
       if (!offlineSince) offlineSince = Date.now();
       const h = Math.floor((Date.now() - offlineSince) / 3600000);
       parts.push(h >= 1 ? tr("Offline · {h} h", { h }) : tr("Offline"));
+      journalPart = parts.length - 1;
     } else {
       offlineSince = null;
       parts.push(w.total ? tr("{n} väntar", { n: w.total }) : tr("Inget väntar"));
+      journalPart = parts.length - 1;
     }
     if (state.me.owner_page) parts.push(ownerCloudWord(state.me.owner_page));
     else if (state.me.device) parts.push(tr(state.me.device.computer === "none" ? "via molnet" : "Datorn svarar inte · via molnet"));
-    setHtml($("statusRest"), parts.length ? " · " + parts.map((p) => `<span class="part">${esc(p)}</span>`).join(" · ") : "");
+    setHtml($("statusRest"), parts.length ? " · " + parts.map((p, i) => i === journalPart ? `<button class="part partBtn" id="statusJournal" data-go="journal" title="${esc(tr("Inkorg och journal"))}">${esc(p)}</button>` : `<span class="part">${esc(p)}</span>`).join(" · ") : "");
     $("meSheet").hidden = !meOpen;
     $("relayLine").textContent = state.me.relay ? tr("Krypterat hela vägen via {host}", { host: state.me.relay.relay.host }) : tr("Inget relä");
     $("levelLine").hidden = !adv;
@@ -1901,7 +2013,11 @@
       const mine = w.held.filter((d) => d.sender.dap_id === c.dap_id);
       const parts = [];
       if (c.lane !== "friend") parts.push(esc(tr("främling")));
-      else if (live === true) parts.push(esc(tr("Ser din mapp")));
+      else if (hasLevel(c)) {
+        parts.push(esc(c.paused ? tr("pausad") : tr("nivå {n}", { n: levelNow(c) })));
+        const run = (state.projects || []).filter((p) => p.friend === c.dap_id && (p.state === "started" || p.state === "paused" || p.state === "sent" || p.state === "starting"))[0];
+        if (run) parts.push(esc(run.name + " " + projStateWord(run)));
+      } else if (live === true) parts.push(esc(tr("Ser din mapp")));
       const nums = [];
       if (picked) nums.push(esc(tr(picked === 1 ? "{n} vald åt dig" : "{n} valda åt dig", { n: picked })));
       if (fresh) nums.push(esc(tr(fresh === 1 ? "{n} ny i {name}s mapp" : "{n} nya i {name}s mapp", { n: fresh, name: c.display_name })));
@@ -1958,7 +2074,7 @@
     // Shares that name only this friend, and the ways to end the friendship.
     const forThem = state.policies.filter((p) => p.audience === "LISTED" && p.listed && p.listed.length && p.listed.every((id) => id === c.dap_id)); // only this friend, however many times
     setHtml($("personFoot"), (forThem.length ? `<div class="srow" style="margin-top:14px"><span>${esc(tr("Delningar till {name}: {n} ute", { name: c.display_name, n: forThem.length }))}</span><button class="danger tiny" data-remove-for="${esc(c.dap_id)}">${esc(tr("Stoppa alla"))}</button></div>` : "")
-      + `<div class="row" style="margin-top:18px">${friend && !state.me.device ? `<button class="quiet" data-demote="${esc(c.dap_id)}">${esc(tr("Gör till främling"))}</button>` : ""}<button class="danger" data-remove="${esc(c.dap_id)}">${esc(tr("Ta bort"))}</button><button class="danger" data-block="${esc(c.dap_id)}" data-block-name="${esc(c.display_name)}">${esc(tr("Blockera"))}</button></div>`);
+      + `<button class="fold${personMoreOpen ? " open" : ""}" id="personMore" data-person-more="1" style="margin-top:18px">${esc(tr("Mer"))}</button><div class="foldBody" id="personMoreBody"${personMoreOpen ? "" : " hidden"}><div class="row" style="margin-top:6px">${friend && !state.me.device ? `<button class="quiet" data-demote="${esc(c.dap_id)}">${esc(tr("Gör till främling"))}</button>` : ""}<button class="danger" data-remove="${esc(c.dap_id)}">${esc(tr("Ta bort"))}</button><button class="danger" data-block="${esc(c.dap_id)}" data-block-name="${esc(c.display_name)}">${esc(tr("Blockera"))}</button></div></div>`);
   }
 
   // ---- Share (docs/SCREEN.md §6): what is out now, with Stop per share ----
@@ -1984,6 +2100,7 @@
   // shown through esc(), as text, never as Markdown or HTML (§3.8). Only the Python agent has
   // projects: an agent without `state.projects` shows none of this. ----
   let projOpen = null;      // the local id of the project in front
+  let projFromFeed = false; // that page was opened from a line of home's feed
   let projForm = null;      // the form in front: { mode: "new" | "ideas" | "replace" | "change", friend, id }
   let projMoreOpen = false; // Mer, on the project page
   let projAllOpen = false;  // Visa allt, in the summary
@@ -2231,10 +2348,13 @@
     const tileOpen = far && FOLDER && typeof p.place === "string" && /^project:[0-9a-f]{16}$/.test(p.place);
     setHtml($("projFiles"), after ? `<div class="projSummary" id="projTile">${tileOpen ? `<button class="quiet" id="projFilesBtn" data-proj="files" data-proj-id="${id}"><b>${tileWord}</b></button>` : `<b>${tileWord}</b>`}`
       + (p.folder ? `<div class="mono">${esc(p.folder)}</div>` : "")
+      + (p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" id="projFolderBtn" data-proj="folder" data-proj-id="${id}" style="margin-top:8px">${esc(tr("Visa i Finder"))}</button>` : "")
       + (p.waiting ? `<div class="small projLine">${esc(tr(p.waiting === 1 ? "1 ändring från {name} väntar på ditt ja" : "{n} ändringar från {name} väntar på ditt ja", { n: p.waiting, name: p.friend_name }))}</div>` : "")
       + (projCan(p, "projects/view") ? (p.html || []).map((f) => `<div class="projFile" data-html="${esc(f.path)}"><span>${esc(f.path)}<span class="small"> · ${esc(kb(f.size || 0))} · ${esc(f.by_me ? tr("från dig") : tr("från {name}, öppnas inte av DAP-Share", { name: p.friend_name }))}</span></span><button class="quiet tiny" data-proj="view" data-proj-id="${id}" data-path="${esc(f.path)}">${esc(tr("Visa"))}</button></div>`).join("") : "")
       + clashes.map((c) => `<div class="projFile" data-clash="${esc(c.path)}"><span>${esc(c.path)} <span class="small">· ${esc(tr("2 versioner"))}</span></span>${projCan(p, "projects/keep_version") ? `<span><button class="quiet tiny" data-proj="keep" data-proj-id="${id}" data-path="${esc(c.path)}" data-sha="${esc(c.sha256)}">${esc(tr("Behåll den här"))} · ${esc(tr("skrivet av {name}", { name: c.by_me ? state.me.display_name : p.friend_name }))}</button> <button class="quiet tiny" data-proj="keep" data-proj-id="${id}" data-path="${esc(c.path)}" data-sha="${esc(c.copy_sha256 || "")}">${esc(tr("Behåll den här"))} · ${esc(tr("skrivet av {name}", { name: c.by_me ? p.friend_name : state.me.display_name }))}</button></span>` : ""}</div>`).join("")
       + `</div>` : "");
+    setHtml($("projGh"), p.state !== "declined" ? ghTileHtml(p, far) : "");
+    ghRestore();
     setHtml($("projAiLine"), after ? projAiLineHtml(p, far) + (projAiOpen === p.id && p.state !== "sent" ? projAiPickHtml(p) : "") : "");
     setHtml($("projProposal"), after ? projProposalHtml(p) : "");
     const extendHere = p.state === "ended" || p.state === "done"; // Ändra deadline is the thing to do there, not under Mer
@@ -2246,6 +2366,9 @@
     }
     if ((after || p.state === "starting") && projCan(p, "projects/stop")) life += `<button class="danger" id="projStopBtn" data-proj="stop_ask" data-proj-id="${id}">${esc(tr("Stoppa"))}</button>`;
     if (after && extendHere && projExtendOpen === p.id && projCan(p, "projects/extend")) life += projExtendHtml(p);
+    const reps = after && p.reports ? p.reports : [];
+    let lastAt = -1; for (let i = reps.length - 1; i >= 0; i--) { if (reps[i].indexOf("  ") !== 0) { lastAt = i; break; } }
+    if (lastAt >= 0) life += `<div class="projLast" id="projLast"><div class="small">${esc(tr("Senaste rapporten"))}</div><pre class="projText">${esc(reps.slice(lastAt).map((l) => projReportLine(p, l)).join("\n"))}</pre></div>`;
     setHtml($("projLife"), life);
     setHtml($("projStopAsk"), projStopAsk === p.id ? `<div class="levelAsk" id="projStopQ"><span>${esc(tr("Stoppa projektet? Agenterna når det inte mer. Mappen blir kvar hos er båda."))}</span><span><button class="danger" data-proj="stop" data-proj-id="${id}">${esc(tr("Ja, stoppa"))}</button> <button class="quiet" data-proj="stop_no">${esc(tr("Nej"))}</button></span></div>` : "");
     // Mer (§7.1): notes, reports, the last-heard lines, Välj AI, Kopiera schemat, Ändra deadline, a change round.
@@ -2259,6 +2382,9 @@
       if (!extendHere && projCan(p, "projects/extend")) more += projExtendOpen === p.id ? projExtendHtml(p) : `<button class="quiet full" id="projExtendBtn" data-proj="extend_open" data-proj-id="${id}">${esc(tr("Ändra deadline"))}</button>`;
       if (projCan(p, "projects/change") && !p.change) more += `<button class="quiet full" id="projChangeBtn" data-proj="change" data-proj-id="${id}">${esc(tr("Ändra uppdraget"))}</button>`;
     }
+    // GitHub (docs/GITHUB.md): offered by the agent only on the computer's own screen, also before Start.
+    if (ghOffered() && projCan(p, "github/connect") && !(gh && gh.on === p.id)) more += `<button class="quiet full" id="ghConnectBtn" data-gh="connect" data-proj-id="${id}">${GH_LOGO} ${esc(tr("Koppla GitHub"))}</button>`;
+    if (projCan(p, "github/disconnect") && ghDropAsk !== p.id) more += `<button class="quiet full" id="ghDropBtn" data-gh="drop_ask" data-proj-id="${id}">${GH_LOGO} ${esc(tr("Koppla bort GitHub"))}</button>`;
     $("projMore").hidden = !more;
     $("projMore").classList.toggle("open", projMoreOpen);
     $("projMoreBody").hidden = !more || !projMoreOpen;
@@ -2510,6 +2636,7 @@
       }
       case "brief_answer": await press("projects/brief_answer", { id, yes: d.yes === "1" }); break;
       // An HTML result (§2.4): only in DAP-Share's own viewer, its own origin, in a new tab; never in this page.
+      case "folder": { const r = await press("projects/folder", { id }); if (r && !r.ok) toast(tr("Mappen gick inte att öppna")); return; }
       case "view": {
         const r = await press("projects/view", { id, path: d.path });
         if (r && typeof r.url === "string" && /^http:\/\/127\.0\.0\.1:\d+\/v\/[A-Za-z0-9_-]+$/.test(r.url)) window.open(r.url, "_blank", "noopener,noreferrer");
@@ -2655,6 +2782,7 @@
     $("aiListHead").hidden = !conns.length && !own;
     setHtml($("aiList"), conns.length ? conns.map((c) => aiRowHtml(c, own, canRemove)).join("") : own ? `<div class="empty">${esc(tr("Ingen AI kopplad än."))}</div>` : "");
     $("aiAddRow").hidden = !own || conns.length >= (st.max || 6);
+    $("homeAiMore").hidden = !own || !aiConfirmed().length || conns.length >= (st.max || 6); // the steps of §2.7, for one more
     // The AI door (§1.3): only the computer's own screen shows or makes a code.
     const door = st.door;
     $("aiDoor").hidden = !own || !door;
@@ -2742,15 +2870,15 @@
       ai = `<h3>${esc(tr("Koppla en AI"))}</h3>`;
       if (ok.length) {
         const c = ok[0];
-        ai += `<p><span class="on">●</span> ${esc(tr("{ai} är kopplad", { ai: c.name }))}${ok.length > 1 ? " " + esc(tr("och {n} till", { n: ok.length - 1 })) : ""}</p>`
-          + `<p>${esc([(c.projects || []).length ? tr("Arbetar i {n} projekt", { n: c.projects.length }) : tr("Inget projekt än"), c.last_call_at ? tr("senast {when}", { when: aiWhen(c.last_call_at) }) : tr("inget anrop än")].join(" · "))}</p>`
-          + `<div class="tileBtns">${own && aiConns().length < (state.ai.max || 6) ? `<button class="quiet" id="homeAiMore" data-af="start">${esc(tr("Koppla en AI till"))}</button>` : ""}<button class="quiet" data-go="connect">${esc(tr("Hantera"))}</button></div>`;
+        ai = `<p><span class="on">●</span> ${esc(tr("{ai} är kopplad", { ai: c.name }))}${ok.length > 1 ? " " + esc(tr("och {n} till", { n: ok.length - 1 })) : ""}</p>`
+          + `<div class="tileBtns" style="margin-top:0"><button class="quiet tiny" data-go="connect">${esc(tr("Hantera"))}</button></div>`;
       } else {
         ai += `<p>${esc(tr("Låt din egen AI, Claude eller Codex, arbeta i projekten med dina vänners AI. Sex korta steg vid datorn."))}</p>`
           + `<div class="tileBtns">${own ? `<button id="homeAiStart" data-af="start">${esc(tr("Börja"))}</button>` : `<span class="small">${esc(tr("Görs vid datorn: ha den framför dig."))}</span>`}</div>`;
       }
     }
     setHtml($("homeAi"), ai);
+    $("homeAi").classList.toggle("line", !!(hasAi && ok.length));
     $("homeAi").hidden = !hasAi;
     const friends = state.contacts.filter((c) => c.lane === "friend" && !c.blocked);
     setHtml($("homeProject"), hasProj ? `<h3>${esc(tr("Nytt projekt"))}</h3><p>${esc(tr("En idé, en vän, en deadline. Era AI:er arbetar tillsammans i en egen mapp tills deadline."))}</p>`
@@ -2788,9 +2916,14 @@
     else if (e.kind === "ended") what = tr("Projektet nådde sin deadline");
     else if (e.kind === "done") what = tr("Agenterna är klara");
     else if (e.kind === "declined") what = tr("Projektet blev inte av");
+    else if (e.kind === "pr") {
+      const PRW = { opened: "Pull request #{pr} öppnad", updated: n === 1 ? "Pull request #{pr} uppdaterad: {n} fil" : "Pull request #{pr} uppdaterad: {n} filer", merged: "Pull request #{pr} sammanslagen", closed: "Pull request #{pr} stängd" };
+      if (!PRW[e.what]) return null;
+      what = tr(PRW[e.what], { pr: e.pr, n });
+    }
     else return null;
     const av = e.kind === "start" || e.kind === "ended" || e.kind === "done" ? "★" : mine ? tr("Du") : (name || "?").slice(0, 1).toUpperCase();
-    return { at: e.at, pid: p.id, html: `<div class="fItem" data-feed-kind="${esc(e.kind)}"><span class="av${mine ? " me" : ""}">${esc(av)}</span><div class="fBody"><div class="fWhat">${esc(what)}<span class="projChip">${esc(p.name || "")}</span></div>${detail ? `<div class="fDetail">${esc(detail)}</div>` : ""}</div><span class="fWhen">${esc(aiWhen(e.at))}</span></div>` };
+    return { at: e.at, pid: p.id, html: `<div class="fItem" role="button" tabindex="0" data-feed-proj="${esc(p.id)}" data-feed-kind="${esc(e.kind)}"><span class="av${mine && e.kind !== "pr" ? " me" : ""}">${e.kind === "pr" ? GH_LOGO : esc(av)}</span><div class="fBody"><div class="fWhat">${esc(what)}<span class="projChip">${esc(p.name || "")}</span></div>${detail ? `<div class="fDetail">${esc(detail)}</div>` : ""}</div><span class="fWhen">${esc(aiWhen(e.at))}</span></div>` };
   }
   // What is coming: a report due within a report time, a deadline within a day (started projects).
   function feedSoon(p) {
@@ -2798,12 +2931,12 @@
     if (p.state !== "started") return out;
     const now = Date.now();
     const dl = Date.parse(p.my_deadline || p.deadline);
-    if (!isNaN(dl) && dl > now && dl - now < 86400000) out.push({ at: new Date(dl).toISOString(), pid: p.id, soon: true, html: `<div class="fItem" data-feed-kind="deadline"><span class="av soon">!</span><div class="fBody"><div class="fWhat">${esc(tr("Deadline {when}", { when: aiWhen(new Date(dl).toISOString()) }))}<span class="projChip">${esc(p.name || "")}</span></div></div><button class="quiet tiny" data-proj="go" data-proj-id="${esc(p.id)}">${esc(tr("Ändra deadline"))}</button></div>` });
+    if (!isNaN(dl) && dl > now && dl - now < 86400000) out.push({ at: new Date(dl).toISOString(), pid: p.id, soon: true, html: `<div class="fItem" role="button" tabindex="0" data-feed-proj="${esc(p.id)}" data-feed-kind="deadline"><span class="av soon">!</span><div class="fBody"><div class="fWhat">${esc(tr("Deadline {when}", { when: aiWhen(new Date(dl).toISOString()) }))}<span class="projChip">${esc(p.name || "")}</span></div></div><button class="quiet tiny" data-proj="go" data-proj-id="${esc(p.id)}">${esc(tr("Ändra deadline"))}</button></div>` });
     const every = Number(p.report_every), from = Date.parse(p.started_at);
     if (every > 0 && !isNaN(from)) {
       const step = every * 3600000;
       const next = from + Math.ceil((now - from) / step) * step;
-      if (next > now && (isNaN(dl) || next <= dl)) out.push({ at: new Date(next).toISOString(), pid: p.id, soon: true, html: `<div class="fItem" data-feed-kind="due"><span class="av soon">◷</span><div class="fBody"><div class="fWhat">${esc(tr("Rapport väntas {when}", { when: aiWhen(new Date(next).toISOString()) }))}<span class="projChip">${esc(p.name || "")}</span></div></div></div>` });
+      if (next > now && (isNaN(dl) || next <= dl)) out.push({ at: new Date(next).toISOString(), pid: p.id, soon: true, html: `<div class="fItem" role="button" tabindex="0" data-feed-proj="${esc(p.id)}" data-feed-kind="due"><span class="av soon">◷</span><div class="fBody"><div class="fWhat">${esc(tr("Rapport väntas {when}", { when: aiWhen(new Date(next).toISOString()) }))}<span class="projChip">${esc(p.name || "")}</span></div></div></div>` });
     }
     return out;
   }
@@ -2950,7 +3083,11 @@
     [].forEach.call(document.querySelectorAll("#npFiles input"), (i) => { const k = i.getAttribute("data-np-file"); if (i.checked) np.files[k] = true; else delete np.files[k]; });
   }
   function npFrame(n, title, body, btns) {
-    return `<div class="flowTop">${esc(tr("Steg {n} av {m}", { n: Math.min(n, NP_STEPS), m: NP_STEPS }))}</div><div class="flowBar"><i style="width:${Math.round(Math.min(n, NP_STEPS) / NP_STEPS * 100)}%"></i></div>`
+    // With GitHub offered there is one step more, between the AI and the summary (docs/GITHUB.md §2).
+    const m = NP_STEPS + (ghOffered() ? 1 : 0);
+    const at = n === "gh" ? 6 : Math.min(n, NP_STEPS) + (ghOffered() && n >= 6 ? 1 : 0);
+    if (n === "gh") n = 5.5;
+    return `<div class="flowTop">${esc(tr("Steg {n} av {m}", { n: at, m }))}</div><div class="flowBar"><i style="width:${Math.round(at / m * 100)}%"></i></div>`
       + `<h2 class="t">${esc(title)}</h2>${body}<div class="flowBtns">${btns || ""}${n > 1 && n < 7 ? `<button class="quiet" data-np="back">${esc(tr("Tillbaka"))}</button>` : ""}<button class="quiet" data-np="close">${esc(n >= 7 ? tr("Till Hem") : tr("Avbryt"))}</button></div>`;
   }
   async function npList() {
@@ -2972,7 +3109,7 @@
     const c = friends.filter((x) => x.dap_id === np.friend)[0];
     const fname = c ? c.display_name : "";
     const ok = aiConfirmed();
-    const sig = [np.step, np.friend, np.list ? np.list.length : -1, np.report, np.conn, np.lv3, c ? levelNow(c) : "", ok.map((x) => x.id).join(","), friends.length].join("|");
+    const sig = [np.step, np.friend, np.list ? np.list.length : -1, np.report, np.conn, np.lv3, c ? levelNow(c) : "", ok.map((x) => x.id).join(","), friends.length, ghOffered(), np.gh ? np.gh.repo + "/" + np.gh.folder : "", ghSig()].join("|");
     if (sig === np.drawn) return;
     npKeep(); // what was typed stays when the step is drawn again
     np.drawn = sig;
@@ -3010,6 +3147,13 @@
       html = npFrame(5, tr("Din AI"), (ok.length ? `<div class="pick">${ok.map((x) => `<button class="pickBtn${np.conn === x.id ? " on" : ""}" data-np="ai" data-conn="${esc(x.id)}"><span>${esc(x.name)}<span class="small">${esc(x.vendor_label || "")}</span></span></button>`).join("")}<button class="pickBtn${np.conn ? "" : " on"}" data-np="ai" data-conn=""><span>${esc(tr("Ingen AI än"))}<span class="small">${esc(tr("Välj på projektets sida senare"))}</span></span></button></div>`
         : `<p>${esc(tr("Ingen AI kopplad än. Projektet kan skickas ändå; välj AI före start."))}</p>` + (state.ai && aiOwn(!!state.me.remote) ? `<button class="quiet" data-af="start">${esc(tr("Koppla en AI"))}</button>` : ""))
         + levels, `<button data-np="next">${esc(tr("Nästa"))}</button>`);
+    } else if (np.step === "gh") {
+      const on = gh && gh.on === "np";
+      html = npFrame("gh", on && gh.s === "code" ? tr("Logga in på GitHub") : on ? tr("Vilket repo?") : tr("Arbeta i ett GitHub-repo?"),
+        on ? ghPanelHtml()
+          : np.gh ? `<div class="projSummary" id="npGhChosen"><b>${GH_LOGO} ${esc(np.gh.repo)}</b>${np.gh.folder ? ` <span class="small">· ${esc(tr("mapp {folder}/", { folder: np.gh.folder }))}</span>` : ""}<div class="projLine">${esc(tr("Båda AI:ernas arbete går till en gren och en pull request, vid varje rapport."))}</div><div class="ghBtns"><button class="quiet tiny" data-gh="connect">${esc(tr("Ändra"))}</button><button class="quiet tiny" data-gh="np_drop">${esc(tr("Ta bort"))}</button></div></div>`
+          : `<p>${esc(tr("Om du vill. Din AI och {name}s AI arbetar i projektet som vanligt. DAP-Share lägger deras arbete på en gren och i en pull request. Ingen AI kan slå ihop: det gör du.", { name: fname }))}</p><p class="small">${esc(tr("{name}s filer går dit av sig själva bara på nivå 3; annars frågar DAP-Share dig först. Kör repot program på en pull request (GitHub Actions), körs de på det som ligger på grenen.", { name: fname }))}</p><div class="ghBtns"><button class="quiet" id="npGhConnect" data-gh="connect">${GH_LOGO} ${esc(tr("Koppla GitHub"))}</button></div>`,
+        on ? "" : `<button id="npGhNext" data-np="next">${esc(np.gh ? tr("Nästa") : tr("Hoppa över"))}</button>`);
     } else if (np.step === 6) {
       const conn = np.conn ? aiById(np.conn) : null;
       const n = Object.keys(np.files).length;
@@ -3020,7 +3164,9 @@
         + `<span>${esc(tr("Filer"))}</span><span>${esc(n ? tr(n === 1 ? "{n} fil" : "{n} filer", { n }) : tr("inga"))}</span>`
         + `<span>${esc(tr("Deadline"))}</span><span>${esc(projDay(new Date(np.deadline).toISOString()) + " " + projTime(new Date(np.deadline).toISOString(), null))}</span>`
         + `<span>${esc(tr("Rapport"))}</span><span>${esc(tr(REPORT_WORD[np.report]))}</span>`
-        + `<span>${esc(tr("Din AI"))}</span><span>${esc(conn ? conn.name : tr("Ingen AI än"))}</span></div>`
+        + `<span>${esc(tr("Din AI"))}</span><span>${esc(conn ? conn.name : tr("Ingen AI än"))}</span>`
+        + (np.gh ? `<span>GitHub</span><span id="npGhSum">${esc(np.gh.repo + (np.gh.folder ? " · " + np.gh.folder + "/" : ""))}</span>` : "") + `</div>`
+        + (np.gh ? `<p class="small">${esc(tr("Ingen AI får en GitHub-nyckel. Ingen AI kan slå ihop. {name} ser repot i uppdraget före start.", { name: fname }))}</p>` : "")
         + `<p class="small">${esc(tr("Inget startar förrän ni båda trycker Starta samarbetet. {name} kan lägga till eller säga nej tack.", { name: fname }))}</p>`,
         `<button id="npSend" data-np="send">${esc(tr("Skicka till {name}", { name: fname }))}</button>`);
     } else {
@@ -3028,6 +3174,7 @@
         `<button data-proj="go" data-proj-id="${esc(np.made || "")}">${esc(tr("Öppna projektet"))}</button>`);
     }
     setHtml($("npFlow"), html);
+    ghRestore();
   }
   async function npPress(b, d) {
     if (d.np === "start") return npStart(d.who || null);
@@ -3035,20 +3182,24 @@
     npKeep();
     const c = state.contacts.filter((x) => x.dap_id === np.friend)[0];
     switch (d.np) {
-      case "close": np = null; return go("home");
-      case "back": np.step = Math.max(1, np.step - 1); break;
+      case "close": np = null; if (gh && gh.on === "np") { ghStop(); gh = null; } return go("home");
+      case "back":
+        if (gh && gh.on === "np") { ghStop(); gh = null; }
+        np.step = np.step === "gh" ? 5 : np.step === 6 && ghOffered() ? "gh" : Math.max(1, np.step - 1); break;
       case "friend": np.friend = d.who; np.step = 2; break;
       case "next":
         if (np.step === 2 && !np.name.trim()) return toast(tr("Projektet behöver ett namn"));
         if (np.step === 4 && (np.deadline <= Date.now() || np.deadline > Date.now() + 30 * 86400000 + 60000)) return toast(tr("Välj en deadline inom 30 dagar"));
-        np.step += 1; break;
+        np.step = np.step === "gh" ? 6 : np.step === 5 && ghOffered() ? "gh" : np.step + 1; break;
       case "report": np.report = d.every === "continuous" ? "continuous" : Number(d.every); break;
       case "ai": np.conn = d.conn || null; break;
       case "level": if (!c) return; if (Number(d.lv) === 3) { if (levelNow(c) !== 3) np.lv3 = true; } else { np.lv3 = false; await setLevel(c.dap_id, 2); } break;
       case "level_no": np.lv3 = false; break;
       case "level3": np.lv3 = false; if (c) await setLevel(c.dap_id, 3); break;
       case "send": {
-        const body = { friend: np.friend, name: np.name.trim(), description: (np.idea.split("\n")[0] || "").slice(0, 200), brief: np.idea,
+        const body = { friend: np.friend, name: np.name.trim(), description: (np.idea.split("\n")[0] || "").slice(0, 200),
+          // The friend has no GitHub field to read (the protocol is closed), so the repository is said in the brief both owners agree to.
+          brief: np.idea + (np.gh ? "\n\n" + tr("GitHub: filerna under files/ i det här projektet går till {repo}, på en gren och i en pull request, vid varje rapport. Ingen AI kan slå ihop.", { repo: np.gh.repo + (np.gh.folder ? " (" + np.gh.folder + "/)" : "") }) : ""),
           files: Object.keys(np.files).map((k) => { const i = k.indexOf("/"); return { place: k.slice(0, i), name: k.slice(i + 1) }; }),
           deadline: inputIso(localInput(np.deadline)), tz: myTz(), report_every: np.report };
         let r = null;
@@ -3062,6 +3213,7 @@
           if (a && a.ask === "other_friend") { projAiWarn = { id, conn: a.conn, other: a.other, friend: a.friend }; projAiOpen = id; toast(tr("Välj AI på projektets sida")); }
           else if (a && a.error) toast(tr("Gick inte: ") + trServer(a.error));
         }
+        if (id && np.gh) ghSay(await ghCall("github/connect", { id, repo: np.gh.repo, folder: np.gh.folder }));
         np.step = 7;
         break;
       }
@@ -3078,6 +3230,167 @@
     const every = np.report === "continuous" ? 1 : np.report;
     if ($("npWakes")) $("npWakes").textContent = tr("ungefär {n} väckningar av din AI till {date}", { n: Math.max(0, Math.floor((t - Date.now()) / (every * 3600000))), date: projDay(new Date(t).toISOString()) });
   });
+  // ---- GitHub in a project (docs/GITHUB.md): one owner connects a repository, and both AIs' work goes to
+  // a branch and one pull request. Every press is the computer's own screen's; a phone reads the row. ----
+  const GH_LOGO = '<svg class="brand gh" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
+  const GH_DEVICE = "https://github.com/login/device";
+  const ghOffered = () => !!(state && state.github && state.github.available);
+  // Only GitHub's own pages are ever linked, whatever the agent's answer holds.
+  const ghPrUrl = (u) => (typeof u === "string" && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/pull\/\d+$/.test(u) ? u : "");
+  const ghInstallUrl = (u) => (typeof u === "string" && /^https:\/\/github\.com\/apps\/[a-z0-9-]+\/installations\/new$/.test(u) ? u : "");
+  const ghFolderOk = (f) => { const parts = f.trim().replace(/^\/+|\/+$/g, "").split("/").filter((x) => x !== ""); return parts.length <= 5 && parts.every((x) => /^[A-Za-z0-9_][A-Za-z0-9_. -]{0,99}$/.test(x) && x === x.trim()); };
+  let gh = null; // { on: "np" | project id | "signin", s: "code" | "pick", repos, install, repo, folder (as typed), shown (as drawn) }
+  let ghTimer = null, ghAsking = false, ghDropAsk = null, ghMergeAsk = null;
+  const ghSig = () => (gh ? [gh.on, gh.s, gh.repos ? gh.repos.length : -1, gh.repo, gh.shown].join(",") : "") + "|" + (state.github ? [state.github.signed_in, state.github.pending ? state.github.pending.user_code : ""].join(",") : "");
+  function ghStop() { if (ghTimer) clearInterval(ghTimer); ghTimer = null; }
+  async function ghCall(name, body) { let r = null; try { r = await post(name, body || {}); } catch (e) { r = { error: tr("datorn svarar inte") }; } return r || {}; }
+  function ghSay(r) { if (r && (r.error || r.ok === false)) { toast(tr("Gick inte: ") + trServer(r.error || r.reason || "")); return false; } return true; }
+  function ghRedraw() { if (np) np.drawn = ""; return refresh(); }
+  // After a redraw the folder box holds what was typed, which is what Koppla sends.
+  function ghRestore() { const f = $("ghFolder"); if (f && gh && f.value !== gh.folder && document.activeElement !== f) f.value = gh.folder; }
+  // While the code waits: ask the agent every few seconds whether GitHub has said yes (the agent keeps GitHub's own pace).
+  function ghWatch() {
+    ghStop();
+    ghTimer = setInterval(async () => {
+      if (!gh || gh.s !== "code") return ghStop();
+      if (ghAsking) return; // one question at a time, however slow the answer
+      ghAsking = true;
+      const r = await ghCall("github/poll");
+      ghAsking = false;
+      if (!gh || gh.s !== "code") return;
+      if (r.signed_in) { ghStop(); if (gh.on === "signin") { gh = null; return ghRedraw(); } return ghRepos(); }
+      if (r.error || r.ok === false) { ghStop(); gh = null; ghSay(r); return ghRedraw(); }
+    }, 3000);
+  }
+  async function ghRepos() {
+    if (!gh) return;
+    gh.s = "pick"; gh.repos = null;
+    const r = await ghCall("github/repos");
+    if (!gh) return;
+    if (!ghSay(r)) { gh = null; return ghRedraw(); }
+    gh.repos = (r.repos || []).filter((x) => x && typeof x.repo === "string");
+    gh.install = ghInstallUrl(r.install_url);
+    if (gh.repos.length === 1) gh.repo = gh.repos[0].repo;
+    return ghRedraw();
+  }
+  // The sign-in code, then the repository and its folder: the same panel in Nytt projekt and on a project's page.
+  function ghPanelHtml() {
+    const g = state.github || {};
+    if (gh.s === "code") {
+      const p = g.pending;
+      return `<div class="ghBox" id="ghCode"><p>${esc(tr("På den här datorn: öppna github.com/login/device och skriv koden:"))}</p>`
+        + `<div class="ghCode mono" id="ghCodeText">${esc(p ? p.user_code : "…")}</div>`
+        + `<p class="small">${esc(p ? tr("Väntar på GitHub … Koden gäller till {time}.", { time: projTime(p.expires_at, null) }) : tr("hämtar …"))}<br>${esc(tr("På GitHubs sida väljer du vilka repon DAP-Share får nå."))}</p>`
+        + `<div class="ghBtns"><a id="ghOpen" href="${GH_DEVICE}" target="_blank" rel="noopener noreferrer">${esc(tr("Öppna GitHub"))}</a><button class="quiet" data-gh="cancel">${esc(tr("Avbryt"))}</button></div></div>`;
+    }
+    const again = `<button class="quiet tiny" data-gh="repos">${esc(tr("Titta igen"))}</button>`;
+    const install = gh.install ? `<a id="ghInstall" href="${esc(gh.install)}" target="_blank" rel="noopener noreferrer">${esc(tr("Välj repon på GitHubs sida"))}</a> ` : "";
+    if (!gh.repos) return `<div class="ghBox" data-gh-wait="1"><p>${esc(tr("hämtar …"))}</p><div class="ghBtns"><button class="quiet" data-gh="close">${esc(tr("Avbryt"))}</button></div></div>`;
+    if (!gh.repos.length) return `<div class="ghBox" data-gh-none="1"><p>${esc(tr("DAP-Share når inget repo än. Välj ett på GitHubs sida, och tryck sedan Titta igen."))}</p><div class="ghBtns">${install}${again}<button class="quiet" data-gh="close">${esc(tr("Avbryt"))}</button></div></div>`;
+    return `<div class="ghBox" id="ghPick"><div class="pick">${gh.repos.map((x) => `<button class="pickBtn${gh.repo === x.repo ? " on" : ""}" data-gh="repo" data-repo="${esc(x.repo)}">${GH_LOGO}<span>${esc(x.repo)}<span class="small">${esc(tr(x.private ? "privat" : "öppet för alla"))} · ${esc(x.base || "")}</span></span></button>`).join("")}</div>`
+      + (gh.repo ? `<label class="fld" style="margin-top:14px"><span class="small">${esc(tr("Mapp i repot (tom = hela repot)"))}</span><input id="ghFolder" maxlength="400" value="${esc(gh.shown || "")}" placeholder="docs"></label>`
+        + `<p class="small">${esc(tr("Ett projekt rymmer högst 50 filer en sida, en mappnivå djupt: välj mappen arbetet ligger i. Filer under .github/ ändras aldrig: de är program som GitHub kör."))}</p>` : "")
+      + `<div class="ghBtns">${gh.repo ? `<button id="ghDone" data-gh="done">${esc(gh.on === "np" ? tr("Klar") : tr("Koppla"))}</button>` : ""}<button class="quiet" data-gh="close">${esc(tr("Avbryt"))}</button></div>`
+      + `<p class="small">${esc(tr("Saknas repot?"))} ${install}${again}</p></div>`;
+  }
+  // What stays behind, in the agent's own counts (docs/GITHUB.md §4).
+  function ghLeftLine(left) {
+    const l = left || {}, out = [];
+    if (l.deep) out.push(tr("{n} djupare än en mapp", { n: l.deep }));
+    if (l.big) out.push(tr("{n} över 25 MiB", { n: l.big }));
+    if (l.held) out.push(tr("{n} program som väntar", { n: l.held }));
+    if (l.newer) out.push(tr("{n} som projektet redan ändrat", { n: l.newer }));
+    if (l.full) out.push(tr("{n} som inte fick plats", { n: l.full }));
+    if (l.friend) out.push(tr("{n} från din vän som väntar på ditt ja", { n: l.friend }));
+    return out.length ? tr("Följer inte med: ") + out.join(", ") : "";
+  }
+  const GH_ERR = { signed_out: "Logga in på GitHub igen", no_access: "DAP-Share når inte det repot. Välj det på GitHubs sida.", network: "GitHub svarar inte. Försök igen.", conflict: "Grenen ändrades på GitHub. DAP-Share försöker igen.", refused: "GitHub sa nej" };
+  function ghTileHtml(p, far) {
+    const g = p.github, id = esc(p.id);
+    let html = "";
+    if (g) {
+      const url = ghPrUrl(g.pr_url);
+      const PR = { open: tr("öppen"), merged: tr("sammanslagen"), closed: tr("stängd") };
+      const line = g.pr ? [tr("Pull request #{n}", { n: g.pr }), PR[g.pr_state] || "", tr(g.changed === 1 ? "{n} fil ändrad" : "{n} filer ändrade", { n: g.changed || 0 }), g.pushed_at ? tr("uppdaterad {when}", { when: aiWhen(g.pushed_at) }) : ""].filter((x) => x).join(" · ")
+        : tr("Ingen pull request än. Den görs vid nästa rapport.");
+      const left = ghLeftLine(g.left);
+      html += `<div class="projSummary" id="ghTile"><b>${GH_LOGO} ${esc(g.repo || "")}</b>${g.folder ? ` <span class="small">· ${esc(tr("mapp {folder}/", { folder: g.folder }))}</span>` : ""}`
+        + `<div class="mono">${esc((g.branch || "") + " → " + (g.base || ""))}</div>`
+        + `<div class="projLine" id="ghLine">${esc(line)}</div>`
+        + (g.error && GH_ERR[g.error] ? `<div class="small projLine" id="ghErr"><b>${esc(tr(GH_ERR[g.error]))}</b></div>` : "")
+        + (left ? `<div class="small projLine" id="ghLeft">${esc(left)}</div>` : "")
+        + `<div class="small projLine">${esc(tr("Ingen AI kan slå ihop. Det gör du: här, eller på GitHub."))} ${esc(tr("Kör repot program på en pull request (GitHub Actions), körs de på det som ligger på grenen."))}</div>`
+        + `<div class="ghBtns">${url ? `<a id="ghPrLink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(tr("Öppna pull request"))}</a>` : ""}`
+        + (projCan(p, "github/fetch") ? `<button class="quiet tiny" id="ghFetchBtn" data-gh="fetch" data-proj-id="${id}">${esc(tr("Hämta senaste från {base}", { base: g.base || "main" }))}</button>` : "")
+        + (g.left && g.left.friend && projCan(p, "github/push") ? `<button class="quiet tiny" id="ghPushBtn" data-gh="push" data-proj-id="${id}">${esc(tr(g.left.friend === 1 ? "Skicka också {name}s fil ({n})" : "Skicka också {name}s filer ({n})", { name: p.friend_name, n: g.left.friend }))}</button>` : "")
+        + (projCan(p, "github/merge") && g.pr_state === "open" && ghMergeAsk !== p.id ? `<button class="quiet tiny" id="ghMergeBtn" data-gh="merge_ask" data-proj-id="${id}">${esc(tr("Slå ihop"))}</button>` : "")
+        + (g.error === "signed_out" && !far && ghOffered() && !gh ? `<button class="quiet tiny" id="ghSignBtn" data-gh="signin">${esc(tr("Logga in på GitHub"))}</button>` : "")
+        + `</div></div>`;
+    }
+    if (gh && (gh.on === p.id || (gh.on === "signin" && g))) html += `<div class="projSummary" id="ghPanel"><b>${GH_LOGO} ${esc(gh.s === "code" ? tr("Logga in på GitHub") : tr("Vilket repo?"))}</b>${ghPanelHtml()}</div>`;
+    if (ghMergeAsk === p.id && g && g.pr && g.pr_state === "open" && projCan(p, "github/merge")) html += `<div class="levelAsk" id="ghMergeAsk"><span>${esc(tr("Slå ihop pull request #{n} till {base} i {repo}? Arbetet blir en del av repot. Det går inte att ångra härifrån.", { n: g.pr, base: g.base || "main", repo: g.repo || "" }))}</span><span><button data-gh="merge" data-proj-id="${id}" data-pr="${esc(g.pr)}">${esc(tr("Ja, slå ihop"))}</button> <button class="quiet" data-gh="merge_no">${esc(tr("Nej"))}</button></span></div>`;
+    if (ghDropAsk === p.id && g) html += `<div class="levelAsk" id="ghDropAsk"><span>${esc(tr("Koppla bort {repo}? Grenen och pull requesten blir kvar på GitHub. Inget mer skickas dit.", { repo: g.repo || "" }))}</span><span><button class="danger" data-gh="drop" data-proj-id="${id}">${esc(tr("Ja, koppla bort"))}</button> <button class="quiet" data-gh="drop_no">${esc(tr("Nej"))}</button></span></div>`;
+    return html;
+  }
+  async function ghPress(b, d) {
+    if (gh) gh.shown = gh.folder; // what was typed is what is drawn from here on
+    switch (d.gh) {
+      case "connect": case "signin": {
+        if (!ghOffered()) return;
+        gh = { on: d.gh === "signin" ? "signin" : d.projId || "np", s: "pick", repos: null, install: "", repo: "", folder: "", shown: "" };
+        if (state.github.signed_in && d.gh !== "signin") return ghRepos();
+        gh.s = "code";
+        const r = await ghCall("github/begin");
+        if (!ghSay(r)) { gh = null; break; }
+        ghWatch();
+        break;
+      }
+      case "cancel": ghStop(); gh = null; await ghCall("github/cancel"); break;
+      case "close": ghStop(); gh = null; break;
+      case "repos": if (!gh) return; return ghRepos();
+      case "repo": if (!gh) return; gh.repo = d.repo; break;
+      case "done": {
+        if (!gh || !gh.repo) return;
+        if (!ghFolderOk(gh.folder)) return toast(tr("Gick inte: ") + tr("mappen går inte att använda"));
+        if (gh.on === "np") { if (np) np.gh = { repo: gh.repo, folder: gh.folder.trim().replace(/^\/+|\/+$/g, "") }; gh = null; break; }
+        const r = await ghCall("github/connect", { id: gh.on, repo: gh.repo, folder: gh.folder });
+        if (!ghSay(r)) break;
+        gh = null; toast(tr("GitHub kopplat"));
+        break;
+      }
+      case "np_drop": if (np) np.gh = null; break;
+      case "fetch": {
+        b.disabled = true;
+        const r = await ghCall("github/fetch", { id: d.projId });
+        b.disabled = false;
+        if (ghSay(r)) toast(r.taken ? tr(r.taken === 1 ? "{n} fil hämtad från GitHub" : "{n} filer hämtade från GitHub", { n: r.taken }) : tr("Inget nytt på GitHub"));
+        break;
+      }
+      case "push": {
+        b.disabled = true;
+        const r = await ghCall("github/push", { id: d.projId });
+        b.disabled = false;
+        if (ghSay(r)) toast(tr("Skickat till GitHub"));
+        break;
+      }
+      case "merge_ask": ghMergeAsk = d.projId; ghDropAsk = null; break;
+      case "merge_no": ghMergeAsk = null; break;
+      case "merge": {
+        // the number is the one the question named: a newer pull request is never merged in its place
+        ghMergeAsk = null;
+        b.disabled = true;
+        const r = await ghCall("github/merge", { id: d.projId, pr: Number(d.pr) });
+        if (ghSay(r)) toast(tr("Pull request #{n} är sammanslagen", { n: d.pr }));
+        break;
+      }
+      case "drop_ask": ghDropAsk = d.projId; ghMergeAsk = null; projMoreOpen = false; break;
+      case "drop_no": ghDropAsk = null; break;
+      case "drop": ghDropAsk = null; ghSay(await ghCall("github/disconnect", { id: d.projId })); break;
+      default: return;
+    }
+    return ghRedraw();
+  }
+  document.addEventListener("input", (e) => { if (gh && e.target && e.target.id === "ghFolder") gh.folder = e.target.value; });
   // [Välj AI] (§4.4): the confirmed connections by the names the owner gave them, or Ingen AI.
   function projAiPickHtml(p) {
     const id = esc(p.id);
@@ -3450,6 +3763,7 @@
       : { share: !!(state.me.folder && state.me.can_open_folder), received: !!(state.me.received && state.me.can_open), library: !!(state.me.library && state.me.can_open) };
     [].forEach.call(document.querySelectorAll("#folderBar button"), (b) => { b.hidden = !opens[b.getAttribute("data-folder")]; });
     $("folderBar").hidden = !(opens.share || opens.received || opens.library);
+    if (opens.share) $("openFolderBtn").hidden = true; // the Shared folder is one press away everywhere
     $("quitBtn").hidden = !state.me.can_quit;
     $("quitRow").hidden = far;
     // The two settings of the computer itself: only the computer's own screen is told of them
@@ -3583,7 +3897,7 @@
       folderSeen = true;
       $("sharePanel").hidden = !r.folder;
       $("goSend").hidden = !r.folder; // an agent without a share folder has nothing to send from
-      $("openFolderBtn").hidden = !r.folder;
+      $("openFolderBtn").hidden = !r.folder || !$("folderBar").hidden && !document.querySelector('#folderBar [data-folder="share"]').hidden;
       if (!r.folder) return;
       $("openFolderBtn").disabled = !(state && state.me.can_open_folder);
       $("folderHint").textContent = r.folder.split(/[\\/]/).slice(-2).join("/");
@@ -3668,7 +3982,7 @@
   };
 
   // ---- the views (docs/SCREEN.md §1): four reached with the icons, the places under them one tap away ----
-  const PARENT = { waiting: "home", aiflow: "home", newproj: "home", person: "friends", meet: "friends", send: "share", receive: "share", projects: "share", project: "share", advisor: "settings", likes: "settings", allow: "settings", phone: "settings", connect: "settings", ailocal: "connect", aihelp: "connect", computer: "settings", cloud: "settings", journal: "settings", about: "settings" };
+  const PARENT = { waiting: "home", aiflow: "home", newproj: "home", person: "friends", meet: "friends", send: "share", receive: "share", projects: "share", project: "share", advisor: "settings", likes: "settings", allow: "settings", phone: "settings", connect: "settings", ailocal: "connect", aihelp: "connect", computer: "settings", cloud: "settings", journal: "home", about: "settings" };
   const VIEWS = ["home", "waiting", "friends", "person", "meet", "share", "send", "receive", "settings", "advisor", "likes", "allow", "phone", "connect", "computer", "cloud", "journal", "about", "projects", "project", "ailocal", "aihelp", "aiflow", "newproj"];
   let view = "home";
   let step = 1;
@@ -3731,17 +4045,24 @@
     if (to !== "connect") { aiRemoveAsk = null; aiRenameOpen = null; }
     if (to !== "project") { projAiOpen = null; projAiWarn = null; projScheduleOpen = null; }
     if (to !== "project") { projForm = null; projStopAsk = null; projStartAsk = null; projExtendOpen = null; projPeek = null; } // a question on the project page is asked again from the start
+    if (to !== "project") ghDropAsk = ghMergeAsk = null;
+    if (gh && !((to === "newproj" && gh.on === "np") || (to === "project" && gh.on !== "np"))) { // the sign-in is not left waiting behind another page
+      if (gh.s === "code") ghCall("github/cancel");
+      ghStop(); gh = null;
+    }
     if (VIEWS.indexOf(to) < 0) to = "home";
     if (to === "project" && !projOpen && !projForm) to = "projects";
     if (to === "person" && !personOpen) to = "friends";
     if (view === "waiting" && to !== "waiting") flushDiscards();
     view = to;
     [].forEach.call(document.querySelectorAll(".view"), (el) => { el.hidden = el.getAttribute("data-view") !== to; });
-    let top = to;
+    if (to !== "project") projFromFeed = false;
+    const fromFeed = to === "project" && projFromFeed; // opened from home's feed: Tillbaka leads home again
+    let top = fromFeed ? "home" : to;
     while (PARENT[top] !== undefined) top = PARENT[top]; // a place under a place lights its view's icon
     [].forEach.call(document.querySelectorAll("#tabs button"), (b) => { b.classList.toggle("on", b.getAttribute("data-go") === top); });
     $("backBtn").hidden = PARENT[to] === undefined; // not on the four views themselves, where the icons already lead (docs/SCREEN.md §1)
-    $("backBtn").dataset.go = or(PARENT[to], "home"); // back goes to the view the place belongs to
+    $("backBtn").dataset.go = fromFeed ? "home" : or(PARENT[to], "home"); // back goes to the view the place belongs to
     if (to === "send") setStep(state && state.policies.length ? 3 : 1);
     frontNow();
     if (to === "meet" && (!(state && state.me.device) || (state && state.me.can_meet))) { $("codeBody").hidden = false; $("codeFold").classList.add("open"); if ($("qrBox").hidden) $("tokenBtn").click(); } // the code is what this screen is for: show it at once
@@ -3767,6 +4088,7 @@
     if (n && state) refresh();
   }
   function openPerson(dap_id) {
+    if (personOpen !== dap_id) personMoreOpen = false;
     personOpen = dap_id;
     shelfOpen = dap_id;
     go("person");
@@ -3829,12 +4151,31 @@
     else copyText(text).then((ok) => toast(tr(ok ? "Meddelandet är kopierat" : "Markera och kopiera själv")));
   }
 
+  // Enter or space on a line of the feed is a press on it.
+  document.addEventListener("keydown", (e) => {
+    const k = e.key;
+    if ((k === "Enter" || k === " " || k === "Spacebar") && e.target && e.target.getAttribute && e.target.getAttribute("data-feed-proj")) { e.preventDefault(); e.target.click(); }
+  });
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("button");
     if (!b) {
       // A row in Waiting, tapped beside its buttons: the review's words (or Block) open under it.
       const row = e.target.closest ? e.target.closest("[data-item]") : null;
       if (row) { const id = row.getAttribute("data-item"); if (expanded[id]) delete expanded[id]; else expanded[id] = true; refresh(true); }
+      // A line of the feed opens its project (docs/SCREEN.md §2.6; the owner's word 2026-12-11).
+      const line = e.target.closest ? e.target.closest("[data-feed-proj]") : null;
+      if (line) {
+        // The line's own thing is brought in front: a report or a note under Mer, a file at the files tile.
+        const kind = line.getAttribute("data-feed-kind");
+        projFromFeed = true;
+        await projectPress(line, { proj: "go", projId: line.getAttribute("data-feed-proj") });
+        if (view !== "project") { projFromFeed = false; return; }
+        projMoreOpen = kind === "report" || kind === "note";
+        await refresh(true);
+        const at = $(kind === "report" ? "projReports" : kind === "note" ? "projNotes" : kind === "file" ? "projTile" : "") || (kind === "report" ? $("projLast") : null);
+        if (at && at.scrollIntoView) { at.scrollIntoView({ block: "center" }); at.classList.add("fromFeed"); setTimeout(() => { at.classList.remove("fromFeed"); }, 2500); }
+        return;
+      }
       return;
     }
     const d = b.dataset;
@@ -3844,9 +4185,11 @@
     if (d.ai) return aiPress(b, d); // docs/AGENTS.md §1.3: the owner's AI connections
     if (d.af) return afPress(b, d); // docs/SCREEN.md §2.7: Koppla en AI, in steps
     if (d.np) return npPress(b, d); // docs/SCREEN.md §2.8: Nytt projekt, in steps
+    if (d.gh) return ghPress(b, d); // docs/GITHUB.md: a repository in a project
     if (d.feedFilter !== undefined) { feedFilter = d.feedFilter; return refresh(true); }
     if (d.folder) return openFolder(d.folder);
     if (d.stepGo) return setStep(Number(d.stepGo));
+    if (d.personMore) { personMoreOpen = !personMoreOpen; return refresh(true); }
     if (d.fold) { const body = $(d.fold); body.hidden = !body.hidden; b.classList.toggle("open", !body.hidden); return; }
     if (d.cloudList) { cloudOpen[d.cloudList] = !cloudOpen[d.cloudList]; return refresh(true); }
     if (d.cloudAgain) { const r = await post("deputy/again"); if (!(r && r.ok)) toast(tr("Gick inte: ") + trServer(r && r.error)); }
