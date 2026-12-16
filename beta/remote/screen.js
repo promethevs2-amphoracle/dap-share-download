@@ -1130,6 +1130,23 @@
       "Projektet behöver ett namn": "The project needs a name",
       "Ändrat. Det gäller nu för er båda.": "Changed. It holds for both of you now.",
       "{name} ändrade uppdraget. Det gäller nu.": "{name} changed the task. It holds now.",
+      "Väntar på båda AI:erna.": "Waiting for both AIs.",
+      "{name} har inte kopplat någon AI än.": "{name} has not connected an AI yet.",
+      "Din AI skrev senast {time}": "Your AI last wrote {time}",
+      "Din AI har inte skrivit än": "Your AI has not written yet",
+      "{name}s AI skrev senast {time}": "{name}'s AI last wrote {time}",
+      "{name}s AI har inte skrivit än": "{name}'s AI has not written yet",
+      "nästa rapport {time}": "next report {time}",
+      "Visa fler": "Show more",
+      "Kopierat. Klistra in det i din AI.": "Copied. Paste it into your AI.",
+      "Din AI har tystnat": "Your AI has gone quiet",
+      "Din AI har inte börjat": "Your AI has not begun",
+      "Klistra in det här i {app}, så börjar den nu:": "Paste this into {app}, and it begins now:",
+      "Kopiera texten": "Copy the text",
+      "Låt den arbeta av sig själv": "Let it work by itself",
+      "Öppna {app} och be din AI arbeta i projektet. Texten att klistra in finns på datorn.": "Open {app} and ask your AI to work in the project. The text to paste is on the computer.",
+      "Väntar på din AI.": "Waiting for your AI.",
+      "Väntar på {name}s AI.": "Waiting for {name}'s AI.",
       "Skickat till {name}": "Sent to {name}",
       "Välj ett datum": "Choose a date",
       "{ai} är kopplad": "{ai} is connected",
@@ -1591,7 +1608,18 @@
   let folderSeen = false;
   // What is drawn again every other second is only written when it has changed: a button is not replaced under a press.
   // Shown beside the word for a project that runs (state "started"), nowhere else.
-  const working = (p) => (p && p.state === "started" ? '<span class="working" aria-hidden="true"><i></i><i></i><b></b><b></b></span>' : "");
+  // Only while both sides' AIs are at work (SCREEN.md §2.9; the owner's word, 2026-12-16).
+  const together = (p) => !!(p && p.state === "started" && p.working && p.working.me && p.working.friend);
+  const waitAi = (p) => (!p || p.state !== "started" || !p.working || together(p) ? "" : !p.working.me && !p.working.friend ? tr("Väntar på båda AI:erna.") : p.working.friend ? tr("Väntar på din AI.") : p.ai && p.ai.friend_has_ai === false ? tr("{name} har inte kopplat någon AI än.", { name: p.friend_name }) : tr("Väntar på {name}s AI.", { name: p.friend_name }));
+  // One line of who wrote last and when the next report is due (SCREEN.md §2.12).
+  const projProgress = (p) => {
+    if (!p || p.state !== "started" || !p.working) return "";
+    const one = (at, wrote, never) => (at ? tr(wrote, { name: p.friend_name, time: aiWhen(at) }) : tr(never, { name: p.friend_name }));
+    const parts = [one(p.working.me_at, "Din AI skrev senast {time}", "Din AI har inte skrivit än"), one(p.working.friend_at, "{name}s AI skrev senast {time}", "{name}s AI har inte skrivit än")];
+    if (p.ai && p.ai.next_report_at) parts.push(tr("nästa rapport {time}", { time: aiWhen(p.ai.next_report_at) }));
+    return parts.join(" · ");
+  };
+  const working = (p) => (together(p) ? '<span class="working" aria-hidden="true"><i></i><i></i><b></b><b></b></span>' : "");
   const setHtml = (el, html) => { if (el.dapHtml !== html) { el.innerHTML = html; el.dapHtml = html; } };
   const day = (seconds) => new Date(seconds * 1000).toLocaleDateString(LOCALE, { year: "numeric", month: "short", day: "numeric" });
   const dayTime = (seconds) => new Date(seconds * 1000).toLocaleString(LOCALE, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -2325,7 +2353,9 @@
     const r = p.round;
     $("projHead").setAttribute("data-id", p.id);
     setHtml($("projHead"), `<div class="projHead">${esc(projHeadLine(p))}${working(p)}</div><div class="small">${esc(p.name)} · ${esc(p.friend_name)}${p.state === "sent" || p.state === "starting" ? "" : " · " + esc(tr("till {date}", { date: projDay(p.deadline) }))
-      + (p.friend_deadline && p.my_deadline && projDay(p.friend_deadline) !== projDay(p.my_deadline) && p.state !== "stopped" ? " · " + esc(tr("{name}: till {date}", { name: p.friend_name, date: projDay(p.friend_deadline) })) : "")}</div>`);
+      + (p.friend_deadline && p.my_deadline && projDay(p.friend_deadline) !== projDay(p.my_deadline) && p.state !== "stopped" ? " · " + esc(tr("{name}: till {date}", { name: p.friend_name, date: projDay(p.friend_deadline) })) : "")}</div>`
+      + (waitAi(p) ? `<div class="small projLine" id="projWaitAi">${esc(waitAi(p))}</div>` : "")
+      + (projProgress(p) ? `<div class="small projLine" id="projProgress">${esc(projProgress(p))}</div>` : ""));
     setHtml($("projNotice"), (p.notice && PROJ_NOTICE[p.notice] ? `<div class="paused" id="projNoticeLine"><span>${esc(tr(PROJ_NOTICE[p.notice], { name: p.friend_name }))}</span></div>` : "")
       // A press on this phone that waits for the computer (docs/AGENTS.md §4.5, docs/CLOUD.md §10.12).
       + (p.device_pending ? `<div class="small projLine" id="projPending">${esc(tr("Görs när datorn är på"))}</div>` : ""));
@@ -2385,12 +2415,15 @@
     const reps = after && p.reports ? p.reports : [];
     let lastAt = -1; for (let i = reps.length - 1; i >= 0; i--) { if (reps[i].indexOf("  ") !== 0) { lastAt = i; break; } }
     if (lastAt >= 0) life += `<div class="projLast" id="projLast"><div class="small">${esc(tr("Senaste rapporten"))}</div><pre class="projText">${esc(reps.slice(lastAt).map((l) => projReportLine(p, l)).join("\n"))}</pre></div>`;
+    // Notes are read here, newest first (SCREEN.md §2.12): eight, then the rest at a press.
+    const notes = after && p.notes ? p.notes.slice().reverse() : [];
+    if (notes.length) life += `<div class="projLast" id="projNotesBox"><div class="small">${esc(tr("Anteckningar"))}</div><pre class="projText" id="projNotes">${esc((projNotesAll === p.id ? notes : notes.slice(0, 8)).join("\n"))}</pre>`
+      + (notes.length > 8 && projNotesAll !== p.id ? `<button class="quiet tiny" id="projNotesMore" data-proj="notes_all" data-proj-id="${id}">${esc(tr("Visa fler"))}</button>` : "") + `</div>`;
     setHtml($("projLife"), life);
     setHtml($("projStopAsk"), projStopAsk === p.id ? `<div class="levelAsk" id="projStopQ"><span>${esc(tr("Stoppa projektet? Agenterna når det inte mer. Mappen blir kvar hos er båda."))}</span><span><button class="danger" data-proj="stop" data-proj-id="${id}">${esc(tr("Ja, stoppa"))}</button> <button class="quiet" data-proj="stop_no">${esc(tr("Nej"))}</button></span></div>` : "");
     // Mer (§7.1): notes, reports, the last-heard lines, Välj AI, Kopiera schemat, Ändra deadline, a change round.
     let more = "";
     if (after) {
-      if (p.notes && p.notes.length) more += `<h3 class="how">${esc(tr("Anteckningar"))}</h3><pre class="projText" id="projNotes">${esc(p.notes.slice(-5).join("\n"))}</pre>`;
       if (p.reports && p.reports.length) more += `<h3 class="how">${esc(tr("Rapporter"))}</h3><pre class="projText" id="projReports">${esc(p.reports.map((l) => projReportLine(p, l)).join("\n"))}</pre>`;
       more += projHeardHtml(p);
       if (projCan(p, "projects/ai") && !far) more += `<button class="quiet full" id="projAiBtn" data-proj="ai_open" data-proj-id="${id}">${esc(p.ai && p.ai.conn ? tr("Välj AI · nu {ai}", { ai: p.ai.name || "" }) : tr("Välj AI"))}</button>`;
@@ -2657,6 +2690,9 @@
         break;
       }
       // [Kopiera schemat] (§5.1): the ready text to the clipboard, then the steps and the one-connector tick.
+      case "notes_all": projNotesAll = id; return refresh(true);
+      // [Kopiera texten] (SCREEN.md §2.12): what to paste into the AI so that it begins now.
+      case "wake": { const p = projById(id); if (p && p.ai && p.ai.schedule) { const ok = await copyText(p.ai.schedule); toast(tr(ok ? "Kopierat. Klistra in det i din AI." : "Markera texten och kopiera den själv")); } return; }
       case "schedule": {
         const p = projById(id);
         projScheduleOpen = id; projMoreOpen = true;
@@ -2686,6 +2722,7 @@
   let aiRenameOpen = null;     // the connection whose name is being changed
   let projAiOpen = null;       // the project whose Välj AI list is open
   let projAiWarn = null;       // §4.4's warning: { id, conn, other, friend }
+  let projNotesAll = null; // the project whose Visa fler was pressed
   let projScheduleOpen = null; // the project whose Kopiera schemat was pressed
   // "Ingen AI" chosen for a project on this screen: home does not ask again for it.
   let aiNone = {};
@@ -2987,7 +3024,7 @@
     if (!show) return;
     setHtml($("feedChips"), withFeed.length > 1 ? `<button class="chip${feedFilter ? "" : " on"}" data-feed-filter="">${esc(tr("Alla"))}</button>` + withFeed.map((p) => `<button class="chip${feedFilter === p.id ? " on" : ""}" data-feed-filter="${esc(p.id)}">${esc(p.name || "")}</button>`).join("") : "");
     // First, one line for each project that runs, with the agents working (SCREEN.md §2.9).
-    const running = rows.filter((p) => p.state === "started" && (!feedFilter || p.id === feedFilter)).map((p) => ({ html: `<div class="fItem" role="button" tabindex="0" data-feed-proj="${esc(p.id)}" data-feed-kind="running"><span class="av">${esc((p.name || "?").slice(0, 1).toUpperCase())}</span><div class="fBody"><div class="fWhat">${esc(p.name || "")}${working(p)}</div><div class="fDetail">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }))}</div></div></div>` }));
+    const running = rows.filter((p) => p.state === "started" && (!feedFilter || p.id === feedFilter)).map((p) => ({ html: `<div class="fItem" role="button" tabindex="0" data-feed-proj="${esc(p.id)}" data-feed-kind="running"><span class="av">${esc((p.name || "?").slice(0, 1).toUpperCase())}</span><div class="fBody"><div class="fWhat">${esc(p.name || "")}${working(p)}</div><div class="fDetail">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }) + (waitAi(p) ? " · " + waitAi(p) : ""))}</div></div></div>` }));
     setHtml($("feedList"), running.concat(soon, items.slice(0, 30)).map((x) => x.html).join("") || `<div class="empty">${esc(tr("Inget har hänt än."))}</div>`);
   }
 
@@ -3532,6 +3569,14 @@
       return `<div class="${away ? "small projLine" : "projLine"}" id="projAiNeed">${need}</div>`;
     }
     let out = aiConfigHtml();
+    // Wake my AI (SCREEN.md §2.12): the project runs and my AI has written nothing lately.
+    if (p.state === "started" && p.working && !p.working.me && !p.ai.my_ai_done) {
+      const app = aiAppOf(p.ai) || tr("din AI-app");
+      out += `<div class="projSummary" id="projWake"><b>${esc(tr(p.working.me_at ? "Din AI har tystnat" : "Din AI har inte börjat"))}</b>`
+        + (p.ai.schedule ? `<div class="projLine">${esc(tr("Klistra in det här i {app}, så börjar den nu:", { app }))}</div><pre class="projText" id="projWakeText">${esc(p.ai.schedule)}</pre><button id="projWakeCopy" data-proj="wake" data-proj-id="${id}">${esc(tr("Kopiera texten"))}</button> <button class="quiet" data-proj="schedule" data-proj-id="${id}">${esc(tr("Låt den arbeta av sig själv"))}</button>`
+          : `<div class="projLine">${esc(tr("Öppna {app} och be din AI arbeta i projektet. Texten att klistra in finns på datorn.", { app }))}</div>`)
+        + `</div>`;
+    }
     if (!p.ai.only_dap) out += `<div class="projLine" id="projAiLeft">${esc(tr("1 sak kvar för din AI"))} <button class="quiet tiny" data-proj="schedule" data-proj-id="${id}">${esc(tr("Kopiera schemat"))}</button></div>`;
     // §5.2: my AI said done and the friend's works on: the scheduled task still wakes mine (the owner may pause or delete it)
     if (p.ai.my_ai_done) out += `<div class="projLine small" id="projAiDone">${esc(tr("Din AI är klar. {name}s AI arbetar vidare.", { name: p.friend_name }))}</div>`;
