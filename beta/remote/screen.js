@@ -882,6 +882,8 @@
       "rapport var {n}:e timme": "report every {n} hours",
       "kontinuerligt": "continuous",
       "Pausa": "Pause",
+      "Projekten": "Projects",
+      "Stäng listan": "Close the list",
       "Fortsätt": "Continue",
       "Ändra deadline": "Change deadline",
       "Pausat av {name}": "Paused by {name}",
@@ -2954,7 +2956,8 @@
   // ---- Home's two tiles and the feed (docs/SCREEN.md §2.6) ----
   // The brand logos already on the help page (Simple Icons), reused by the flows: never a generic symbol.
   const brandSvg = (id) => { const el = document.querySelector("#" + id + " svg.brand"); return el ? el.outerHTML : ""; };
-  let feedFilter = "";          // the project whose chip is on in the feed ("" = all)
+  let feedFilter = "";          // the project whose chip is on in the feed ("" = all); kept in the browser (§2.14)
+  try { feedFilter = String(localStorage.getItem("beta-dap_feed_open") || ""); } catch (e) { feedFilter = ""; }
   function renderStart(far) {
     const hasAi = !!state.ai, hasProj = Array.isArray(state.projects) && !state.me.lan && !state.me.device;
     $("homeStart").hidden = !hasAi && !hasProj;
@@ -3073,8 +3076,11 @@
   }
   function talkHtml(p) {
     const id = esc(p.id);
-    const head = `<div class="talkHead"><div><b>${esc(p.name || "")}</b>${working(p)}<div class="fDetail">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }) + (waitAi(p) ? " · " + waitAi(p) : ""))}</div></div>`
-      + `<div class="talkBtns"><button class="quiet tiny" data-proj="go" data-proj-id="${id}">${esc(tr("Öppna projektet"))}</button>${p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" data-proj="folder" data-proj-id="${id}">${esc(tr("Visa i Finder"))}</button>` : ""}</div></div>`;
+    const side = `<button class="chatSideBtn" data-chat-side="1" aria-label="${esc(tr("Projekten"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>`;
+    const life = p.state === "started" && projCan(p, "projects/pause") ? `<button class="quiet tiny" data-proj="pause" data-proj-id="${id}">${esc(tr("Pausa"))}</button>`
+      : p.state === "paused" && projCan(p, "projects/resume") ? `<button class="quiet tiny" data-proj="resume" data-proj-id="${id}">${esc(tr("Fortsätt"))}</button>` : "";
+    const head = `<div class="talkHead">${side}<div><b>${esc(p.name || "")}</b>${working(p)}<div class="fDetail">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }) + (waitAi(p) ? " · " + waitAi(p) : ""))}</div></div>`
+      + `<div class="talkBtns">${life}<button class="quiet tiny" data-proj="go" data-proj-id="${id}">${esc(tr("Öppna projektet"))}</button>${p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" data-proj="folder" data-proj-id="${id}">${esc(tr("Visa i Finder"))}</button>` : ""}</div></div>`;
     let items = [];
     // the newest four pages are shown in place; older ones open large
     let frames = projCan(p, "projects/view") ? 4 : 0;
@@ -3196,6 +3202,7 @@
     soon.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
     const show = !first && (items.length || soon.length || withFeed.length || rows.filter((p) => p.state === "started").length);
     $("feed").hidden = !show;
+    if (!show) document.body.classList.remove("chat", "chatSide");
     const shell = document.querySelector(".container");
     if (shell) shell.classList.toggle("ws", !!show && view === "home");
     if (!show) return;
@@ -3207,6 +3214,11 @@
     setHtml($("feedChips"), listed.length > 1 || (listed.length === 1 && Array.isArray(listed[0].talk)) ? `<button class="chip${feedFilter ? "" : " on"}" data-feed-filter=""><span class="cName">${esc(tr("Alla"))}</span></button>`
       + ["Pågår", "Väntar", "Slut"].map((word, g) => { const of = listed.filter((p) => group(p) === g); return of.length ? `<span class="wsGroup">${esc(tr(word))}</span>` + of.map(chip).join("") : ""; }).join("") : "");
     const talk = !!(chosen && Array.isArray(chosen.talk));
+    document.body.classList.toggle("chat", talk && view === "home");
+    if (shell && talk) shell.classList.remove("ws"); // the old column of §2.13 gives way to the sidebar
+    if (!talk) document.body.classList.remove("chatSide");
+    const ownAi = !!(state.ai && aiOwn(!!state.me.remote)), canNp = Array.isArray(state.projects) && !state.me.lan && !state.me.device;
+    setHtml($("feedStart"), (canNp ? `<button data-np="start"><b>+</b>${esc(tr("Nytt projekt"))}</button>` : "") + (ownAi ? `<button data-af="start"><b>⌁</b>${esc(tr("Koppla en AI"))}</button>` : ""));
     $("feedList").classList.toggle("talk", talk);
     const box = $("talkBox");
     if (talk) {
@@ -4340,6 +4352,7 @@
     if (to === "person" && !personOpen) to = "friends";
     if (view === "waiting" && to !== "waiting") flushDiscards();
     view = to;
+    if (to !== "home") document.body.classList.remove("chat", "chatSide"); // the conversation fills the window only on Home (§2.14)
     [].forEach.call(document.querySelectorAll(".view"), (el) => { el.hidden = el.getAttribute("data-view") !== to; });
     if (to !== "project") projFromFeed = false;
     const fromFeed = to === "project" && projFromFeed; // opened from home's feed: Tillbaka leads home again
@@ -4472,7 +4485,8 @@
     if (d.np) return npPress(b, d); // docs/SCREEN.md §2.8: Nytt projekt, in steps
     if (d.gh) return ghPress(b, d); // docs/GITHUB.md: a repository in a project
     if (d.talk) return talkPress(b, d); // docs/SCREEN.md §2.13: the conversation's own presses
-    if (d.feedFilter !== undefined) { feedFilter = d.feedFilter; return refresh(true); }
+    if (d.feedFilter !== undefined) { feedFilter = d.feedFilter; try { localStorage.setItem("beta-dap_feed_open", feedFilter); } catch (e) {} document.body.classList.remove("chatSide"); return refresh(true); }
+    if (d.chatSide) { document.body.classList.toggle("chatSide"); return; } // the projects as a drawer (§2.14)
     if (d.folder) return openFolder(d.folder);
     if (d.stepGo) return setStep(Number(d.stepGo));
     if (d.personMore) { personMoreOpen = !personMoreOpen; return refresh(true); }
