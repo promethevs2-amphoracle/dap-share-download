@@ -1042,6 +1042,9 @@
       "Du har lagt båda DAP-Share-raderna i samma AI. Ta bort en av dem.": "You put both DAP-Share lines into the same AI. Remove one of them.",
       "Du har två DAP-Share-projekt i samma AI-app. En app kan bara ha ett projekt åt gången.": "You have two DAP-Share projects in the same AI app. One app can only have one project at a time.",
       "Ja, stoppa": "Yes, stop",
+      "Ta bort projektet": "Delete project",
+      "Ta bort projektet härifrån? Mappen blir kvar.": "Delete the project from here? The folder stays.",
+      "Ta bort projektet? Det avslutas för er båda och försvinner härifrån. Mappen blir kvar.": "Delete the project? It ends for you both and goes from this screen. The folder stays.",
       "Stoppat av {name}. Filerna finns kvar hos er båda.": "Stopped by {name}. The files stay with you both.",
       "{name} sa nej tack": "{name} said no thanks",
       "{name} startade · din dator bekräftar": "{name} started · your computer confirms",
@@ -1583,6 +1586,8 @@
   try { refusedSeen = JSON.parse(localStorage.getItem("beta-dap_refused_seen") || "{}") || {}; } catch (e) { refusedSeen = {}; }
   let folderSeen = false;
   // What is drawn again every other second is only written when it has changed: a button is not replaced under a press.
+  // Shown beside the word for a project that runs (state "started"), nowhere else.
+  const working = (p) => (p && p.state === "started" ? '<span class="working" aria-hidden="true"><i></i><i></i><b></b><b></b></span>' : "");
   const setHtml = (el, html) => { if (el.dapHtml !== html) { el.innerHTML = html; el.dapHtml = html; } };
   const day = (seconds) => new Date(seconds * 1000).toLocaleDateString(LOCALE, { year: "numeric", month: "short", day: "numeric" });
   const dayTime = (seconds) => new Date(seconds * 1000).toLocaleString(LOCALE, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -2073,7 +2078,7 @@
     // local network, and not on a phone as a device: a round from there waits for step 5).
     const withThem = (state.projects || []).filter((p) => p.friend === c.dap_id);
     const mayNew = friend && state.projects !== undefined && !state.me.lan && !state.me.device && !state.me.owner_page;
-    setHtml($("personProjects"), (withThem.length ? `<h3 class="how" style="margin-top:16px">${esc(tr("Projekt med {name}", { name: c.display_name }))}</h3>` + withThem.map((p) => `<button class="frow" data-proj="go" data-proj-id="${esc(p.id)}"><span class="fname">${esc(p.name)}</span><span class="small">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }))}</span></button>`).join("") : "")
+    setHtml($("personProjects"), (withThem.length ? `<h3 class="how" style="margin-top:16px">${esc(tr("Projekt med {name}", { name: c.display_name }))}</h3>` + withThem.map((p) => `<button class="frow" data-proj="go" data-proj-id="${esc(p.id)}"><span class="fname">${esc(p.name)}</span><span class="small">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }))}${working(p)}</span></button>`).join("") : "")
       + (mayNew ? `<button class="quiet full" id="personNewProject" data-proj="new" data-friend="${esc(c.dap_id)}">${esc(tr("Nytt projekt med {name}", { name: c.display_name }))}</button>` : ""));
     // Shares that name only this friend, and the ways to end the friendship.
     const forThem = state.policies.filter((p) => p.audience === "LISTED" && p.listed && p.listed.length && p.listed.every((id) => id === c.dap_id)); // only this friend, however many times
@@ -2108,6 +2113,7 @@
   let projForm = null;      // the form in front: { mode: "new" | "ideas" | "replace" | "change", friend, id }
   let projMoreOpen = false; // Mer, on the project page
   let projAllOpen = false;  // Visa allt, in the summary
+  let projRemoveAsk = null; // the project whose Ta bort projektet was pressed once (asked twice, SCREEN.md §2.10)
   let projStopAsk = null;   // the project whose Stoppa was pressed once (asked twice, §4.5)
   let projStartAsk = null;  // on a phone, Start is asked twice too (§7.3)
   let projExtendOpen = null; // the project whose Ändra deadline shows its date
@@ -2295,7 +2301,7 @@
     $("goProjects").hidden = !has;
     $("goProjectsWord").textContent = list.length ? tr("Projekt ({n})", { n: list.length }) : tr("Projekt");
     if (!has) { if (view === "projects" || view === "project") go("share"); return; }
-    setHtml($("projectList"), list.length ? list.map((p) => `<button class="frow" data-proj="go" data-proj-id="${esc(p.id)}"><span class="fname">${esc(p.name || p.friend_name)}</span><span class="small">${esc([p.friend_name, tr("till {date}", { date: projDay(p.deadline) }), projStateWord(p)].join(" · "))}</span></button>`).join("")
+    setHtml($("projectList"), list.length ? list.map((p) => `<button class="frow" data-proj="go" data-proj-id="${esc(p.id)}"><span class="fname">${esc(p.name || p.friend_name)}</span><span class="small">${esc([p.friend_name, tr("till {date}", { date: projDay(p.deadline) }), projStateWord(p)].join(" · "))}${working(p)}</span></button>`).join("")
       : `<div class="empty">${esc(tr("Inga projekt än. Ett projekt startas från en väns sida i Vänner."))}</div>`);
     renderProject(far);
   }
@@ -2313,7 +2319,7 @@
     const before = p.state === "sent" || p.state === "starting";
     const r = p.round;
     $("projHead").setAttribute("data-id", p.id);
-    setHtml($("projHead"), `<div class="projHead">${esc(projHeadLine(p))}</div><div class="small">${esc(p.name)} · ${esc(p.friend_name)}${p.state === "sent" || p.state === "starting" ? "" : " · " + esc(tr("till {date}", { date: projDay(p.deadline) }))
+    setHtml($("projHead"), `<div class="projHead">${esc(projHeadLine(p))}${working(p)}</div><div class="small">${esc(p.name)} · ${esc(p.friend_name)}${p.state === "sent" || p.state === "starting" ? "" : " · " + esc(tr("till {date}", { date: projDay(p.deadline) }))
       + (p.friend_deadline && p.my_deadline && projDay(p.friend_deadline) !== projDay(p.my_deadline) && p.state !== "stopped" ? " · " + esc(tr("{name}: till {date}", { name: p.friend_name, date: projDay(p.friend_deadline) })) : "")}</div>`);
     setHtml($("projNotice"), (p.notice && PROJ_NOTICE[p.notice] ? `<div class="paused" id="projNoticeLine"><span>${esc(tr(PROJ_NOTICE[p.notice], { name: p.friend_name }))}</span></div>` : "")
       // A press on this phone that waits for the computer (docs/AGENTS.md §4.5, docs/CLOUD.md §10.12).
@@ -2389,6 +2395,10 @@
     // GitHub (docs/GITHUB.md): offered by the agent only on the computer's own screen, also before Start.
     if (ghOffered() && projCan(p, "github/connect") && !(gh && gh.on === p.id)) more += `<button class="quiet full" id="ghConnectBtn" data-gh="connect" data-proj-id="${id}">${GH_LOGO} ${esc(tr("Koppla GitHub"))}</button>`;
     if (projCan(p, "github/disconnect") && ghDropAsk !== p.id) more += `<button class="quiet full" id="ghDropBtn" data-gh="drop_ask" data-proj-id="${id}">${GH_LOGO} ${esc(tr("Koppla bort GitHub"))}</button>`;
+    // Ta bort projektet (SCREEN.md §2.10): last under Mer, in every state; asked twice.
+    if (projCan(p, "projects/remove")) more += projRemoveAsk === p.id
+      ? `<div class="levelAsk" id="projRemoveQ"><span>${esc(tr(p.state === "stopped" || p.state === "declined" ? "Ta bort projektet härifrån? Mappen blir kvar." : "Ta bort projektet? Det avslutas för er båda och försvinner härifrån. Mappen blir kvar."))}</span><span><button class="danger" data-proj="remove" data-proj-id="${id}">${esc(tr("Ja, ta bort"))}</button> <button class="quiet" data-proj="remove_no">${esc(tr("Nej"))}</button></span></div>`
+      : `<button class="quiet full" id="projRemoveBtn" data-proj="remove_ask" data-proj-id="${id}">${esc(tr("Ta bort projektet"))}</button>`;
     $("projMore").hidden = !more;
     $("projMore").classList.toggle("open", projMoreOpen);
     $("projMoreBody").hidden = !more || !projMoreOpen;
@@ -2588,6 +2598,16 @@
       case "stop_ask": projStopAsk = id; return refresh(true);
       case "stop_no": projStopAsk = null; return refresh(true);
       case "stop": projStopAsk = null; await press("projects/stop", { id }); break;
+      case "remove_ask": projRemoveAsk = id; return refresh(true);
+      case "remove_no": projRemoveAsk = null; return refresh(true);
+      case "remove": {
+        projRemoveAsk = null;
+        if (!(await press("projects/remove", { id }))) break;
+        const home = projFromFeed; // opened from home's feed: back to it
+        projOpen = null;
+        await refresh(true);
+        return go(home ? "home" : "projects");
+      }
       case "extend_open": {
         const p = projById(id);
         const old = p ? Date.parse(p.my_deadline || p.deadline) : NaN;
@@ -2956,11 +2976,13 @@
     });
     items.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
     soon.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
-    const show = !first && (items.length || soon.length || withFeed.length);
+    const show = !first && (items.length || soon.length || withFeed.length || rows.filter((p) => p.state === "started").length);
     $("feed").hidden = !show;
     if (!show) return;
     setHtml($("feedChips"), withFeed.length > 1 ? `<button class="chip${feedFilter ? "" : " on"}" data-feed-filter="">${esc(tr("Alla"))}</button>` + withFeed.map((p) => `<button class="chip${feedFilter === p.id ? " on" : ""}" data-feed-filter="${esc(p.id)}">${esc(p.name || "")}</button>`).join("") : "");
-    setHtml($("feedList"), soon.concat(items.slice(0, 30)).map((x) => x.html).join("") || `<div class="empty">${esc(tr("Inget har hänt än."))}</div>`);
+    // First, one line for each project that runs, with the agents working (SCREEN.md §2.9).
+    const running = rows.filter((p) => p.state === "started" && (!feedFilter || p.id === feedFilter)).map((p) => ({ html: `<div class="fItem" role="button" tabindex="0" data-feed-proj="${esc(p.id)}" data-feed-kind="running"><span class="av">${esc((p.name || "?").slice(0, 1).toUpperCase())}</span><div class="fBody"><div class="fWhat">${esc(p.name || "")}${working(p)}</div><div class="fDetail">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }))}</div></div></div>` }));
+    setHtml($("feedList"), running.concat(soon, items.slice(0, 30)).map((x) => x.html).join("") || `<div class="empty">${esc(tr("Inget har hänt än."))}</div>`);
   }
 
   // ---- Koppla en AI, in steps (docs/SCREEN.md §2.7). The steps use the same names as the connect page:
@@ -4048,7 +4070,7 @@
     if (to !== "ailocal" && aiFresh) { aiFresh = null; setHtml($("aiLine"), ""); } // the line is shown once (docs/AGENTS.md §1.3)
     if (to !== "connect") { aiRemoveAsk = null; aiRenameOpen = null; }
     if (to !== "project") { projAiOpen = null; projAiWarn = null; projScheduleOpen = null; }
-    if (to !== "project") { projForm = null; projStopAsk = null; projStartAsk = null; projExtendOpen = null; projPeek = null; } // a question on the project page is asked again from the start
+    if (to !== "project") { projForm = null; projStopAsk = null; projRemoveAsk = null; projStartAsk = null; projExtendOpen = null; projPeek = null; } // a question on the project page is asked again from the start
     if (to !== "project") ghDropAsk = ghMergeAsk = null;
     if (gh && !((to === "newproj" && gh.on === "np") || (to === "project" && gh.on !== "np"))) { // the sign-in is not left waiting behind another page
       if (gh.s === "code") ghCall("github/cancel");
