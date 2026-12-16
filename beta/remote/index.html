@@ -256,16 +256,6 @@
   button.chip .cNew { display: inline-block; margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--ink); font-size: .72rem; font-weight: 700; text-align: center; } button.chip.on .cNew { background: var(--ink); color: var(--accent); }
   .wsGroup { display: none; }
   .feedMain { min-width: 0; }
-  @media (min-width: 980px) {
-    .container.ws { max-width: 1040px; }
-    .container.ws #feed { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
-    .container.ws #feed .feedHead { display: block; position: sticky; top: 8px; }
-    .container.ws #feedChips { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
-    .container.ws #feedChips button.chip { display: flex; align-items: center; text-align: left; border-radius: 10px; border-color: transparent; padding: 8px 10px; font-size: .9rem; min-height: 0; }
-    .container.ws #feedChips button.chip .cName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .container.ws #feedChips button.chip:not(.on):hover { background: var(--chip); color: var(--text); }
-    .container.ws .wsGroup { display: block; margin: 12px 10px 4px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  }
   .talkHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; padding: 4px 0 10px; border-bottom: 1px solid var(--border); }
   .talkHead b { font-size: 1.05rem; overflow-wrap: anywhere; } .talkBtns { display: flex; gap: 6px; flex-wrap: wrap; }
   #feedList.talk { display: flex; flex-direction: column; }
@@ -322,9 +312,36 @@
     body.chat #feed .feedMain { padding-bottom: 0; }
     body.chat.chatSide #feed .feedHead { left: 84px; }
   }
+  /* One sidebar on a wide window (docs/SCREEN.md §2.15): the four views as rows, the projects under them, the folders
+     and Settings at the bottom. The rail's own place, so nothing stands beside it. */
+  #side { display: none; }
   @media (min-width: 980px) {
-    body.chat .chatSideBtn, body.chat.chatSide #chatShade { display: none; }
-    body.chat #feed .feedHead, body.chat.chatSide #feed .feedHead { display: block; position: static; z-index: auto; flex: 0 0 260px; width: auto; max-width: none; box-sizing: border-box; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--border); padding: 16px 10px; }
+    body { padding-left: 276px; }
+    #tabs { width: 260px; box-sizing: border-box; padding: 60px 10px 10px; align-items: stretch; }
+    #tabs::before { content: "DAP-Share"; position: absolute; top: 18px; left: 20px; font-weight: 700; font-size: 1.1rem; color: var(--text); }
+    #tabs button { flex-direction: row; justify-content: flex-start; gap: 12px; height: 40px; padding: 0 10px; border-radius: 10px; font-size: .92rem; }
+    #tabs button.on { background: var(--chip); }
+    #tabs button:not(.on):hover { background: var(--chip); color: var(--text); }
+    #tabs svg { width: 20px; height: 20px; }
+    #tabs .count { position: static; margin-left: auto; }
+    #tabs #moreToggle { margin-top: auto; }
+    #side { display: block; position: fixed; z-index: 16; left: 0; width: 260px; top: 184px; bottom: 58px; box-sizing: border-box; overflow-y: auto; padding: 8px 10px; border-top: 1px solid var(--border); }
+    #sideStart { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+    #sideStart button { background: none; color: var(--text); text-align: left; border-radius: 10px; padding: 9px 10px; font-weight: 500; font-size: .92rem; }
+    #sideStart button:hover { background: var(--chip); }
+    #sideStart button b { color: var(--accent-text); margin-right: 10px; }
+    #sideChips { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
+    #sideChips button.chip { display: flex; align-items: center; text-align: left; border-radius: 10px; border-color: transparent; padding: 9px 10px; font-size: .9rem; min-height: 0; }
+    #sideChips button.chip .cName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #sideChips button.chip:not(.on):hover { background: var(--chip); color: var(--text); }
+    #side .wsGroup { display: block; margin: 12px 10px 4px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    #feed .feedHead, body.chat #feed .feedHead, body.chat.chatSide #feed .feedHead, body.chat .chatSideBtn, body.chat.chatSide #chatShade { display: none; }
+    body.chat #feed { left: 260px; }
+    html[data-theme="light"] #sideStart button { box-shadow: none; }
+  }
+  @media (min-width: 980px) and (min-height: 540px) {
+    #side { bottom: 122px; }
+    #folderBar { left: 10px; width: 240px; top: auto; bottom: 56px; flex-direction: row; justify-content: space-around; gap: 4px; padding-top: 6px; }
   }
   .fItem .av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--chip); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
   .fItem .av.me { background: rgba(57,255,20,.15); color: var(--accent-text); } .fItem .av.soon { background: rgba(251,191,36,.15); color: var(--amber); }
@@ -867,6 +884,7 @@
   <button data-go="share" id="tabShare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dela</span></button>
   <button data-go="settings" id="moreToggle"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--panel)"/><circle cx="15" cy="12" r="2" fill="var(--panel)"/><circle cx="8" cy="17" r="2" fill="var(--panel)"/></g></svg><span>Inställningar</span></button>
 </nav>
+<div id="side"><div id="sideStart"></div><div class="chips" id="sideChips"></div></div>
 <div class="toast" id="toast"></div>
 <div class="busy" id="busy" role="status" aria-live="polite"></div>
 <div class="scanner" id="scanner">
