@@ -1128,7 +1128,8 @@
       "Inget i biblioteket eller den delade mappen.": "Nothing in the library or the shared folder.",
       "datorn svarar inte": "the computer does not answer",
       "Projektet behöver ett namn": "The project needs a name",
-      "Skickat. {name} svarar Godta eller Nej.": "Sent. {name} answers Accept or No.",
+      "Ändrat. Det gäller nu för er båda.": "Changed. It holds for both of you now.",
+      "{name} ändrade uppdraget. Det gäller nu.": "{name} changed the task. It holds now.",
       "Skickat till {name}": "Sent to {name}",
       "Välj ett datum": "Choose a date",
       "{ai} är kopplad": "{ai} is connected",
@@ -2236,6 +2237,7 @@
     full: "Projektet är fullt. Pausat.",
     not_visible: "{name} syns inte i projektet just nu. Pausat.",
     raced: "{name} ändrade under tiden. Se det nya.",
+    changed: "{name} ändrade uppdraget. Det gäller nu.",
     expired: "Omgången gick ut: 14 dagar utan svar."
   };
   // The friend's level as it touches the project (§2.2, §4.4).
@@ -2374,6 +2376,7 @@
     let life = "";
     if (after) {
       if (projCan(p, "projects/resume")) life += `<button id="projResumeBtn" data-proj="resume" data-proj-id="${id}">${esc(tr("Fortsätt"))}</button>`;
+      if (projCan(p, "projects/change")) life += `<button class="quiet" id="projChangeBtn" data-proj="change" data-proj-id="${id}">${esc(tr("Ändra uppdraget"))}</button>`;
       if (projCan(p, "projects/pause")) life += `<button class="quiet" id="projPauseBtn" data-proj="pause" data-proj-id="${id}">${esc(tr("Pausa"))}</button>`;
       if (extendHere && projCan(p, "projects/extend") && projExtendOpen !== p.id) life += `<button id="projExtendNow" data-proj="extend_open" data-proj-id="${id}">${esc(tr("Ändra deadline"))}</button>`;
     }
@@ -2393,7 +2396,6 @@
       if (projCan(p, "projects/ai") && !far) more += `<button class="quiet full" id="projAiBtn" data-proj="ai_open" data-proj-id="${id}">${esc(p.ai && p.ai.conn ? tr("Välj AI · nu {ai}", { ai: p.ai.name || "" }) : tr("Välj AI"))}</button>`;
       if (p.ai && p.ai.conn && (p.ai.schedule || projCan(p, "projects/only_dap"))) more += projScheduleOpen === p.id ? projScheduleHtml(p) : `<button class="quiet full" id="projScheduleBtn" data-proj="schedule" data-proj-id="${id}">${esc(tr("Kopiera schemat"))}</button>`;
       if (!extendHere && projCan(p, "projects/extend")) more += projExtendOpen === p.id ? projExtendHtml(p) : `<button class="quiet full" id="projExtendBtn" data-proj="extend_open" data-proj-id="${id}">${esc(tr("Ändra deadline"))}</button>`;
-      if (projCan(p, "projects/change") && !p.change) more += `<button class="quiet full" id="projChangeBtn" data-proj="change" data-proj-id="${id}">${esc(tr("Ändra uppdraget"))}</button>`;
     }
     // GitHub (docs/GITHUB.md): offered by the agent only on the computer's own screen, also before Start.
     if (ghOffered() && projCan(p, "github/connect") && !(gh && gh.on === p.id)) more += `<button class="quiet full" id="ghConnectBtn" data-gh="connect" data-proj-id="${id}">${GH_LOGO} ${esc(tr("Koppla GitHub"))}</button>`;
@@ -2446,7 +2448,7 @@
     const title = mode === "new" ? tr("Nytt projekt med {name}", { name }) : mode === "change" ? tr("Ändra uppdraget") : mode === "replace" ? tr("Ändra") : tr("Lägg till");
     // On a phone ideas are a short box appended to the BRIEF as "Anna: …" (§3.8); the whole BRIEF is edited on the computer.
     const shortIdeas = far && (mode === "ideas" || mode === "replace");
-    const brief = mode === "change" ? "" : r && typeof r.brief === "string" ? r.brief : "";
+    const brief = mode === "change" ? (typeof t.task === "string" ? t.task : "") : r && typeof r.brief === "string" ? r.brief : "";
     const report = mode === "new" ? 24 : t.report_every;
     const files = (mode === "ideas" || mode === "replace") && r ? r.files || [] : [];
     setHtml($("projectForm"), `<h2 class="t">${esc(title)}</h2>`
@@ -2563,7 +2565,7 @@
         if (!r) return;
         projForm = null;
         projOpen = r.project ? r.project.id : f.id;
-        toast(tr(f.mode === "change" ? "Skickat. {name} svarar Godta eller Nej." : "Skickat till {name}", { name: f.name }));
+        toast(tr(f.mode === "change" ? "Ändrat. Det gäller nu för er båda." : "Skickat till {name}", { name: f.name }));
         return go("project");
       }
       case "from_phone": {
