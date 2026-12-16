@@ -77,6 +77,15 @@
   .frame { position: absolute; width: 60vmin; height: 60vmin; border: 3px solid var(--accent); border-radius: 14px; pointer-events: none; }
   .empty { color: var(--muted); font-style: italic; padding: 8px 0; }
   /* The loader: the mark blinks and looks around while the app waits. Still for reduced motion. */
+  /* A started project: two agents and the work going between them (SCREEN.md §2.9). Decoration only. */
+  .working { display: inline-block; position: relative; width: 44px; height: 12px; margin-left: 10px; vertical-align: middle; flex: none; }
+  .working i { position: absolute; top: 1px; width: 10px; height: 10px; border-radius: 3px; background: var(--accent-text); animation: workAgent 1.6s ease-in-out infinite; }
+  .working i:first-child { left: 0; } .working i:nth-child(2) { right: 0; animation-delay: .8s; }
+  .working b { position: absolute; top: 4px; left: 12px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-text); animation: workGo 1.6s ease-in-out infinite; }
+  .working b:nth-of-type(2) { animation-delay: .8s; animation-direction: reverse; }
+  @keyframes workGo { 0% { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(16px); opacity: 0; } }
+  @keyframes workAgent { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .working i, .working b { animation: none; } .working b { opacity: 1; } .working b:nth-of-type(2) { transform: translateX(16px); } }
   .loader { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-style: normal; }
   .loader img { width: 28px; height: 28px; border-radius: 7px; display: block; }
   .busy { position: fixed; left: 50%; bottom: 80px; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px 8px 10px; display: none; z-index: 20; }
