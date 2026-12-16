@@ -289,6 +289,43 @@
   .tBox textarea { display: block; width: 100%; box-sizing: border-box; border: 0; background: transparent; color: var(--text); font: inherit; resize: none; outline: none; min-height: 44px; }
   .tBoxRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .tBoxRow .small { flex: 1; min-width: 120px; margin: 0; }
   .fromFeed { outline: 2px solid var(--accent-edge); outline-offset: 3px; border-radius: 8px; }
+  /* The conversation as in a chat app (docs/SCREEN.md §2.14): while a project is open on Home the conversation fills the
+     window, only it scrolls, and the box stays at the bottom; the projects are a sidebar on a wide window, a drawer (☰) else. */
+  #feedStart, .chatSideBtn, #chatShade { display: none; }
+  .chatSideBtn { background: none; color: var(--text); border: 1px solid var(--border); width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; flex: none; }
+  .chatSideBtn svg { width: 20px; height: 20px; display: block; }
+  body.chat #feed { position: fixed; z-index: 14; top: 0; bottom: 0; left: 0; right: 0; margin: 0; background: var(--bg); display: flex; }
+  body.chat #feed .feedHead { display: none; }
+  body.chat #feed .feedMain { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 60px; padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  body.chat #feedList.talk { flex: 1; min-height: 0; }
+  body.chat .talkHead { flex: none; align-items: center; flex-wrap: nowrap; padding: 10px 16px; padding: 10px max(16px, calc((100% - 760px) / 2)); }
+  body.chat .talkHead > div:first-of-type { flex: 1; min-width: 0; }
+  body.chat .talkFlow { flex: 1; min-height: 0; max-height: none; gap: 14px; padding: 18px 16px; padding: 18px max(16px, calc((100% - 760px) / 2)); }
+  body.chat #talkBox { flex: none; padding: 0 12px 12px; padding: 0 max(12px, calc((100% - 760px) / 2)) 12px; }
+  body.chat .tBox { margin-top: 0; border-radius: 18px; padding: 10px 12px; }
+  body.chat .chatSideBtn { display: inline-flex; }
+  body.chat #feedStart { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
+  body.chat #feedStart button { background: none; color: var(--text); text-align: left; border-radius: 10px; padding: 10px; font-weight: 500; }
+  body.chat #feedStart button:hover { background: var(--chip); }
+  body.chat #feedStart button b { color: var(--accent-text); margin-right: 8px; }
+  body.chat .feedHead h3 { display: none; }
+  body.chat #feedChips { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
+  body.chat #feedChips button.chip { display: flex; align-items: center; text-align: left; border-radius: 10px; border-color: transparent; padding: 9px 10px; font-size: .9rem; min-height: 0; }
+  body.chat #feedChips button.chip .cName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.chat #feedChips button.chip:not(.on):hover { background: var(--chip); color: var(--text); }
+  body.chat .wsGroup { display: block; margin: 12px 10px 4px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  body.chat.chatSide #feed .feedHead { display: block; position: fixed; z-index: 18; top: 0; bottom: 0; left: 0; width: 280px; max-width: 85vw; box-sizing: border-box; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--border); padding: 16px 10px; }
+  body.chat.chatSide #chatShade { display: block; position: fixed; z-index: 17; inset: 0; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; border-radius: 0; background: rgba(0,0,0,.5); }
+  html[data-theme="light"] body.chat #feedStart button, html[data-theme="light"] .chatSideBtn, html[data-theme="light"] #chatShade { box-shadow: none; }
+  @media (min-width: 700px) {
+    body.chat #feed { left: 84px; }
+    body.chat #feed .feedMain { padding-bottom: 0; }
+    body.chat.chatSide #feed .feedHead { left: 84px; }
+  }
+  @media (min-width: 980px) {
+    body.chat .chatSideBtn, body.chat.chatSide #chatShade { display: none; }
+    body.chat #feed .feedHead, body.chat.chatSide #feed .feedHead { display: block; position: static; z-index: auto; flex: 0 0 260px; width: auto; max-width: none; box-sizing: border-box; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--border); padding: 16px 10px; }
+  }
   .fItem .av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--chip); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
   .fItem .av.me { background: rgba(57,255,20,.15); color: var(--accent-text); } .fItem .av.soon { background: rgba(251,191,36,.15); color: var(--amber); }
   .fItem .fBody { flex: 1; min-width: 0; } .fItem .fWhat { overflow-wrap: anywhere; } .fItem .fDetail { color: var(--soft); font-size: .85rem; overflow-wrap: anywhere; }
@@ -383,7 +420,7 @@
     <div class="homeStart" id="homeStart" hidden><div class="tile" id="homeAi"></div><div class="tile" id="homeProject"></div></div>
     <!-- What the agents are doing (docs/SCREEN.md §2.6): the projects' events, newest first; or three steps for a new owner. -->
     <div id="homeFirst" hidden></div>
-    <section id="feed" hidden><div class="feedHead"><h3>Vad som händer</h3><div class="chips" id="feedChips"></div></div><div class="feedMain"><div id="feedList"></div><div id="talkBox" hidden></div></div></section>
+    <section id="feed" hidden><div class="feedHead"><h3>Vad som händer</h3><div id="feedStart"></div><div class="chips" id="feedChips"></div></div><button id="chatShade" data-chat-side="1" aria-label="Stäng listan"></button><div class="feedMain"><div id="feedList"></div><div id="talkBox" hidden></div></div></section>
   </section>
 
   <!-- What waits for the owner's yes (docs/SCREEN.md §3): the phone that asks, the sealed deliveries, the requests, the proposals. -->
