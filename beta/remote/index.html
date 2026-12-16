@@ -251,6 +251,43 @@
   button.chip.on { color: var(--ink); background: var(--accent); border-color: var(--accent); }
   .fItem { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); }
   .fItem[data-feed-proj] { cursor: pointer; } .fItem[data-feed-proj]:hover .fWhat, .fItem[data-feed-proj]:focus .fWhat { text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; } .fItem[data-feed-proj]:focus { outline: 2px solid var(--accent-edge); outline-offset: 2px; border-radius: 6px; }
+  /* The workspace (docs/SCREEN.md §2.13): the projects beside, the chosen one as a conversation. */
+  button.chip .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 6px; vertical-align: 1px; } button.chip .dot.run { background: var(--accent); } button.chip .dot.wait { background: var(--amber); } button.chip.on .dot { background: var(--ink); }
+  button.chip .cNew { display: inline-block; margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--ink); font-size: .72rem; font-weight: 700; text-align: center; } button.chip.on .cNew { background: var(--ink); color: var(--accent); }
+  .wsGroup { display: none; }
+  .feedMain { min-width: 0; }
+  @media (min-width: 980px) {
+    .container.ws { max-width: 1040px; }
+    .container.ws #feed { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .container.ws #feed .feedHead { display: block; position: sticky; top: 8px; }
+    .container.ws #feedChips { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
+    .container.ws #feedChips button.chip { display: flex; align-items: center; text-align: left; border-radius: 10px; border-color: transparent; padding: 8px 10px; font-size: .9rem; min-height: 0; }
+    .container.ws #feedChips button.chip .cName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .container.ws #feedChips button.chip:not(.on):hover { background: var(--chip); color: var(--text); }
+    .container.ws .wsGroup { display: block; margin: 12px 10px 4px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  }
+  .talkHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; padding: 4px 0 10px; border-bottom: 1px solid var(--border); }
+  .talkHead b { font-size: 1.05rem; overflow-wrap: anywhere; } .talkBtns { display: flex; gap: 6px; flex-wrap: wrap; }
+  #feedList.talk { display: flex; flex-direction: column; }
+  .talkFlow { display: flex; flex-direction: column; gap: 10px; max-height: 62vh; overflow-y: auto; padding: 12px 2px; overscroll-behavior: contain; }
+  .talkFlow .fItem { border-top: 0; padding: 2px 0; opacity: .8; font-size: .85rem; } .talkFlow .fItem .av { width: 22px; height: 22px; font-size: .65rem; } .talkFlow .fItem .projChip { display: none; }
+  .tMsg { max-width: 86%; align-self: flex-start; min-width: 0; } .tMsg.me { align-self: flex-end; } .tMsg.tWork { width: 86%; }
+  .tWho { font-size: .75rem; color: var(--muted); margin: 0 4px 3px; } .tMsg.me .tWho { text-align: right; }
+  .tText { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; border-top-left-radius: 4px; padding: 9px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.45; }
+  .tMsg.me .tText { border-top-left-radius: 14px; border-top-right-radius: 4px; background: rgba(57,255,20,.08); border-color: var(--accent-edge); }
+  .tMsg.owner .tText { background: transparent; border-style: dashed; }
+  .tMsg.report .tText { border-left: 3px solid var(--amber); }
+  .tCard { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .tCard .tTitle { font-weight: 700; padding: 10px 12px 0; overflow-wrap: anywhere; } .tCard .tSay { padding: 4px 12px 0; color: var(--soft); font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tFrame { display: block; width: 100%; height: 340px; border: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 10px; background: #fff; }
+  .tExcerpt { margin: 10px 0 0; padding: 10px 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .85rem; color: var(--soft); }
+  .tFile { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; }
+  button.fChip { background: var(--chip); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; font-size: .8rem; font-weight: 500; min-height: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: grab; }
+  span.fChip { color: var(--soft); font-size: .8rem; overflow-wrap: anywhere; }
+  .fItem .fChips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .tBox { margin-top: 8px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); padding: 8px 10px; } .tBox.over { border-color: var(--accent); border-style: dashed; }
+  .tBox textarea { display: block; width: 100%; box-sizing: border-box; border: 0; background: transparent; color: var(--text); font: inherit; resize: none; outline: none; min-height: 44px; }
+  .tBoxRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .tBoxRow .small { flex: 1; min-width: 120px; margin: 0; }
   .fromFeed { outline: 2px solid var(--accent-edge); outline-offset: 3px; border-radius: 8px; }
   .fItem .av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--chip); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
   .fItem .av.me { background: rgba(57,255,20,.15); color: var(--accent-text); } .fItem .av.soon { background: rgba(251,191,36,.15); color: var(--amber); }
@@ -346,7 +383,7 @@
     <div class="homeStart" id="homeStart" hidden><div class="tile" id="homeAi"></div><div class="tile" id="homeProject"></div></div>
     <!-- What the agents are doing (docs/SCREEN.md §2.6): the projects' events, newest first; or three steps for a new owner. -->
     <div id="homeFirst" hidden></div>
-    <section id="feed" hidden><div class="feedHead"><h3>Vad som händer</h3><div class="chips" id="feedChips"></div></div><div id="feedList"></div></section>
+    <section id="feed" hidden><div class="feedHead"><h3>Vad som händer</h3><div class="chips" id="feedChips"></div></div><div class="feedMain"><div id="feedList"></div><div id="talkBox" hidden></div></div></section>
   </section>
 
   <!-- What waits for the owner's yes (docs/SCREEN.md §3): the phone that asks, the sealed deliveries, the requests, the proposals. -->

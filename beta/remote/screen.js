@@ -1271,6 +1271,25 @@
       "På datorn": "On the computer",
       "I Terminal": "In Terminal",
       "Vad som händer": "What's happening",
+      "Pågår": "Running",
+      "Väntar": "Waiting",
+      "Slut": "Ended",
+      "{n} nya": "{n} new",
+      "rapport": "report",
+      "klart arbete": "finished work",
+      "Ladda ner": "Download",
+      "Öppna stort": "Open large",
+      "Öppnas på datorn.": "Opens on the computer.",
+      "Dra filen till skrivbordet, eller tryck för att ladda ner.": "Drag the file to your desktop, or press to download.",
+      "Skriv till agenterna…": "Write to the agents…",
+      "AI:erna läser det nästa gång de arbetar.": "The AIs read it the next time they work.",
+      "AI:erna läser det nästa gång de arbetar. Släpp filer här för att lägga dem i projektet.": "The AIs read it the next time they work. Drop files here to put them in the project.",
+      "Lägg till fil": "Add a file",
+      "{name} är för stor: högst 8 MB här. Lägg den i projektets mapp.": "{name} is too big: at most 8 MB here. Put it in the project's folder.",
+      "{n} fil tillagd i projektet": "{n} file added to the project",
+      "{n} filer tillagda i projektet": "{n} files added to the project",
+      "Inget sagt än. Agenterna skriver här när de arbetar.": "Nothing said yet. The agents write here as they work.",
+      "Filen gick inte att läsa": "The file could not be read",
       "claude.ai": "claude.ai",
       "Claude Code": "Claude Code",
       "Codex": "Codex",
@@ -1502,6 +1521,15 @@
     [/^projektet är slut$/, () => "the project has ended"],
     [/^bara en bekräftad AI kan väljas$/, () => "only a confirmed AI can be chosen"],
     [/^projektet pågår inte$/, () => "the project is not running"],
+    [/^en anteckning kan inte börja med Ägaren: eller ha en rad som är en tidsrubrik$/, () => "a note cannot begin with Ägaren: or hold a line that is a time heading"],
+    [/^en rubrik på en rad, högst 120 tecken$/, () => "a title of one line, at most 120 characters"],
+    [/^filen finns inte i projektet$/, () => "the file is not in the project"],
+    [/^filen gick inte att läsa$/, () => "the file could not be read"],
+    [/^filens namn går inte att använda$/, () => "the file's name cannot be used"],
+    [/^högst 1 000 tecken$/, () => "at most 1,000 characters"],
+    [/^högst 8 MiB härifrån: lägg större filer i projektets mapp$/, () => "at most 8 MiB from here: put larger files in the project's folder"],
+    [/^skriv något, högst 4 000 tecken$/, () => "write something, at most 4,000 characters"],
+    [/^vilken fil\?$/, () => "which file?"],
     [/^uppdraget får vara högst 64 KiB$/, () => "the task may be at most 64 KiB"],
     [/^inget förslag väntar$/, () => "no proposal is waiting"],
     [/^den filen kan inte visas$/, () => "that file cannot be shown"],
@@ -3007,6 +3035,153 @@
     }
     return out;
   }
+  // ---- The workspace (docs/SCREEN.md §2.13): the projects beside the feed, and the chosen project as a
+  // conversation, oldest on top. Notes and reports are bubbles with who wrote them, a result an AI
+  // presented is a card with the page in a frame of DAP-Share's own viewer (no script, no network),
+  // every file can be downloaded or dragged out, and the box at the bottom takes the owner's own
+  // words and dropped files. ----
+  let talkSeen = {};            // per project: the time of the newest entry the owner has seen
+  try { talkSeen = JSON.parse(localStorage.getItem("beta-dap_talk_seen") || "{}") || {}; } catch (e) { talkSeen = {}; }
+  const talkUrls = {};          // viewer addresses, each good for five minutes: asked again after four
+  let talkAt = "";              // what the conversation showed last, to follow its end
+  const talkNew = (p) => {
+    const t = (p.talk || []).filter((e) => !(e.who === "me" && e.by === "owner"));
+    if (!t.length) return 0;
+    if (talkSeen[p.id] === undefined) { talkSeen[p.id] = t[0].at; return 0; }
+    return t.filter((e) => e.at > talkSeen[p.id]).length;
+  };
+  const talkWho = (p, e) => (e.by === "owner" ? (e.who === "me" ? tr("Du") : p.friend_name) : e.who === "me" ? tr("Din AI") : tr("{name}s AI", { name: p.friend_name }));
+  const talkChip = (p, path) => {
+    const name = path.replace(/^.*\//, "");
+    return projCan(p, "projects/download")
+      ? `<button class="fChip" draggable="true" data-talk="download" data-talk-file="${esc(path)}" data-proj-id="${esc(p.id)}" title="${esc(tr("Dra filen till skrivbordet, eller tryck för att ladda ner."))}">${esc(name)}</button>`
+      : `<span class="fChip">${esc(name)}</span>`;
+  };
+  function talkEntry(p, e, frame) {
+    const cls = "tMsg " + (e.who === "me" ? "me" : "friend") + (e.by === "owner" ? " owner" : "");
+    const who = `<div class="tWho">${esc(talkWho(p, e))}${e.kind === "report" ? " · " + esc(tr("rapport")) : e.kind === "present" ? " · " + esc(tr("klart arbete")) : ""} · ${esc(aiWhen(e.at))}</div>`;
+    if (e.kind !== "present") return `<div class="${cls}${e.kind === "report" ? " report" : ""}" data-talk-kind="${esc(e.kind)}">${who}<div class="tText">${esc(e.text || "")}${e.cut ? " …" : ""}</div></div>`;
+    const id = esc(p.id), path = esc(e.path);
+    let shown = "";
+    if (e.view === "html") shown = frame ? `<iframe class="tFrame" sandbox="" referrerpolicy="no-referrer" title="${esc(e.title || "")}" data-talk-frame="${path}" data-talk-sha="${esc(e.sha256 || "")}" data-proj-id="${id}"></iframe>` : "";
+    else if (e.view === "text" && e.excerpt) shown = `<pre class="tExcerpt">${esc(e.excerpt)}</pre>`;
+    const big = e.view === "html" && projCan(p, "projects/view") ? `<button class="quiet tiny" data-proj="view" data-proj-id="${id}" data-path="${path}">${esc(tr("Öppna stort"))}</button>` : "";
+    const dl = projCan(p, "projects/download") ? `<button class="quiet tiny" data-talk="download" data-path="${path}" data-proj-id="${id}">${esc(tr("Ladda ner"))}</button>` : "";
+    const away = e.view === "html" && !projCan(p, "projects/view") ? `<span class="small">${esc(tr("Öppnas på datorn."))}</span>` : "";
+    return `<div class="${cls} tWork" data-talk-kind="present">${who}<div class="tCard"><div class="tTitle">${esc(e.title || "")}</div>${e.text ? `<div class="tSay">${esc(e.text)}</div>` : ""}${shown}`
+      + `<div class="tFile">${talkChip(p, e.path)}<span class="small">${esc(kb(e.size || 0))}</span>${dl}${big}${away}</div></div></div>`;
+  }
+  function talkHtml(p) {
+    const id = esc(p.id);
+    const head = `<div class="talkHead"><div><b>${esc(p.name || "")}</b>${working(p)}<div class="fDetail">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }) + (waitAi(p) ? " · " + waitAi(p) : ""))}</div></div>`
+      + `<div class="talkBtns"><button class="quiet tiny" data-proj="go" data-proj-id="${id}">${esc(tr("Öppna projektet"))}</button>${p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" data-proj="folder" data-proj-id="${id}">${esc(tr("Visa i Finder"))}</button>` : ""}</div></div>`;
+    let items = [];
+    // the newest four pages are shown in place; older ones open large
+    let frames = projCan(p, "projects/view") ? 4 : 0;
+    (p.talk || []).forEach((e) => { const frame = e.kind === "present" && e.view === "html" && frames > 0; if (frame) frames -= 1; items.push({ at: e.at, html: talkEntry(p, e, frame) }); });
+    (p.feed || []).forEach((e) => {
+      if (e.kind === "note" || e.kind === "report") return;
+      const l = feedLine(p, e);
+      if (!l) return;
+      if (e.kind === "file" && projCan(p, "projects/download")) l.html = l.html.replace(/<div class="fDetail">[\s\S]*?<\/div>/, `<div class="fChips">${(e.paths || []).map((x) => talkChip(p, x)).join("")}</div>`);
+      items.push(l);
+    });
+    items.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
+    items = items.concat(feedSoon(p));
+    return head + `<div class="talkFlow" id="talkFlow">${items.map((x) => x.html).join("") || `<div class="empty">${esc(tr("Inget sagt än. Agenterna skriver här när de arbetar."))}</div>`}</div>`;
+  }
+  const talkUrlOk = (u, kind) => typeof u === "string" && new RegExp("^http://127\\.0\\.0\\.1:\\d+/" + kind + "/[A-Za-z0-9_-]+$").test(u);
+  // An address at the viewer for a page (view) or a file to save (download), asked once and kept four minutes.
+  function talkUrl(id, path, kind, sha) {
+    const key = kind + "|" + id + "|" + path + "|" + (sha || "");
+    const had = talkUrls[key];
+    if (had && Date.now() - had.at < 240000) return had.wait || Promise.resolve(had.url);
+    const wait = api("POST", kind === "v" ? "projects/view" : "projects/download", { id, path }).then((r) => {
+      const url = r && talkUrlOk(r.url, kind) ? r.url : null;
+      talkUrls[key] = { at: url ? Date.now() : 0, url, name: r && r.name };
+      return url;
+    }, () => { delete talkUrls[key]; return null; });
+    talkUrls[key] = { at: Date.now(), wait };
+    return wait;
+  }
+  function talkFrames() {
+    const frames = document.querySelectorAll("#feedList iframe[data-talk-frame]");
+    for (let i = 0; i < frames.length; i++) {
+      const f = frames[i];
+      if (f.getAttribute("src") || f.dapAsked) continue;
+      f.dapAsked = true;
+      talkUrl(f.getAttribute("data-proj-id"), f.getAttribute("data-talk-frame"), "v", f.getAttribute("data-talk-sha")).then((url) => { if (url && f.isConnected !== false) f.setAttribute("src", url); });
+    }
+  }
+  async function talkPress(b, d) {
+    const p = projById(feedFilter);
+    if (d.talk === "download") {
+      const path = d.path || d.talkFile;
+      const url = await talkUrl(d.projId, path, "d");
+      if (!url) return toast(tr("Gick inte: ") + trServer("den filen kan inte visas"));
+      const a = document.createElement("a");
+      a.href = url; a.download = path.replace(/^.*\//, ""); a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+      return;
+    }
+    if (!p) return;
+    if (d.talk === "send") {
+      const box = $("talkText"), text = box ? box.value.trim() : "";
+      if (!text) return;
+      let r = null;
+      try { r = await post("projects/note", { id: p.id, text }); } catch (e) { r = { error: tr("datorn svarar inte") }; }
+      if (!r || r.error || r.ok === false) return toast(tr("Gick inte: ") + trServer((r && (r.error || r.reason)) || ""));
+      box.value = "";
+      talkAt = "";
+      return refresh(true);
+    }
+    if (d.talk === "pick") { const f = $("talkFile"); if (f) f.click(); }
+  }
+  // Files dropped on the conversation, or picked in its box: each into the project's files/ (own screen only).
+  async function talkDrop(files) {
+    const p = projById(feedFilter);
+    if (!p || !projCan(p, "projects/drop") || !files || !files.length) return;
+    let n = 0;
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      if (f.size > 8 * 1048576) { toast(tr("{name} är för stor: högst 8 MB här. Lägg den i projektets mapp.", { name: f.name })); continue; }
+      const b64 = await new Promise((resolve) => { const r = new FileReader(); r.onload = () => resolve(String(r.result).replace(/^[^,]*,/, "")); r.onerror = () => resolve(null); r.readAsDataURL(f); });
+      if (b64 === null) { toast(tr("Filen gick inte att läsa")); continue; }
+      let r = null;
+      try { r = await api("POST", "projects/drop", { id: p.id, name: f.name, base64: b64 }); } catch (e) { r = { error: tr("datorn svarar inte") }; }
+      if (!r || r.error || r.ok === false) { toast(tr("Gick inte: ") + trServer((r && (r.error || r.reason)) || "")); continue; }
+      n += 1;
+    }
+    if (n) toast(tr(n === 1 ? "{n} fil tillagd i projektet" : "{n} filer tillagda i projektet", { n }));
+    talkAt = "";
+    return refresh(true);
+  }
+  document.addEventListener("dragstart", (e) => {
+    const el = e.target && e.target.closest ? e.target.closest("[data-talk-file]") : null;
+    if (!el || !e.dataTransfer) return;
+    const path = el.getAttribute("data-talk-file"), name = path.replace(/^.*\//, "");
+    const had = talkUrls["d|" + el.getAttribute("data-proj-id") + "|" + path + "|"];
+    e.dataTransfer.effectAllowed = "copy";
+    e.dataTransfer.setData("text/plain", name);
+    // Chrome saves the file where it is dropped; elsewhere the press on the chip downloads it
+    if (had && had.url && Date.now() - had.at < 240000) e.dataTransfer.setData("DownloadURL", "application/octet-stream:" + name.replace(/:/g, "_") + ":" + had.url);
+  });
+  // The address is ready before a drag begins: asked when the pointer comes over the chip.
+  document.addEventListener("mouseover", (e) => {
+    const el = e.target && e.target.closest ? e.target.closest("button[data-talk-file]") : null;
+    if (el && !el.dapAsked) { el.dapAsked = true; talkUrl(el.getAttribute("data-proj-id"), el.getAttribute("data-talk-file"), "d"); }
+  });
+  const talkOver = (e) => {
+    const p = projById(feedFilter);
+    const types = e.dataTransfer ? Array.prototype.slice.call(e.dataTransfer.types || []) : [];
+    return p && projCan(p, "projects/drop") && types.indexOf("Files") !== -1 && e.target && e.target.closest && e.target.closest("#feed .feedMain") ? p : null;
+  };
+  document.addEventListener("dragover", (e) => { const on = !!talkOver(e); if (on) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } const box = $("talkDrop"); if (box) box.classList.toggle("over", on); });
+  document.addEventListener("dragleave", (e) => { const box = $("talkDrop"); if (box && !e.relatedTarget) box.classList.remove("over"); });
+  document.addEventListener("drop", (e) => { if (!talkOver(e)) return; e.preventDefault(); const box = $("talkDrop"); if (box) box.classList.remove("over"); talkDrop(e.dataTransfer.files); });
+  document.addEventListener("change", (e) => { if (e.target && e.target.id === "talkFile") { const files = Array.prototype.slice.call(e.target.files || []); e.target.value = ""; talkDrop(files); } });
+  // Enter sends what stands in the box; Shift+Enter is a new line.
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target && e.target.id === "talkText") { e.preventDefault(); talkPress(null, { talk: "send" }); } });
   function renderFeed(first) {
     const rows = Array.isArray(state.projects) ? state.projects : [];
     const withFeed = rows.filter((p) => (p.feed || []).length);
@@ -3021,8 +3196,37 @@
     soon.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
     const show = !first && (items.length || soon.length || withFeed.length || rows.filter((p) => p.state === "started").length);
     $("feed").hidden = !show;
+    const shell = document.querySelector(".container");
+    if (shell) shell.classList.toggle("ws", !!show && view === "home");
     if (!show) return;
-    setHtml($("feedChips"), withFeed.length > 1 ? `<button class="chip${feedFilter ? "" : " on"}" data-feed-filter="">${esc(tr("Alla"))}</button>` + withFeed.map((p) => `<button class="chip${feedFilter === p.id ? " on" : ""}" data-feed-filter="${esc(p.id)}">${esc(p.name || "")}</button>`).join("") : "");
+    // The projects beside (§2.13): Alla, then those that run, those that wait, those that ended.
+    const listed = rows.filter((p) => (p.feed || []).length || Array.isArray(p.talk));
+    const chosen = feedFilter ? rows.filter((p) => p.id === feedFilter)[0] : null;
+    const group = (p) => (p.state === "started" || p.state === "starting" ? 0 : p.state === "sent" || p.state === "paused" ? 1 : 2);
+    const chip = (p) => { const n = feedFilter === p.id ? 0 : talkNew(p); return `<button class="chip${feedFilter === p.id ? " on" : ""}" data-feed-filter="${esc(p.id)}"><i class="dot ${["run", "wait", "end"][group(p)]}"></i><span class="cName">${esc(p.name || "")}</span>${n ? `<span class="cNew" title="${esc(tr("{n} nya", { n }))}">${n}</span>` : ""}</button>`; };
+    setHtml($("feedChips"), listed.length > 1 || (listed.length === 1 && Array.isArray(listed[0].talk)) ? `<button class="chip${feedFilter ? "" : " on"}" data-feed-filter=""><span class="cName">${esc(tr("Alla"))}</span></button>`
+      + ["Pågår", "Väntar", "Slut"].map((word, g) => { const of = listed.filter((p) => group(p) === g); return of.length ? `<span class="wsGroup">${esc(tr(word))}</span>` + of.map(chip).join("") : ""; }).join("") : "");
+    const talk = !!(chosen && Array.isArray(chosen.talk));
+    $("feedList").classList.toggle("talk", talk);
+    const box = $("talkBox");
+    if (talk) {
+      setHtml($("feedList"), talkHtml(chosen));
+      const canNote = projCan(chosen, "projects/note"), canDrop = projCan(chosen, "projects/drop");
+      box.hidden = !canNote;
+      setHtml(box, canNote ? `<div class="tBox" id="talkDrop" data-talk-box="${esc(chosen.id)}"><textarea id="talkText" rows="2" maxlength="4000" placeholder="${esc(tr("Skriv till agenterna…"))}" aria-label="${esc(tr("Skriv till agenterna…"))}"></textarea>`
+        + `<div class="tBoxRow"><span class="small">${esc(tr(canDrop ? "AI:erna läser det nästa gång de arbetar. Släpp filer här för att lägga dem i projektet." : "AI:erna läser det nästa gång de arbetar."))}</span>`
+        + `${canDrop ? `<button class="quiet tiny" data-talk="pick">${esc(tr("Lägg till fil"))}</button><input type="file" id="talkFile" multiple hidden>` : ""}<button class="tiny" id="talkSend" data-talk="send">${esc(tr("Skicka"))}</button></div></div>` : "");
+      talkFrames();
+      // the newest is at the bottom: follow it when the conversation opens and when something new came
+      const newest = chosen.id + "|" + ((chosen.talk[0] || {}).at || "") + "|" + (((chosen.feed || [])[0] || {}).at || "");
+      const flow = $("talkFlow");
+      if (flow && talkAt !== newest) { talkAt = newest; flow.scrollTop = flow.scrollHeight; }
+      const seen = (chosen.talk[0] || {}).at;
+      if (seen && talkSeen[chosen.id] !== seen) { talkSeen[chosen.id] = seen; try { localStorage.setItem("beta-dap_talk_seen", JSON.stringify(talkSeen)); } catch (e) {} }
+      return;
+    }
+    box.hidden = true;
+    talkAt = "";
     // First, one line for each project that runs, with the agents working (SCREEN.md §2.9).
     const running = rows.filter((p) => p.state === "started" && (!feedFilter || p.id === feedFilter)).map((p) => ({ html: `<div class="fItem" role="button" tabindex="0" data-feed-proj="${esc(p.id)}" data-feed-kind="running"><span class="av">${esc((p.name || "?").slice(0, 1).toUpperCase())}</span><div class="fBody"><div class="fWhat">${esc(p.name || "")}${working(p)}</div><div class="fDetail">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }) + (waitAi(p) ? " · " + waitAi(p) : ""))}</div></div></div>` }));
     setHtml($("feedList"), running.concat(soon, items.slice(0, 30)).map((x) => x.html).join("") || `<div class="empty">${esc(tr("Inget har hänt än."))}</div>`);
@@ -4267,6 +4471,7 @@
     if (d.af) return afPress(b, d); // docs/SCREEN.md §2.7: Koppla en AI, in steps
     if (d.np) return npPress(b, d); // docs/SCREEN.md §2.8: Nytt projekt, in steps
     if (d.gh) return ghPress(b, d); // docs/GITHUB.md: a repository in a project
+    if (d.talk) return talkPress(b, d); // docs/SCREEN.md §2.13: the conversation's own presses
     if (d.feedFilter !== undefined) { feedFilter = d.feedFilter; return refresh(true); }
     if (d.folder) return openFolder(d.folder);
     if (d.stepGo) return setStep(Number(d.stepGo));
