@@ -910,7 +910,7 @@
       "Görs vid datorn: ha den framför dig.": "Done at the computer: have it in front of you.",
       "Din AI når aldrig knappen, slussen, vännerna eller innehållet, utom i de projekt du väljer den för, när ni båda startat dem. Lägg aldrig båda raderna i samma AI.": "Your AI never reaches the button, the airlock, your friends or the content, except in the projects you choose it for, once you have both started them. Never put both lines into the same AI.",
       "Koppla en AI till ett projekt": "Connect an AI to a project",
-      "Claude-appen, Codex, Claude Code": "The Claude app, Codex, Claude Code",
+      "Claude-appen, Codex, Claude Code, Antigravity": "The Claude app, Codex, Claude Code, Antigravity",
       "Hjälp för min AI": "Help for my AI",
       "Din AI-agent i Claude eller Codex": "Your AI agent in Claude or Codex",
       "Raderna som låter en modell tala med agenten på den här datorn. Den når aldrig knappen, slussen, vännerna eller innehållet, utom filerna i ditt bibliotek om du tillåtit det. Lägg aldrig båda i samma AI.": "The lines that let a model talk to the agent on this computer. It never reaches the button, the airlock, your friends or the contents, except the files in your library if you allowed it. Never put both in the same AI.",
@@ -1042,6 +1042,8 @@
       "Du har lagt båda DAP-Share-raderna i samma AI. Ta bort en av dem.": "You put both DAP-Share lines into the same AI. Remove one of them.",
       "Du har två DAP-Share-projekt i samma AI-app. En app kan bara ha ett projekt åt gången.": "You have two DAP-Share projects in the same AI app. One app can only have one project at a time.",
       "Ja, stoppa": "Yes, stop",
+      "På datorn, med en rad": "On the computer, with a line",
+      "Klistra in i Antigravity: MCP Servers → View raw config, inuti \"mcpServers\". Finns inget \"mcpServers\" i filen: använd den första under Visa båda formerna, hela, i stället. Spara och tryck Refresh.": "Paste into Antigravity: MCP Servers → View raw config, inside \"mcpServers\". If the file has no \"mcpServers\": use the first one under Show both forms, whole, instead. Save and press Refresh.",
       "Ta bort projektet": "Delete project",
       "Ta bort projektet härifrån? Mappen blir kvar.": "Delete the project from here? The folder stays.",
       "Ta bort projektet? Det avslutas för er båda och försvinner härifrån. Mappen blir kvar.": "Delete the project? It ends for you both and goes from this screen. The folder stays.",
@@ -1254,6 +1256,7 @@
       "claude.ai": "claude.ai",
       "Claude Code": "Claude Code",
       "Codex": "Codex",
+      "Antigravity": "Antigravity",
       "Din AI når aldrig knappen, slussen, vännerna eller innehållet, utom i de projekt du väljer den för, när ni båda startat dem.": "Your AI never reaches the button, the airlock, your friends or the content, except in the projects you choose it for, once you have both started them.",
   };
   const tr = (sv, vars) => {
@@ -2690,7 +2693,7 @@
   const aiConfirmed = () => aiConns().filter((c) => c.confirmed);
   // Where the owner's AI sends what it reads (§4.4), by the connection's kind; a kind not known names no company.
   // The app the owner makes the scheduled task in, by the connection's vendor (§5.1).
-  const AI_APP = { claude: "Claude-appen", "claude-code": "Claude Code", codex: "Codex", chatgpt: "ChatGPT", perplexity: "Perplexity" };
+  const AI_APP = { claude: "Claude-appen", "claude-code": "Claude Code", codex: "Codex", antigravity: "Antigravity", chatgpt: "ChatGPT", perplexity: "Perplexity" };
   // The app a project's AI runs in, as the schedule and stop lines name it. Through the AI door Claude is
   // "Claude" (its cloud, not the Mac app), and a connection the door could not name (no CIMD client id yet,
   // so vendor "other") whose callback came from claude.ai is Claude too (step 7's review). "" when unknown.
@@ -2701,7 +2704,7 @@
     if (!vendor) return "";
     return remote && vendor === "claude" ? "Claude" : tr(AI_APP[vendor]);
   }
-  const AI_COMPANY = { claude: "Anthropic", "claude-code": "Anthropic", codex: "OpenAI", chatgpt: "OpenAI", perplexity: "Perplexity" };
+  const AI_COMPANY = { claude: "Anthropic", "claude-code": "Anthropic", codex: "OpenAI", antigravity: "Google", chatgpt: "OpenAI", perplexity: "Perplexity" };
   // The words of the bridges' config check (§1.1 item 1), by what the agent found.
   const AI_CONFIG = { both: "Du har lagt båda DAP-Share-raderna i samma AI. Ta bort en av dem.", two: "Du har två DAP-Share-projekt i samma AI-app. En app kan bara ha ett projekt åt gången." };
   const aiDay = (iso) => projDay(iso);
@@ -2827,18 +2830,19 @@
   // The line made once (§1.3, §1.1 item 3): the claude_desktop_config.json entry, or the Codex section.
   function aiLineHtml(r) {
     const vendor = r.connection ? r.connection.vendor : "other";
-    const codex = vendor === "codex", code = vendor === "claude-code";
-    // Claude Code takes a command; Claude Desktop the inside of "mcpServers"; Codex its TOML (§1.1 item 3).
+    const codex = vendor === "codex", code = vendor === "claude-code", anti = vendor === "antigravity";
+    // Antigravity takes the whole JSON or the inside of "mcpServers", as Claude Desktop does. Claude Code takes a command; Claude Desktop the inside of "mcpServers"; Codex its TOML (§1.1 item 3).
     const text = codex ? r.toml : code ? (r.cli || r.json) : (r.entry || r.json);
     const how = codex ? "Klistra in i ~/.codex/config.toml och starta om Codex."
       : code ? "Kör raden i Terminal och starta om Claude Code."
+      : anti ? "Klistra in i Antigravity: MCP Servers → View raw config, inuti \"mcpServers\". Finns inget \"mcpServers\" i filen: använd den första under Visa båda formerna, hela, i stället. Spara och tryck Refresh."
       : "Klistra in i Claude Desktop: Settings → Developer → Edit Config, inuti \"mcpServers\". Finns inget \"mcpServers\" i filen: använd den första under Visa båda formerna, hela, i stället. Spara och starta om Claude.";
     return `<div class="paused"><span>${esc(tr("Raden visas bara nu. Den är nyckeln för den här AI:n."))}</span></div>`
       + `<p class="small">${esc(tr(how))}</p>`
       + (r.replace ? `<p class="small" id="aiReplace"><b>${esc(tr("Den här AI:n har redan en dap-share-projects-rad: ersätt den gamla raden med den här, lägg inte till en till."))}</b></p>` : "")
       + `<pre class="qr" id="aiLineText">${esc(text || "")}</pre>`
       + `<div class="projBtns"><button id="aiCopyBtn" data-ai="copy">${esc(tr("Kopiera raden"))}</button> <button class="quiet" data-ai="line_done">${esc(tr("Klar"))}</button></div>`
-      + (codex || code ? "" : `<p class="small" id="aiAllow">${esc(tr("Claude kan fråga innan den skriver. Välj Tillåt alltid för DAP-Share om du vill slippa."))}</p>`)
+      + (codex || code || anti ? "" : `<p class="small" id="aiAllow">${esc(tr("Claude kan fråga innan den skriver. Välj Tillåt alltid för DAP-Share om du vill slippa."))}</p>`)
       + `<p class="small">${esc(tr("Be sedan din AI: kör dap_whoami. Svara här på datorn när den har gjort det."))}</p>`
       + `<details class="opts"><summary>${esc(tr("Visa båda formerna"))}</summary><pre class="qr">${esc(r.json || "")}</pre><pre class="qr">${esc(r.toml || "")}</pre></details>`;
   }
@@ -2993,7 +2997,9 @@
     { v: "claude", name: "claude.ai", sub: "Webben, och Claude-appen i telefonen", logo: "aiHowClaude" },
     { v: "claude-app", name: "Claude-appen", sub: "På datorn", logo: "aiHowClaude" },
     { v: "claude-code", name: "Claude Code", sub: "I Terminal", logo: "aiHowClaude" },
-    { v: "codex", name: "Codex", sub: "I Terminal", logo: "aiHowCodex" }];
+    { v: "codex", name: "Codex", sub: "I Terminal", logo: "aiHowCodex" },
+    // Antigravity runs on this computer and takes a line, not the door (its sign-in to a remote server is not checked).
+    { v: "antigravity", name: "Antigravity", sub: "På datorn, med en rad", logo: "aiHowAntigravity" }];
   function afStart() {
     if (!state || !state.ai || !aiOwn(!!state.me.remote)) return toast(tr("Görs vid datorn: ha den framför dig."));
     af = { step: 1, app: null, known: aiConfirmed().map((c) => c.id), conn: null, drawn: "" };
@@ -3072,7 +3078,9 @@
       case "start": return afStart();
       case "close": af = null; return go("home");
       case "back": af.step = Math.max(1, af.step - 1); af.asked = false; break;
-      case "vendor": af.app = d.v; af.step = 2; break;
+      case "vendor":
+        if (d.v === "antigravity") { af = null; aiFresh = null; go("ailocal"); $("aiVendorIn").value = "antigravity"; return refresh(true); }
+        af.app = d.v; af.step = 2; break;
       case "next": af.step += 1; break;
       case "copy_url": { const ok = await copyText(afUrl()); toast(tr(ok ? "Kopierat." : "Markera raderna och kopiera dem själv")); if (ok) af.step = 3; break; }
       case "copy_cmd": case "copy_code": case "copy_hello": { const el = $(d.af === "copy_cmd" ? "afCmd" : d.af === "copy_code" ? "afCode" : "afHello"); const ok = el ? await copyText(el.textContent) : false; toast(tr(ok ? "Kopierat." : "Markera raderna och kopiera dem själv")); return; }
