@@ -45,6 +45,26 @@
       "{name}s AI läser det när den arbetar nästa gång.": "{name}'s AI reads it when it next works.",
       "Kopierar texten som väcker din AI. Klistra in den i din AI.": "Copies the text that wakes your AI. Paste it into your AI.",
       "Väck min AI nu": "Wake my AI now",
+      "Väck min AI direkt": "Wake my AI at once",
+      "När det här är inställt väcks din AI när du skriver i ett projekt och trycker Skicka, och av knappen Väck min AI nu. Inget att klistra in i Claude.": "Once this is set, your AI is woken when you write in a project and press Send, and by the button Wake my AI now. Nothing to paste into Claude.",
+      "Öppna din schemalagda uppgift i Claude (claude.ai/code/routines) och tryck Edit.": "Open your scheduled task in Claude (claude.ai/code/routines) and press Edit.",
+      "Tryck + vid Trigger, välj API och tryck Generate token.": "Press + at Trigger, choose API and press Generate token.",
+      "Kopiera adressen och nyckeln som Claude visar, och klistra in dem här. Nyckeln visas bara en gång.": "Copy the address and the key that Claude shows, and paste them here. The key is shown only once.",
+      "adressen, https://api.anthropic.com/…/fire": "the address, https://api.anthropic.com/…/fire",
+      "nyckeln, sk-ant-oat01-…": "the key, sk-ant-oat01-…",
+      "Nyckeln sparas bara på den här datorn och skickas bara till Claude. Ge uppgiften bara DAP-Share som koppling.": "The key is saved only on this computer and sent only to Claude. Give the task only DAP-Share as a connector.",
+      "Ta bort väckningen": "Remove the waking",
+      "Din AI väcks när du skickar.": "Your AI is woken when you send.",
+      "Senaste väckningen gick inte: ": "The last waking did not work: ",
+      "Startar din schemalagda uppgift i Claude nu.": "Starts your scheduled task in Claude now.",
+      "Inställt": "Set",
+      "Inte inställt": "Not set",
+      "Senast väckt {time}.": "Last woken {time}.",
+      "Klistra in både adressen och nyckeln.": "Paste both the address and the key.",
+      "Sparat. Tryck Väck min AI nu för att prova.": "Saved. Press Wake my AI now to try it.",
+      "Din AI är väckt. Den svarar om någon minut.": "Your AI is awake. It answers within a minute or so.",
+      "Din AI väcktes nyss. Vänta {n} sekunder.": "Your AI was just woken. Wait {n} seconds.",
+      "Din AI väcks nu. Den svarar om någon minut.": "Your AI is being woken. It answers within a minute or so.",
       "Sida": "Page",
       "Bild": "Picture",
       "Text": "Text",
@@ -1340,6 +1360,15 @@
   // What the agent says in its reports is Swedish, from a small fixed set of phrases (rules and reviewer).
   // In English they are rewritten here; anything not recognised is shown as it came.
   const SERVER_EN = [
+    [/^uppgiften\ är\ pausad\ i\ Claude$/, () => "the task is paused in Claude"],
+    [/^nyckeln\ gäller\ inte\ längre:\ gör\ en\ ny\ i\ Claude$/, () => "the key is no longer valid: make a new one in Claude"],
+    [/^uppgiften\ finns\ inte\ längre\ i\ Claude$/, () => "the task no longer exists in Claude"],
+    [/^Claude\ tar\ inte\ fler\ väckningar\ just\ nu$/, () => "Claude takes no more wakings right now"],
+    [/^Claude\ svarade\ inte\ som\ väntat$/, () => "Claude did not answer as expected"],
+    [/^Claude\ svarar\ inte$/, () => "Claude does not answer"],
+    [/^väckningen\ är\ inte\ inställd$/, () => "the waking is not set"],
+    [/^adressen\ ska\ vara\ den\ som\ Claude\ visar\ för\ uppgiften$/, () => "the address must be the one Claude shows for the task"],
+    [/^nyckeln\ ska\ vara\ den\ som\ Claude\ visar\ en\ gång$/, () => "the key must be the one Claude shows once"],
     [/^GitHub\ är\ inte\ påslaget\ i\ den\ här\ versionen$/, () => "GitHub is not switched on in this version"],
     [/^repot\ går\ inte\ att\ läsa$/, () => "the repository cannot be read"],
     [/^projektet\ har\ inget\ repo$/, () => "the project has no repository"],
@@ -2906,6 +2935,7 @@
       $("aiHelpDown").hidden = !!st.door.available;
     }
     $("aiPanel").hidden = !st;
+    renderWake();
     if (!st) { if (view === "ailocal" || (view === "aihelp" && !helpRow)) go("connect"); return; }
     $("aiAtComputer").hidden = !own;
     setHtml($("aiConfigLine"), aiConfigHtml());
@@ -3177,6 +3207,7 @@
       if (!r || r.error || r.ok === false) return toast(tr("Gick inte: ") + trServer((r && (r.error || r.reason)) || ""));
       box.value = "";
       talkAt = "";
+      if (r.woke) toast(tr("Din AI väcks nu. Den svarar om någon minut."));
       return refresh(true);
     }
     if (d.talk === "pick") { const f = $("talkFile"); if (f) f.click(); }
@@ -3273,10 +3304,60 @@
   }
   // The line under the box: when the owner's AI reads what is written, and the text that wakes it now.
   function talkReads(p) {
-    if (p.state !== "started" || !p.ai || !(p.ai.next_report_at || p.ai.schedule)) return "";
+    if (p.state !== "started" || !p.ai) return "";
+    const friend = tr("{name}s AI läser det när den arbetar nästa gång.", { name: p.friend_name });
+    // docs/SCREEN.md §2.18: once the waking is set, Skicka wakes the owner's AI and the button does it at once.
+    if (state.wake && state.wake.set) {
+      const bad = state.wake.last_ok === false && state.wake.why ? " " + tr("Senaste väckningen gick inte: ") + trServer(state.wake.why) + "." : "";
+      return `<div id="talkReads"><span>◷ ${esc(tr("Din AI väcks när du skickar.") + " " + friend + bad)}</span>`
+        + `<button class="quiet tiny" id="talkWake" data-wake="fire" title="${esc(tr("Startar din schemalagda uppgift i Claude nu."))}">${esc(tr("Väck min AI nu"))}</button></div>`;
+    }
+    if (!(p.ai.next_report_at || p.ai.schedule)) return "";
     const when = p.ai.next_report_at ? tr("Din AI läser det vid nästa körning, omkring {time}.", { time: aiWhen(p.ai.next_report_at) }) : tr("Din AI läser det nästa gång den arbetar.");
-    return `<div id="talkReads"><span>◷ ${esc(when + " " + tr("{name}s AI läser det när den arbetar nästa gång.", { name: p.friend_name }))}</span>`
+    return `<div id="talkReads"><span>◷ ${esc(when + " " + friend)}</span>`
       + (p.ai.schedule ? `<button class="quiet tiny" id="talkWake" data-proj="wake" data-proj-id="${esc(p.id)}" title="${esc(tr("Kopierar texten som väcker din AI. Klistra in den i din AI."))}">${esc(tr("Väck min AI nu"))}</button>` : "") + `</div>`;
+  }
+  // The card under *Koppla en AI* (§2.18): the form on the computer's own screen; elsewhere only that it is set.
+  function renderWake() {
+    const w = state.wake, card = $("wakeCard");
+    if (!card) return;
+    // the address and the key are set on the computer's own screen only; a paired phone may wake once they are
+    const own = !state.me.remote && !state.me.device && !state.me.owner_page;
+    card.hidden = !w || !(own || w.set);
+    if (card.hidden) return;
+    $("wakeState").textContent = w.set ? tr("Inställt") : tr("Inte inställt");
+    $("wakeForm").hidden = !own || !!w.set;
+    $("wakeSet").hidden = !w.set;
+    $("wakeRemove").hidden = !own;
+    const why = $("wakeWhy");
+    why.hidden = !(w.set && w.last_at);
+    if (!why.hidden) why.textContent = w.last_ok === false ? tr("Senaste väckningen gick inte: ") + trServer(w.why || "") + "." : tr("Senast väckt {time}.", { time: aiWhen(w.last_at) });
+  }
+  async function wakePress(b, d) {
+    let r = null;
+    if (d.wake === "set") {
+      const url = $("wakeUrl").value.trim(), token = $("wakeToken").value.trim();
+      if (!url || !token) return toast(tr("Klistra in både adressen och nyckeln."));
+      try { r = await post("wake/set", { url, token }); } catch (e) { r = { error: tr("datorn svarar inte") }; }
+      if (!r || r.error || r.ok === false) return toast(tr("Gick inte: ") + trServer((r && (r.error || r.reason)) || ""));
+      $("wakeUrl").value = ""; $("wakeToken").value = "";
+      toast(tr("Sparat. Tryck Väck min AI nu för att prova."));
+      return refresh(true);
+    }
+    if (d.wake === "remove") {
+      try { r = await post("wake/remove", {}); } catch (e) { r = null; }
+      if (!r || r.error || r.ok === false) return toast(tr("Gick inte: ") + trServer((r && (r.error || r.reason)) || tr("datorn svarar inte")));
+      return refresh(true);
+    }
+    if (d.wake === "fire") {
+      b.disabled = true;
+      try { r = await post("wake/fire", {}); } catch (e) { r = { error: tr("datorn svarar inte") }; }
+      b.disabled = false;
+      if (!r || r.error || r.ok === false) toast(tr("Gick inte: ") + trServer((r && (r.error || r.reason)) || ""));
+      else if (r.woke) toast(tr("Din AI är väckt. Den svarar om någon minut."));
+      else toast(tr("Din AI väcktes nyss. Vänta {n} sekunder.", { n: r.wait || 60 }));
+      return refresh(true);
+    }
   }
   // The right-hand panel: each opened file a tab, shown by the computer's viewer in a frame without script or network.
   let panelTabs = [], panelOn = -1;   // { id, path, kind, url, at, wait }
@@ -3451,16 +3532,17 @@
     $("feed").hidden = !show;
     if (!show) document.body.classList.remove("chat", "chatSide");
     if (!show) return;
-    // The projects beside (§2.13): Alla, then those that run, those that wait, those that ended.
+    // The projects beside (§2.13; no Alla, §2.17): those that run, those that wait, those that ended.
     const listed = rows.filter((p) => (p.feed || []).length || Array.isArray(p.talk));
     const chosen = feedFilter ? rows.filter((p) => p.id === feedFilter)[0] : null;
     const group = (p) => (p.state === "started" || p.state === "starting" ? 0 : p.state === "sent" || p.state === "paused" ? 1 : 2);
     const chip = (p) => { const n = feedFilter === p.id ? 0 : talkNew(p); return `<button class="chip${feedFilter === p.id ? " on" : ""}" data-feed-filter="${esc(p.id)}"><i class="dot ${["run", "wait", "end"][group(p)]}"></i><span class="cText"><span class="cName">${esc(p.name || "")}</span><span class="cSub">${esc(tr("med {name}", { name: p.friend_name }) + " · " + (together(p) ? tr("båda AI:erna arbetar") : waitAi(p) || projStateWord(p)))}</span></span>${n ? `<span class="cNew" title="${esc(tr("{n} nya", { n }))}">${n}</span>` : ""}</button>`; };
-    const chipsHtml = listed.length > 1 || (listed.length === 1 && Array.isArray(listed[0].talk)) ? `<button class="chip${feedFilter ? "" : " on"}" data-feed-filter=""><span class="cName">${esc(tr("Alla"))}</span></button>`
-      + ["Pågår", "Väntar", "Slut"].map((word, g) => { const of = listed.filter((p) => group(p) === g); return of.length ? `<span class="wsGroup">${esc(tr(word))}</span>` + of.map(chip).join("") : ""; }).join("") : "";
+    const chipsHtml = listed.length > 1 || (listed.length === 1 && Array.isArray(listed[0].talk)) ? ["Pågår", "Väntar", "Slut"].map((word, g) => { const of = listed.filter((p) => group(p) === g); return of.length ? `<span class="wsGroup">${esc(tr(word))}</span>` + of.map(chip).join("") : ""; }).join("") : "";
+    // Home is "Alla" (§2.17): there is no such row, and in the one sidebar Home is lit only while no project is open.
     setHtml($("feedChips"), chipsHtml); setHtml($("sideChips"), chipsHtml);
     const talk = !!(chosen && Array.isArray(chosen.talk));
     document.body.classList.toggle("chat", talk && baseView() === "home" && !startOpen);
+    if (wideNow() && baseView() === "home") $("tabHome").classList.toggle("on", !(talk && !startOpen));
     if (!talk) document.body.classList.remove("chatSide");
     $("feedList").classList.toggle("talk", talk);
     const box = $("talkBox");
@@ -4750,8 +4832,10 @@
     if (d.ws) return wsPress(b, d); // docs/SCREEN.md §2.16: the panel, search, "Behöver dig", the start page
     if (b.id === "moreToggle" && wsWindow()) return wsMenu(!document.body.classList.contains("userMenu")); // the menu at the bottom left
     if (d.send) return sendInvite(d.send);
+    if ((b.id === "tabHome" || b.classList.contains("homeBtn")) && (wideNow() || view === "home")) { startOpen = false; feedFilter = ""; try { localStorage.setItem("beta-dap_feed_open", ""); } catch (e) {} document.body.classList.remove("chatSide"); return view === "home" ? refresh(true) : go("home"); }
     if (d.go) return go(d.go);
     if (d.proj) return projectPress(b, d); // docs/AGENTS.md §7: every project press
+    if (d.wake) return wakePress(b, d); // docs/SCREEN.md §2.18: waking the owner's AI at once
     if (d.ai) return aiPress(b, d); // docs/AGENTS.md §1.3: the owner's AI connections
     if (d.af) return afPress(b, d); // docs/SCREEN.md §2.7: Koppla en AI, in steps
     if (d.np) return npPress(b, d); // docs/SCREEN.md §2.8: Nytt projekt, in steps
