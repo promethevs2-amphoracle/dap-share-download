@@ -35,6 +35,40 @@
   });
   // The Swedish text is the key; English is looked up. A missing entry shows the Swedish.
   const EN = {
+      "Behöver dig": "Needs you",
+      "med {name}": "with {name}",
+      "båda AI:erna arbetar": "both AIs working",
+      "Öppna bredvid": "Open beside",
+      "Tryck för att öppna bredvid, eller dra filen till skrivbordet.": "Press to open it beside, or drag the file to the desktop.",
+      "Din AI läser det vid nästa körning, omkring {time}.": "Your AI reads this at its next run, about {time}.",
+      "Din AI läser det nästa gång den arbetar.": "Your AI reads this the next time it works.",
+      "{name}s AI läser det när den arbetar nästa gång.": "{name}'s AI reads it when it next works.",
+      "Kopierar texten som väcker din AI. Klistra in den i din AI.": "Copies the text that wakes your AI. Paste it into your AI.",
+      "Väck min AI nu": "Wake my AI now",
+      "Sida": "Page",
+      "Bild": "Picture",
+      "Text": "Text",
+      "av {who}": "by {who}",
+      "visas i en låst ram": "shown in a locked frame",
+      "Den här filen kan inte visas här. Ladda ner den för att öppna den.": "This file cannot be shown here. Download it to open it.",
+      "Hämtar…": "Fetching…",
+      "Sök projekt, vänner och filer…": "Search projects, friends and files…",
+      "Vän": "Friend",
+      "Inget hittat.": "Nothing found.",
+      "{n} fil väntar förseglad": "{n} file waits sealed",
+      "{n} filer väntar förseglade": "{n} files wait sealed",
+      "{n} förslag från din agent": "{n} proposals from your agent",
+      "{n} vän har ny adress": "{n} friend has a new address",
+      "{n} vänner har ny adress": "{n} friends have a new address",
+      "Inget väntar på dig.": "Nothing waits for you.",
+      "Dölj sidofältet": "Hide the sidebar",
+      "Visa sidofältet": "Show the sidebar",
+      "Vad vill du bygga, och med vem?": "What do you want to build, and with whom?",
+      "Beskriv idén med några ord…": "Describe the idea in a few words…",
+      "Inget skickas förrän du har gått igenom stegen och din vän också har tryckt Starta.": "Nothing is sent until you have gone through the steps and your friend has pressed Start too.",
+      "Auto": "Auto",
+      "Ljust": "Light",
+      "Mörkt": "Dark",
       "Min agent": "My agent",
       "Inställningar": "Settings",
       "Tillbaka": "Back",
@@ -2992,6 +3026,7 @@
         + `<p>○ ${esc(tr("Starta ett projekt tillsammans"))}</p></div>`);
     }
     renderFeed(first);
+    wsRender();
   }
   // One line of the feed for one event of a project row's `feed` (dap_projects._feed).
   function feedLine(p, e) {
@@ -3055,9 +3090,9 @@
   };
   const talkWho = (p, e) => (e.by === "owner" ? (e.who === "me" ? tr("Du") : p.friend_name) : e.who === "me" ? tr("Din AI") : tr("{name}s AI", { name: p.friend_name }));
   const talkChip = (p, path) => {
-    const name = path.replace(/^.*\//, "");
+    const name = path.replace(/^.*\//, ""), beside = projCan(p, "projects/show");
     return projCan(p, "projects/download")
-      ? `<button class="fChip" draggable="true" data-talk="download" data-talk-file="${esc(path)}" data-proj-id="${esc(p.id)}" title="${esc(tr("Dra filen till skrivbordet, eller tryck för att ladda ner."))}">${esc(name)}</button>`
+      ? `<button class="fChip" draggable="true" data-talk="download" data-talk-file="${esc(path)}" data-proj-id="${esc(p.id)}" title="${esc(beside ? tr("Tryck för att öppna bredvid, eller dra filen till skrivbordet.") : tr("Dra filen till skrivbordet, eller tryck för att ladda ner."))}">${esc(name)}</button>`
       : `<span class="fChip">${esc(name)}</span>`;
   };
   function talkEntry(p, e, frame) {
@@ -3070,9 +3105,10 @@
     else if (e.view === "text" && e.excerpt) shown = `<pre class="tExcerpt">${esc(e.excerpt)}</pre>`;
     const big = e.view === "html" && projCan(p, "projects/view") ? `<button class="quiet tiny" data-proj="view" data-proj-id="${id}" data-path="${path}">${esc(tr("Öppna stort"))}</button>` : "";
     const dl = projCan(p, "projects/download") ? `<button class="quiet tiny" data-talk="download" data-path="${path}" data-proj-id="${id}">${esc(tr("Ladda ner"))}</button>` : "";
+    const beside = projCan(p, "projects/show") ? `<button class="quiet tiny" data-ws="open" data-proj-id="${id}" data-path="${path}">${esc(tr("Öppna bredvid"))}</button>` : "";
     const away = e.view === "html" && !projCan(p, "projects/view") ? `<span class="small">${esc(tr("Öppnas på datorn."))}</span>` : "";
     return `<div class="${cls} tWork" data-talk-kind="present">${who}<div class="tCard"><div class="tTitle">${esc(e.title || "")}</div>${e.text ? `<div class="tSay">${esc(e.text)}</div>` : ""}${shown}`
-      + `<div class="tFile">${talkChip(p, e.path)}<span class="small">${esc(kb(e.size || 0))}</span>${dl}${big}${away}</div></div></div>`;
+      + `<div class="tFile">${talkChip(p, e.path)}<span class="small">${esc(kb(e.size || 0))}</span>${beside}${dl}${big}${away}</div></div></div>`;
   }
   function talkHtml(p) {
     const id = esc(p.id);
@@ -3094,7 +3130,8 @@
     });
     items.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
     items = items.concat(feedSoon(p));
-    return head + `<div class="talkFlow" id="talkFlow">${items.map((x) => x.html).join("") || `<div class="empty">${esc(tr("Inget sagt än. Agenterna skriver här när de arbetar."))}</div>`}</div>`;
+    const asks = projectAsks().filter((a) => a.p.id === p.id).map((a) => projAskHtml(a, true)).join("");
+    return head + (asks ? `<div class="needCard" id="needCard"><b>${esc(tr("Behöver dig"))}</b>${asks}</div>` : "") + `<div class="talkFlow" id="talkFlow">${items.map((x) => x.html).join("") || `<div class="empty">${esc(tr("Inget sagt än. Agenterna skriver här när de arbetar."))}</div>`}</div>`;
   }
   const talkUrlOk = (u, kind) => typeof u === "string" && new RegExp("^http://127\\.0\\.0\\.1:\\d+/" + kind + "/[A-Za-z0-9_-]+$").test(u);
   // An address at the viewer for a page (view) or a file to save (download), asked once and kept four minutes.
@@ -3123,6 +3160,7 @@
     const p = projById(feedFilter);
     if (d.talk === "download") {
       const path = d.path || d.talkFile;
+      if (d.talkFile && wsCanShow(d.projId)) return wsOpen(d.projId, path); // the chip opens the file beside (§2.16); Ladda ner is in the panel
       const url = await talkUrl(d.projId, path, "d");
       if (!url) return toast(tr("Gick inte: ") + trServer("den filen kan inte visas"));
       const a = document.createElement("a");
@@ -3188,6 +3226,207 @@
   document.addEventListener("change", (e) => { if (e.target && e.target.id === "talkFile") { const files = Array.prototype.slice.call(e.target.files || []); e.target.value = ""; talkDrop(files); } });
   // Enter sends what stands in the box; Shift+Enter is a new line.
   document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target && e.target.id === "talkText") { e.preventDefault(); talkPress(null, { talk: "send" }); } });
+  // ---- The workspace's eight (docs/SCREEN.md §2.16): files and results in a panel on the right, Settings as a
+  // window, both panels' widths the owner's own, a word on when the AI reads a note, search, "Behöver dig" and
+  // the start page of a new project. Nothing here reads a project file: the panel is a locked frame of the
+  // viewer, as a result in the conversation is. ----
+  const WS_SIDE = "beta-dap_side_w", WS_PANEL = "beta-dap_panel_w", WS_OFF = "beta-dap_side_off";
+  const WS_KEY = /Mac|iPhone|iPad/.test(navigator.platform || "") ? "⌘K" : "Ctrl K";
+  const wsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const wsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const wsClamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  let sideW = Number(wsGet(WS_SIDE)), panelW = Number(wsGet(WS_PANEL));
+  sideW = sideW >= 200 && sideW <= 420 ? sideW : 260;
+  panelW = panelW >= 320 && panelW <= 1200 ? panelW : 480;
+  // The panel never takes the conversation's last 340 px.
+  function wsFit() {
+    const side = document.body.classList.contains("sideOff") ? 0 : sideW;
+    document.documentElement.style.setProperty("--side-w", sideW + "px");
+    document.documentElement.style.setProperty("--panel-w", wsClamp(panelW, 300, Math.max(300, window.innerWidth - side - 340)) + "px");
+  }
+  if (wsGet(WS_OFF) === "1") document.body.classList.add("sideOff");
+  wsFit();
+  window.addEventListener("resize", wsFit);
+  let grip = null;
+  document.addEventListener("pointerdown", (e) => {
+    const g = e.target && e.target.getAttribute ? e.target.getAttribute("data-grip") : null;
+    if (!g) return;
+    e.preventDefault(); grip = g; document.body.classList.add("gripping");
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!grip) return;
+    if (grip === "side") sideW = wsClamp(Math.round(e.clientX), 200, 420); else panelW = wsClamp(Math.round(window.innerWidth - e.clientX), 320, 1200);
+    wsFit();
+  });
+  const gripEnd = () => { if (!grip) return; grip = null; document.body.classList.remove("gripping"); wsSet(WS_SIDE, String(sideW)); wsSet(WS_PANEL, String(panelW)); };
+  document.addEventListener("pointerup", gripEnd);
+  document.addEventListener("pointercancel", gripEnd);
+  // The menu at the bottom left of a wide window: Settings, the look, the language and the rest.
+  function wsMenu(on) {
+    if (on) {
+      setHtml($("userMenu"), `<button class="uRow" data-go="settings">${esc(tr("Inställningar"))}</button>`
+        + `<div class="uTheme"><span>${esc(tr("Utseende"))}</span><span class="themeSet"><button class="quiet tiny" data-theme-set="auto">${esc(tr("Auto"))}</button><button class="quiet tiny" data-theme-set="light">${esc(tr("Ljust"))}</button><button class="quiet tiny" data-theme-set="dark">${esc(tr("Mörkt"))}</button></span></div>`
+        + `<button class="uRow" data-go="about">${esc(tr("Språk · Om · Integritet"))}</button>`);
+      applyTheme();
+    }
+    document.body.classList.toggle("userMenu", !!on);
+  }
+  // The line under the box: when the owner's AI reads what is written, and the text that wakes it now.
+  function talkReads(p) {
+    if (p.state !== "started" || !p.ai || !(p.ai.next_report_at || p.ai.schedule)) return "";
+    const when = p.ai.next_report_at ? tr("Din AI läser det vid nästa körning, omkring {time}.", { time: aiWhen(p.ai.next_report_at) }) : tr("Din AI läser det nästa gång den arbetar.");
+    return `<div id="talkReads"><span>◷ ${esc(when + " " + tr("{name}s AI läser det när den arbetar nästa gång.", { name: p.friend_name }))}</span>`
+      + (p.ai.schedule ? `<button class="quiet tiny" id="talkWake" data-proj="wake" data-proj-id="${esc(p.id)}" title="${esc(tr("Kopierar texten som väcker din AI. Klistra in den i din AI."))}">${esc(tr("Väck min AI nu"))}</button>` : "") + `</div>`;
+  }
+  // The right-hand panel: each opened file a tab, shown by the computer's viewer in a frame without script or network.
+  let panelTabs = [], panelOn = -1;   // { id, path, kind, url, at, wait }
+  const wsCanShow = (id) => projCan(projById(id), "projects/show");
+  function wsOpen(id, path) {
+    let i = -1;
+    panelTabs.forEach((t, n) => { if (t.id === id && t.path === path) i = n; });
+    if (i < 0) { if (panelTabs.length >= 8) panelTabs.shift(); panelTabs.push({ id, path }); i = panelTabs.length - 1; }
+    panelOn = i;
+    wsPanel();
+  }
+  function wsPanel() {
+    const t = panelTabs[panelOn];
+    document.body.classList.toggle("panel", !!t);
+    if (!t) { setHtml($("panelTabs"), ""); setHtml($("panelBar"), ""); setHtml($("panelBody"), ""); return; }
+    wsFit();
+    if (t.url && Date.now() - t.at > 240000 && !t.shown) t.url = null; // the viewer's address is good for five minutes
+    const base = (x) => x.replace(/^.*\//, "");
+    setHtml($("panelTabs"), panelTabs.map((x, n) => `<span class="pTab${n === panelOn ? " on" : ""}"><button data-ws="tab" data-n="${n}" title="${esc(x.path)}">${esc(base(x.path))}</button><button class="pX" data-ws="tabX" data-n="${n}" aria-label="${esc(tr("Stäng"))}">✕</button></span>`).join(""));
+    const p = projById(t.id), id = esc(t.id), path = esc(t.path);
+    const by = p ? (p.talk || []).filter((e) => e.path === t.path)[0] : null;
+    const kind = t.kind === "html" ? tr("Sida") : t.kind === "image" ? tr("Bild") : t.kind === "text" ? tr("Text") : "";
+    const word = [kind, by ? tr("av {who}", { who: talkWho(p, by) }) : "", t.url ? tr("visas i en låst ram") : ""].filter((x) => x).join(" · ");
+    setHtml($("panelBar"), `<span class="small" id="panelWord">${esc(word || t.path)}</span>`
+      + (projCan(p, "projects/download") ? `<button class="quiet tiny" id="panelDl" data-talk="download" data-path="${path}" data-proj-id="${id}">${esc(tr("Ladda ner"))}</button>` : "")
+      + (p && p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" data-proj="folder" data-proj-id="${id}">${esc(tr("Visa i Finder"))}</button>` : "")
+      + `<button class="quiet tiny" id="panelClose" data-ws="panelClose" aria-label="${esc(tr("Stäng"))}">✕</button>`);
+    if (!t.url && t.kind !== "none" && !t.wait) {
+      t.wait = true;
+      api("POST", "projects/show", { id: t.id, path: t.path }).then((r) => {
+        t.wait = false;
+        if (r && r.ok && r.kind !== "none" && talkUrlOk(r.url, "v")) { t.kind = r.kind; t.url = r.url; t.at = Date.now(); t.shown = false; }
+        else { t.kind = "none"; t.why = r && r.ok ? "" : trServer((r && (r.error || r.reason)) || ""); }
+        wsPanel();
+      }, () => { t.wait = false; t.kind = "none"; t.why = tr("datorn svarar inte"); wsPanel(); });
+    }
+    if (t.url) { t.shown = true; panelTabs.forEach((x) => { if (x !== t) x.shown = false; }); }
+    setHtml($("panelBody"), t.url ? `<iframe sandbox="" referrerpolicy="no-referrer" id="panelFrame" title="${esc(base(t.path))}" src="${esc(t.url)}"></iframe>`
+      : `<div class="empty" id="panelNone">${esc(t.kind === "none" ? (t.why ? tr("Gick inte: ") + t.why : tr("Den här filen kan inte visas här. Ladda ner den för att öppna den.")) : tr("Hämtar…"))}</div>`);
+  }
+  // Search (⌘K) and "Behöver dig": one window over the page.
+  let wsMode = "";
+  function wsOver(mode) {
+    wsMode = mode || "";
+    document.body.classList.toggle("wsOver", !!wsMode);
+    document.body.classList.remove("userMenu", "chatSide");
+    if (wsMode === "search") {
+      setHtml($("wsBox"), `<input id="wsFind" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(tr("Sök projekt, vänner och filer…"))}" aria-label="${esc(tr("Sök"))}"><div id="wsFound"></div>`);
+      const f = $("wsFind"); f.value = ""; wsHits(""); f.focus();
+    } else if (wsMode === "needs") wsNeeds();
+    else setHtml($("wsBox"), "");
+  }
+  function wsHits(q) {
+    const want = String(q || "").trim().toLowerCase(), hits = [];
+    const has = (x) => String(x || "").toLowerCase().indexOf(want) !== -1;
+    projects().forEach((p) => { if (has(p.name)) hits.push({ kind: tr("Projekt"), hit: "project", id: p.id, name: p.name || "", sub: tr("med {name}", { name: p.friend_name }) + " · " + projStateWord(p) }); });
+    ((state && state.contacts) || []).forEach((c) => { if (c.lane === "friend" && has(c.display_name)) hits.push({ kind: tr("Vän"), hit: "friend", id: c.dap_id, name: c.display_name || "", sub: "" }); });
+    if (want) projects().forEach((p) => {
+      const seen = {};
+      const add = (x) => { if (!x || seen[x] || !has(x.replace(/^.*\//, ""))) return; seen[x] = true; hits.push({ kind: tr("Fil"), hit: "file", id: p.id, path: x, name: x.replace(/^.*\//, ""), sub: p.name || "" }); };
+      if (!Array.isArray(p.talk)) return;
+      (p.talk || []).forEach((e) => add(e.path));
+      (p.feed || []).forEach((e) => (e.paths || []).forEach(add));
+    });
+    const found = $("wsFound");
+    if (found) setHtml(found, hits.slice(0, 12).map((h, n) => `<button class="${n ? "" : "on"}" data-ws="hit" data-hit="${h.hit}" data-id="${esc(h.id)}"${h.path ? ` data-path="${esc(h.path)}"` : ""}><span class="hKind">${esc(h.kind)}</span><span class="hName">${esc(h.name)}</span><span class="hSub">${esc(h.sub)}</span></button>`).join("")
+      || `<div class="empty">${esc(tr("Inget hittat."))}</div>`);
+  }
+  function wsNeeds() {
+    const w = waitingNow(), n = (list, one, many) => (list.length ? `<button class="needRow" data-go="waiting"><span>${esc(tr(list.length === 1 ? one : many, { n: list.length }))}</span><span class="nGo">›</span></button>` : "");
+    const rows = n(w.held, "{n} fil väntar förseglad", "{n} filer väntar förseglade") + n(w.requests, "{n} vänförfrågan", "{n} vänförfrågningar")
+      + n(w.proposals, "{n} förslag från din agent", "{n} förslag från din agent") + n(w.successions, "{n} vän har ny adress", "{n} vänner har ny adress")
+      + w.projects.map((a) => projAskHtml(a, false)).join("");
+    setHtml($("wsBox"), `<h3>${esc(tr("Behöver dig"))}</h3><button class="quiet tiny wsX" data-ws="overClose" aria-label="${esc(tr("Stäng"))}">✕</button>` + (rows || `<div class="empty">${esc(tr("Inget väntar på dig."))}</div>`));
+  }
+  document.addEventListener("input", (e) => { if (e.target && e.target.id === "wsFind") wsHits(e.target.value); });
+  // The start page of a new project: what, and with whom; the steps of Nytt projekt follow, with both filled in.
+  let startOpen = false, startWho = null, startFocus = false;
+  function wsRender() {
+    if (!state) return;
+    const name = (state.me && state.me.display_name) || "";
+    $("uAv").textContent = (name || "?").slice(0, 1).toUpperCase();
+    $("uName").textContent = name;
+    $("moreToggle").setAttribute("title", tr("Inställningar"));
+    $("sideHide").setAttribute("aria-label", tr("Dölj sidofältet")); $("sideHide").setAttribute("title", tr("Dölj sidofältet"));
+    $("sideShow").setAttribute("aria-label", tr("Visa sidofältet")); $("sideShow").setAttribute("title", tr("Visa sidofältet"));
+    if (wsMode === "needs") wsNeeds();
+    const start = startOpen && view === "home";
+    document.body.classList.toggle("startPage", start);
+    if (start) {
+      const had = $("startText"), text = had ? had.value : "";
+      const friends = state.contacts.filter((c) => c.lane === "friend");
+      if (startWho && !friends.filter((f) => f.dap_id === startWho).length) startWho = null;
+      setHtml($("startBox"), `<button class="quiet tiny wsX" data-ws="startClose" aria-label="${esc(tr("Stäng"))}">✕</button><div class="sIn"><h1>${esc(tr("Vad vill du bygga, och med vem?"))}</h1>`
+        + `<div class="tBox"><textarea id="startText" rows="3" maxlength="4000" placeholder="${esc(tr("Beskriv idén med några ord…"))}" aria-label="${esc(tr("Beskriv idén med några ord…"))}"></textarea>`
+        + `<div class="tBoxRow"><div class="sWith"><span class="small">${esc(tr("Med"))}</span>${friends.length ? friends.slice(0, 12).map((f) => `<button class="chip${startWho === f.dap_id ? " on" : ""}" data-ws="startWho" data-who="${esc(f.dap_id)}">${esc(f.display_name)}</button>`).join("") : `<button class="quiet tiny" data-go="meet">${esc(tr("+ Lägg till en vän först"))}</button>`}</div>`
+        + `<button id="startGo" data-ws="startGo">${esc(tr("Börja"))}</button></div></div>`
+        + `<p class="small sNote">${esc(tr("Inget skickas förrän du har gått igenom stegen och din vän också har tryckt Starta."))}</p></div>`);
+      const box = $("startText");
+      if (box && box !== had) box.value = text;
+      if (box && startFocus) { startFocus = false; box.focus(); }
+    } else setHtml($("startBox"), "");
+  }
+  async function wsPress(b, d) {
+    const w = d.ws;
+    if (w === "search" || w === "needs") return wsOver(w);
+    if (w === "overClose") return wsOver("");
+    if (w === "modalClose") return go(inSettings(under) ? "home" : under);
+    if (w === "sideOff" || w === "sideOn") { document.body.classList.toggle("sideOff", w === "sideOff"); wsSet(WS_OFF, w === "sideOff" ? "1" : "0"); return wsFit(); }
+    if (w === "start") { document.body.classList.remove("chatSide", "userMenu"); startOpen = true; startWho = null; startFocus = true; const t = $("startText"); if (t) t.value = ""; return view === "home" ? refresh(true) : go("home"); }
+    if (w === "startClose") { startOpen = false; return refresh(true); }
+    if (w === "startWho") { startWho = startWho === d.who ? null : d.who; return wsRender(); }
+    if (w === "startGo") { const t = $("startText"), idea = t ? t.value.trim() : ""; startOpen = false; document.body.classList.remove("startPage"); return npStart(startWho, idea); }
+    if (w === "open") return wsOpen(d.projId, d.path);
+    if (w === "tab") { panelOn = Number(d.n); return wsPanel(); }
+    if (w === "tabX") { const n = Number(d.n); panelTabs.splice(n, 1); if (n < panelOn || panelOn >= panelTabs.length) panelOn -= 1; if (panelOn < 0 && panelTabs.length) panelOn = 0; return wsPanel(); }
+    if (w === "panelClose") { panelTabs = []; panelOn = -1; return wsPanel(); }
+    if (w === "hit") {
+      wsOver("");
+      if (d.hit === "friend") return openPerson(d.id);
+      const p = projById(d.id);
+      if (!p) return;
+      if (!Array.isArray(p.talk)) return projectPress(b, { proj: "go", projId: p.id });
+      startOpen = false; feedFilter = p.id; try { localStorage.setItem("beta-dap_feed_open", feedFilter); } catch (e) {};
+      if (view === "home") await refresh(true); else go("home");
+      if (d.hit === "file" && d.path) { if (wsCanShow(p.id)) wsOpen(p.id, d.path); else talkPress(b, { talk: "download", projId: p.id, path: d.path }); }
+    }
+  }
+  // Esc closes what lies on top; ⌘K (Ctrl K) opens search; Enter in search takes the first hit.
+  document.addEventListener("keydown", (e) => {
+    const c = document.body.classList;
+    if (e.key === "Escape") {
+      if (c.contains("wsOver")) { e.preventDefault(); return wsOver(""); }
+      if (c.contains("userMenu")) return wsMenu(false);
+      if (c.contains("modal")) { e.preventDefault(); return go(inSettings(under) ? "home" : under); }
+      if (c.contains("startPage")) { startOpen = false; return refresh(true); }
+      return;
+    }
+    if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && state) { e.preventDefault(); return wsOver(wsMode === "search" ? "" : "search"); }
+    if (e.key === "Enter" && e.target && e.target.id === "wsFind") { const first = document.querySelector("#wsFound button"); if (first) { e.preventDefault(); first.click(); } }
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && e.target && e.target.id === "startText") { e.preventDefault(); $("startGo").click(); }
+  });
+  // A press outside the menu closes it; a press in the window that leads away closes the window.
+  document.addEventListener("click", (e) => {
+    const c = document.body.classList, at = e.target && e.target.closest ? e.target : null;
+    if (!at) return;
+    if (c.contains("userMenu") && !at.closest("#moreToggle") && !at.closest(".uTheme")) wsMenu(false);
+    if (c.contains("wsOver")) { const b = at.closest("#wsBox button"); if (b && (b.dataset.go || b.dataset.proj === "go")) wsOver(""); }
+  }, true);
+  (function () { const m = window.matchMedia ? window.matchMedia("(min-width: 980px)") : null; const on = () => { if (state) go(view); }; if (m) { if (m.addEventListener) m.addEventListener("change", on); else if (m.addListener) m.addListener(on); } })();
   function renderFeed(first) {
     const rows = Array.isArray(state.projects) ? state.projects : [];
     const withFeed = rows.filter((p) => (p.feed || []).length);
@@ -3202,7 +3441,11 @@
     soon.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
     const show = !first && (items.length || soon.length || withFeed.length || rows.filter((p) => p.state === "started").length);
     const ownAi = !!(state.ai && aiOwn(!!state.me.remote)), canNp = Array.isArray(state.projects) && !state.me.lan && !state.me.device;
-    const startHtml = (canNp ? `<button data-np="start"><b>+</b>${esc(tr("Nytt projekt"))}</button>` : "") + (ownAi ? `<button data-af="start"><b>⌁</b>${esc(tr("Koppla en AI"))}</button>` : "");
+    const needs = waitingNow().total;
+    const startHtml = (canNp ? `<button data-ws="start"><b>+</b>${esc(tr("Nytt projekt"))}</button>` : "")
+      + `<button class="wsTool" data-ws="search"><b>⌕</b>${esc(tr("Sök"))}<span class="kbd">${WS_KEY}</span></button>`
+      + (needs ? `<button class="wsTool needsBtn" data-ws="needs"><b>!</b>${esc(tr("Behöver dig"))}<span class="nCount">${needs}</span></button>` : "")
+      + (ownAi ? `<button data-af="start"><b>⌁</b>${esc(tr("Koppla en AI"))}</button>` : "");
     setHtml($("feedStart"), startHtml); setHtml($("sideStart"), startHtml);
     if (!show) setHtml($("sideChips"), "");
     $("feed").hidden = !show;
@@ -3212,12 +3455,12 @@
     const listed = rows.filter((p) => (p.feed || []).length || Array.isArray(p.talk));
     const chosen = feedFilter ? rows.filter((p) => p.id === feedFilter)[0] : null;
     const group = (p) => (p.state === "started" || p.state === "starting" ? 0 : p.state === "sent" || p.state === "paused" ? 1 : 2);
-    const chip = (p) => { const n = feedFilter === p.id ? 0 : talkNew(p); return `<button class="chip${feedFilter === p.id ? " on" : ""}" data-feed-filter="${esc(p.id)}"><i class="dot ${["run", "wait", "end"][group(p)]}"></i><span class="cName">${esc(p.name || "")}</span>${n ? `<span class="cNew" title="${esc(tr("{n} nya", { n }))}">${n}</span>` : ""}</button>`; };
+    const chip = (p) => { const n = feedFilter === p.id ? 0 : talkNew(p); return `<button class="chip${feedFilter === p.id ? " on" : ""}" data-feed-filter="${esc(p.id)}"><i class="dot ${["run", "wait", "end"][group(p)]}"></i><span class="cText"><span class="cName">${esc(p.name || "")}</span><span class="cSub">${esc(tr("med {name}", { name: p.friend_name }) + " · " + (together(p) ? tr("båda AI:erna arbetar") : waitAi(p) || projStateWord(p)))}</span></span>${n ? `<span class="cNew" title="${esc(tr("{n} nya", { n }))}">${n}</span>` : ""}</button>`; };
     const chipsHtml = listed.length > 1 || (listed.length === 1 && Array.isArray(listed[0].talk)) ? `<button class="chip${feedFilter ? "" : " on"}" data-feed-filter=""><span class="cName">${esc(tr("Alla"))}</span></button>`
       + ["Pågår", "Väntar", "Slut"].map((word, g) => { const of = listed.filter((p) => group(p) === g); return of.length ? `<span class="wsGroup">${esc(tr(word))}</span>` + of.map(chip).join("") : ""; }).join("") : "";
     setHtml($("feedChips"), chipsHtml); setHtml($("sideChips"), chipsHtml);
     const talk = !!(chosen && Array.isArray(chosen.talk));
-    document.body.classList.toggle("chat", talk && view === "home");
+    document.body.classList.toggle("chat", talk && baseView() === "home" && !startOpen);
     if (!talk) document.body.classList.remove("chatSide");
     $("feedList").classList.toggle("talk", talk);
     const box = $("talkBox");
@@ -3227,7 +3470,7 @@
       box.hidden = !canNote;
       setHtml(box, canNote ? `<div class="tBox" id="talkDrop" data-talk-box="${esc(chosen.id)}"><textarea id="talkText" rows="2" maxlength="4000" placeholder="${esc(tr("Skriv till agenterna…"))}" aria-label="${esc(tr("Skriv till agenterna…"))}"></textarea>`
         + `<div class="tBoxRow"><span class="small">${esc(tr(canDrop ? "AI:erna läser det nästa gång de arbetar. Släpp filer här för att lägga dem i projektet." : "AI:erna läser det nästa gång de arbetar."))}</span>`
-        + `${canDrop ? `<button class="quiet tiny" data-talk="pick">${esc(tr("Lägg till fil"))}</button><input type="file" id="talkFile" multiple hidden>` : ""}<button class="tiny" id="talkSend" data-talk="send">${esc(tr("Skicka"))}</button></div></div>` : "");
+        + `${canDrop ? `<button class="quiet tiny" data-talk="pick">${esc(tr("Lägg till fil"))}</button><input type="file" id="talkFile" multiple hidden>` : ""}<button class="tiny" id="talkSend" data-talk="send">${esc(tr("Skicka"))}</button></div></div>${talkReads(chosen)}` : "");
       talkFrames();
       // the newest is at the bottom: follow it when the conversation opens and when something new came
       const newest = chosen.id + "|" + ((chosen.talk[0] || {}).at || "") + "|" + (((chosen.feed || [])[0] || {}).at || "");
@@ -3357,8 +3600,8 @@
   // page, then projects/ai for the AI chosen, and friends/level for the friend's level. ----
   let np = null; // { step, friend, name, idea, files: {"place/name": true}, deadline (ms), report, conn, lv3, list, drawn }
   const NP_STEPS = 6;
-  function npStart(friend) {
-    np = { step: friend ? 2 : 1, friend: friend || null, name: "", idea: "", files: {}, deadline: Date.now() + 7 * 86400000, report: 24, conn: null, lv3: false, list: null, drawn: "" };
+  function npStart(friend, idea) {
+    np = { step: friend ? 2 : 1, friend: friend || null, name: "", idea: idea || "", files: {}, deadline: Date.now() + 7 * 86400000, report: 24, conn: null, lv3: false, list: null, drawn: "" };
     const ok = aiConfirmed();
     if (ok.length === 1) np.conn = ok[0].id;
     go("newproj");
@@ -4282,6 +4525,12 @@
   const PARENT = { waiting: "home", aiflow: "home", newproj: "home", person: "friends", meet: "friends", send: "share", receive: "share", projects: "share", project: "share", advisor: "settings", likes: "settings", allow: "settings", phone: "settings", connect: "settings", ailocal: "connect", aihelp: "connect", computer: "settings", cloud: "settings", journal: "home", about: "settings" };
   const VIEWS = ["home", "waiting", "friends", "person", "meet", "share", "send", "receive", "settings", "advisor", "likes", "allow", "phone", "connect", "computer", "cloud", "journal", "about", "projects", "project", "ailocal", "aihelp", "aiflow", "newproj"];
   let view = "home";
+  let under = "home";           // the view a settings window lies over (docs/SCREEN.md §2.16)
+  const wideNow = () => !!(window.matchMedia && window.matchMedia("(min-width: 980px)").matches);
+  const inSettings = (v) => { let t = v; while (PARENT[t] !== undefined) t = PARENT[t]; return t === "settings"; };
+  // The window and the menu are the computer's: a phone or a tablet as a remote or a device keeps Settings as a page.
+  const wsWindow = () => wideNow() && !(state && state.me && (state.me.remote || state.me.device));
+  const baseView = () => (document.body.classList.contains("modal") ? under : view);
   let step = 1;
   // What is in front, for a page around the screen that is only met while it shows it (docs/CLOUD.md
   // §11.3: the owner's page of an owner with only a phone, window.DAP_FRONT): "meet" for Add a friend,
@@ -4351,15 +4600,35 @@
     if (to === "project" && !projOpen && !projForm) to = "projects";
     if (to === "person" && !personOpen) to = "friends";
     if (view === "waiting" && to !== "waiting") flushDiscards();
+    // On a wide window Settings is a window over the page (§2.16): its rows on the left, the chosen page on the right.
+    const modal = wsWindow() && inSettings(to);
+    if (modal && to === "settings") {
+      const rows = document.querySelectorAll("#moreBox .slist button.sbtn[data-go]");
+      for (let i = 0; i < rows.length; i++) if (!rows[i].hidden) { to = rows[i].getAttribute("data-go"); break; }
+    }
+    if (modal && !inSettings(view)) under = view;
+    if (!modal && inSettings(under)) under = "home";
     view = to;
-    if (to !== "home") document.body.classList.remove("chat", "chatSide"); // the conversation fills the window only on Home (§2.14)
-    [].forEach.call(document.querySelectorAll(".view"), (el) => { el.hidden = el.getAttribute("data-view") !== to; });
+    const base = modal ? under : to;
+    document.body.classList.toggle("modal", modal);
+    document.body.classList.remove("userMenu");
+    if (to !== "home") startOpen = false;
+    if (base !== "home") document.body.classList.remove("chat", "chatSide", "startPage"); // the conversation fills the window only on Home (§2.14)
+    [].forEach.call(document.querySelectorAll(".view"), (el) => {
+      const v = el.getAttribute("data-view");
+      el.hidden = !(v === to || (modal && (v === under || v === "settings")));
+      el.classList.toggle("inModal", modal && v === to);
+      el.classList.toggle("modalNav", modal && v === "settings" && to !== "settings");
+    });
+    let row = to; while (PARENT[row] !== undefined && PARENT[row] !== "settings") row = PARENT[row];
+    [].forEach.call(document.querySelectorAll("#moreBox button.sbtn"), (b) => { b.classList.toggle("on", modal && b.getAttribute("data-go") === row); });
+    setHtml($("modalBar"), modal ? `${PARENT[to] !== "settings" && to !== "settings" ? `<button class="quiet tiny" data-go="${esc(PARENT[to])}">‹ ${esc(tr("Tillbaka"))}</button>` : ""}<b>${esc(tr("Inställningar"))}</b><button class="quiet tiny" id="modalClose" data-ws="modalClose" aria-label="${esc(tr("Stäng"))}">✕</button>` : "");
     if (to !== "project") projFromFeed = false;
     const fromFeed = to === "project" && projFromFeed; // opened from home's feed: Tillbaka leads home again
-    let top = fromFeed ? "home" : to;
+    let top = fromFeed ? "home" : base;
     while (PARENT[top] !== undefined) top = PARENT[top]; // a place under a place lights its view's icon
     [].forEach.call(document.querySelectorAll("#tabs button"), (b) => { b.classList.toggle("on", b.getAttribute("data-go") === top); });
-    $("backBtn").hidden = PARENT[to] === undefined; // not on the four views themselves, where the icons already lead (docs/SCREEN.md §1)
+    $("backBtn").hidden = modal || PARENT[to] === undefined; // not on the four views themselves, where the icons already lead (docs/SCREEN.md §1)
     $("backBtn").dataset.go = fromFeed ? "home" : or(PARENT[to], "home"); // back goes to the view the place belongs to
     if (to === "send") setStep(state && state.policies.length ? 3 : 1);
     frontNow();
@@ -4367,7 +4636,7 @@
     if (TRANSPORT && (to === "meet" || to === "friends") && !(state && state.me.device)) nearby(); // a device has no network to look in (docs/CLOUD.md §10.12)
     if (TRANSPORT && to === "send") folder();
     try { if (location.hash.slice(1) !== (to === "home" ? "" : to)) history.pushState(null, "", to === "home" ? location.pathname + location.search : "#" + to); } catch (e) {}
-    window.scrollTo(0, 0);
+    if (!modal) window.scrollTo(0, 0);
     if (state) refresh();
   }
   // A friend's level set (docs/AGENTS.md §2.6). An agent before levels is asked friends/direction (on is 2, off 1).
@@ -4477,6 +4746,9 @@
       return;
     }
     const d = b.dataset;
+    if (d.grip) return;
+    if (d.ws) return wsPress(b, d); // docs/SCREEN.md §2.16: the panel, search, "Behöver dig", the start page
+    if (b.id === "moreToggle" && wsWindow()) return wsMenu(!document.body.classList.contains("userMenu")); // the menu at the bottom left
     if (d.send) return sendInvite(d.send);
     if (d.go) return go(d.go);
     if (d.proj) return projectPress(b, d); // docs/AGENTS.md §7: every project press
@@ -4485,7 +4757,7 @@
     if (d.np) return npPress(b, d); // docs/SCREEN.md §2.8: Nytt projekt, in steps
     if (d.gh) return ghPress(b, d); // docs/GITHUB.md: a repository in a project
     if (d.talk) return talkPress(b, d); // docs/SCREEN.md §2.13: the conversation's own presses
-    if (d.feedFilter !== undefined) { feedFilter = d.feedFilter; try { localStorage.setItem("beta-dap_feed_open", feedFilter); } catch (e) {} document.body.classList.remove("chatSide"); return view === "home" ? refresh(true) : go("home"); }
+    if (d.feedFilter !== undefined) { startOpen = false; feedFilter = d.feedFilter; try { localStorage.setItem("beta-dap_feed_open", feedFilter); } catch (e) {} document.body.classList.remove("chatSide"); return view === "home" ? refresh(true) : go("home"); }
     if (d.chatSide) { document.body.classList.toggle("chatSide"); return; } // the projects as a drawer (§2.14)
     if (d.folder) return openFolder(d.folder);
     if (d.stepGo) return setStep(Number(d.stepGo));

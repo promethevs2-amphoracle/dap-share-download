@@ -301,7 +301,7 @@
   body.chat .feedHead h3 { display: none; }
   body.chat #feedChips { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
   body.chat #feedChips button.chip { display: flex; align-items: center; text-align: left; border-radius: 10px; border-color: transparent; padding: 9px 10px; font-size: .9rem; min-height: 0; }
-  body.chat #feedChips button.chip .cName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.chat #feedChips button.chip .cText { flex: 1; min-width: 0; } body.chat #feedChips button.chip .cName, body.chat #feedChips button.chip .cSub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   body.chat #feedChips button.chip:not(.on):hover { background: var(--chip); color: var(--text); }
   body.chat .wsGroup { display: block; margin: 12px 10px 4px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   body.chat.chatSide #feed .feedHead { display: block; position: fixed; z-index: 18; top: 0; bottom: 0; left: 0; width: 280px; max-width: 85vw; box-sizing: border-box; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--border); padding: 16px 10px; }
@@ -316,8 +316,8 @@
      and Settings at the bottom. The rail's own place, so nothing stands beside it. */
   #side { display: none; }
   @media (min-width: 980px) {
-    body { padding-left: 276px; }
-    #tabs { width: 260px; box-sizing: border-box; padding: 60px 10px 10px; align-items: stretch; }
+    body { padding-left: calc(var(--side-w) + 16px); }
+    #tabs { width: var(--side-w); box-sizing: border-box; padding: 60px 10px 10px; align-items: stretch; }
     #tabs::before { content: "DAP-Share"; position: absolute; top: 18px; left: 20px; font-weight: 700; font-size: 1.1rem; color: var(--text); }
     #tabs button { flex-direction: row; justify-content: flex-start; gap: 12px; height: 40px; padding: 0 10px; border-radius: 10px; font-size: .92rem; }
     #tabs button.on { background: var(--chip); }
@@ -325,23 +325,97 @@
     #tabs svg { width: 20px; height: 20px; }
     #tabs .count { position: static; margin-left: auto; }
     #tabs #moreToggle { margin-top: auto; }
-    #side { display: block; position: fixed; z-index: 16; left: 0; width: 260px; top: 184px; bottom: 58px; box-sizing: border-box; overflow-y: auto; padding: 8px 10px; border-top: 1px solid var(--border); }
+    #tabs #moreToggle svg, #tabs #moreToggle > span:not(.uName) { display: none; }
+    #tabs #moreToggle .uAv { display: flex; } #tabs #moreToggle .uName { display: block; }
+    #side { display: block; position: fixed; z-index: 16; left: 0; width: var(--side-w); top: 184px; bottom: 58px; box-sizing: border-box; overflow-y: auto; padding: 8px 10px; border-top: 1px solid var(--border); }
     #sideStart { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
     #sideStart button { background: none; color: var(--text); text-align: left; border-radius: 10px; padding: 9px 10px; font-weight: 500; font-size: .92rem; }
     #sideStart button:hover { background: var(--chip); }
     #sideStart button b { color: var(--accent-text); margin-right: 10px; }
     #sideChips { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
     #sideChips button.chip { display: flex; align-items: center; text-align: left; border-radius: 10px; border-color: transparent; padding: 9px 10px; font-size: .9rem; min-height: 0; }
-    #sideChips button.chip .cName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #sideChips button.chip .cText { flex: 1; min-width: 0; } #sideChips button.chip .cName, #sideChips button.chip .cSub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     #sideChips button.chip:not(.on):hover { background: var(--chip); color: var(--text); }
     #side .wsGroup { display: block; margin: 12px 10px 4px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     #feed .feedHead, body.chat #feed .feedHead, body.chat.chatSide #feed .feedHead, body.chat .chatSideBtn, body.chat.chatSide #chatShade { display: none; }
-    body.chat #feed { left: 260px; }
+    body.chat #feed { left: var(--side-w); }
     html[data-theme="light"] #sideStart button { box-shadow: none; }
   }
   @media (min-width: 980px) and (min-height: 540px) {
     #side { bottom: 122px; }
-    #folderBar { left: 10px; width: 240px; top: auto; bottom: 56px; flex-direction: row; justify-content: space-around; gap: 4px; padding-top: 6px; }
+    #folderBar { left: 10px; width: calc(var(--side-w) - 20px); top: auto; bottom: 56px; flex-direction: row; justify-content: space-around; gap: 4px; padding-top: 6px; }
+  }
+  /* The workspace's eight (docs/SCREEN.md §2.16): the right-hand panel, the settings window, the grips, search,
+     "Behöver dig", the start page. */
+  :root { --side-w: 260px; --panel-w: 480px; }
+  .cSub { display: none; font-size: .74rem; color: var(--muted); font-weight: 400; margin-top: 1px; }
+  .uAv, .uName, #sideGrip, #panelGrip, #sideHide, #sideShow, #userMenu, #modalShade, #modalBar, #panel, #wsOver, #startBox { display: none; }
+  .uAv { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--chip); color: var(--text); align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; font-style: normal; }
+  .uName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; color: var(--text); }
+  .wsTool { display: flex; align-items: center; }
+  .wsTool .kbd { margin-left: auto; font-size: .72rem; color: var(--muted); font-weight: 400; }
+  .wsTool .cNew, button.needsBtn .nCount { margin-left: auto; background: #e8b93c; color: #1a1400; border-radius: 10px; min-width: 18px; height: 18px; font-size: .7rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; }
+  #sideStart button.needsBtn, body.chat #feedStart button.needsBtn { color: #e8b93c; } html[data-theme="light"] #sideStart button.needsBtn, html[data-theme="light"] body.chat #feedStart button.needsBtn { color: #8a6500; }
+  .needCard { flex: none; margin: 10px 16px 0; margin: 10px max(16px, calc((100% - 760px) / 2)) 0; border: 1px solid #e8b93c; border-radius: 14px; background: rgba(232,185,60,.08); padding: 10px 14px; }
+  .needCard > b { display: block; color: #e8b93c; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; } html[data-theme="light"] .needCard > b { color: #8a6500; }
+  .needCard .meeting { border: 0; padding: 6px 0; margin: 0; background: none; }
+  #talkReads { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 4px 0; font-size: .8rem; color: var(--muted); } #talkReads span { flex: 1; min-width: 180px; }
+  /* The right-hand panel: a file or a result beside the conversation, in a locked frame of the viewer. */
+  body.panel.chat #panel { display: flex; box-sizing: border-box; flex-direction: column; position: fixed; z-index: 30; top: 0; bottom: 0; right: 0; left: 0; background: var(--panel); }
+  #panelTabs { flex: none; display: flex; gap: 4px; padding: 8px 8px 0; overflow-x: auto; border-bottom: 1px solid var(--border); }
+  #panelTabs .pTab { display: flex; align-items: center; flex: none; max-width: 220px; border: 1px solid var(--border); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--bg); }
+  #panelTabs .pTab.on { background: var(--chip); }
+  #panelTabs .pTab button { background: none; color: var(--soft); border: 0; box-shadow: none; padding: 8px 10px; font-size: .84rem; font-weight: 500; min-height: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #panelTabs .pTab.on button { color: var(--text); } #panelTabs .pTab button.pX { padding: 8px 9px 8px 2px; color: var(--muted); flex: none; }
+  #panelBar { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); } #panelBar .small { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #panelBody { flex: 1; min-height: 0; display: flex; } #panelBody iframe { flex: 1; width: 100%; border: 0; background: #fff; } #panelBody .empty { margin: auto; padding: 24px; text-align: center; }
+  /* Search and "Behöver dig": a window over the page. */
+  body.wsOver #wsOver { display: block; position: fixed; z-index: 50; top: 0; right: 0; bottom: 0; left: 0; }
+  #wsShade { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 0; background: rgba(0,0,0,.55); box-shadow: none; }
+  #wsBox { position: absolute; top: 12vh; left: 50%; transform: translateX(-50%); width: 600px; max-width: 94vw; max-height: 70vh; overflow-y: auto; box-sizing: border-box; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+  #wsBox h3 { margin: 2px 4px 10px; } #wsBox .wsX { position: absolute; top: 8px; right: 8px; }
+  #wsFind { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  #wsFound { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; }
+  #wsFound button, .needRow { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; color: var(--text); border: 0; box-shadow: none; border-radius: 10px; padding: 9px 10px; font-weight: 500; }
+  #wsFound button:hover, #wsFound button.on, .needRow:hover { background: var(--chip); }
+  #wsFound .hKind { flex: none; width: 64px; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  #wsFound .hName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #wsFound .hSub { flex: none; max-width: 45%; font-size: .8rem; color: var(--muted); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #wsBox .meeting { border-top: 1px solid var(--border); }
+  .needRow .nGo { margin-left: auto; color: var(--muted); }
+  /* The start page: what to build, and with whom; then the steps of Nytt projekt. */
+  body.startPage #startBox { display: flex; position: fixed; z-index: 14; top: 0; bottom: 0; left: 0; right: 0; background: var(--bg); align-items: center; justify-content: center; padding: 20px 16px 90px; box-sizing: border-box; overflow-y: auto; }
+  #startBox .sIn { width: 640px; max-width: 100%; } #startBox h1 { font-size: 1.6rem; margin: 0 0 18px; text-align: center; }
+  #startBox .tBox { border-radius: 18px; padding: 12px 14px; } #startBox textarea { min-height: 84px; }
+  #startBox .sWith { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; } #startBox .sNote { text-align: center; margin-top: 14px; }
+  #startBox .wsX { position: absolute; top: 14px; right: 14px; }
+  @media (min-width: 700px) { body.startPage #startBox { left: 84px; padding-bottom: 20px; } }
+  @media (min-width: 980px) {
+    body.startPage #startBox { left: var(--side-w); }
+    body.panel.chat #panel { left: auto; width: var(--panel-w); border-left: 1px solid var(--border); z-index: 16; }
+    body.panel.chat #feed { right: var(--panel-w); }
+    #sideGrip, body.panel.chat #panelGrip { display: block; position: fixed; z-index: 19; top: 0; bottom: 0; width: 9px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; cursor: col-resize; touch-action: none; }
+    #sideGrip { left: calc(var(--side-w) - 4px); } #panelGrip { right: calc(var(--panel-w) - 4px); }
+    #sideGrip:hover, #panelGrip:hover, body.gripping #sideGrip, body.gripping #panelGrip { background: linear-gradient(90deg, transparent 3px, var(--accent) 3px, var(--accent) 6px, transparent 6px); }
+    body.gripping { user-select: none; -webkit-user-select: none; cursor: col-resize; } body.gripping iframe { pointer-events: none; }
+    #sideHide, body.sideOff #sideShow { display: inline-flex; position: fixed; z-index: 18; top: 12px; width: 32px; height: 32px; padding: 0; align-items: center; justify-content: center; background: none; color: var(--muted); border: 0; box-shadow: none; border-radius: 8px; }
+    #sideHide { left: calc(var(--side-w) - 44px); } #sideShow { left: 10px; z-index: 20; background: var(--panel); border: 1px solid var(--border); }
+    #sideHide:hover, #sideShow:hover { background: var(--chip); color: var(--text); } #sideHide svg, #sideShow svg { width: 18px; height: 18px; }
+    body.sideOff { padding-left: 16px; } body.sideOff #tabs, body.sideOff #side, body.sideOff #sideGrip, body.sideOff #sideHide, body.sideOff #folderBar, body.sideOff #userMenu { display: none; }
+    body.sideOff.chat #feed, body.sideOff.startPage #startBox { left: 0; } body.sideOff.chat .talkHead { padding-left: 56px; }
+    body.userMenu #userMenu { display: block; position: fixed; z-index: 45; left: 10px; bottom: 56px; width: calc(var(--side-w) - 20px); min-width: 220px; box-sizing: border-box; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    #userMenu button.uRow { display: block; width: 100%; text-align: left; background: none; color: var(--text); border: 0; box-shadow: none; border-radius: 8px; padding: 9px 10px; font-weight: 500; } #userMenu button.uRow:hover { background: var(--chip); }
+    #userMenu .uTheme { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 4px 0; font-size: .9rem; }
+    /* Settings as a window over the page: the rows on the left, the chosen page on the right. */
+    body.modal #modalShade { display: block; position: fixed; z-index: 40; top: 0; left: 0; width: 100%; height: 100%; border-radius: 0; background: rgba(0,0,0,.55); box-shadow: none; }
+    body.modal #modalBar { display: flex; align-items: center; gap: 8px; position: fixed; z-index: 43; top: 7vh; left: calc(50% - 410px); width: 820px; height: 52px; box-sizing: border-box; padding: 0 12px 0 20px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px 16px 0 0; }
+    #modalBar b { flex: 1; font-size: 1.05rem; }
+    body.modal .view.modalNav, body.modal .view.inModal { position: fixed; z-index: 42; top: calc(7vh + 51px); height: calc(86vh - 51px); max-height: 560px; box-sizing: border-box; overflow-y: auto; margin: 0; border: 1px solid var(--border); }
+    body.modal .view.modalNav { left: calc(50% - 410px); width: 250px; background: var(--panel); border-radius: 0 0 0 16px; padding: 8px; }
+    body.modal .view.inModal { left: calc(50% - 160px); width: 570px; background: var(--bg); border-left: 0; border-radius: 0 0 16px 0; padding: 16px 22px 22px; }
+    body.modal .view.modalNav > h2, body.modal .view.modalNav button.sbtn .small, body.modal .view.modalNav button.sbtn:after { display: none; }
+    body.modal .view.modalNav button.sbtn { border-top: 0; border-radius: 10px; padding: 10px; font-size: .92rem; } body.modal .view.modalNav button.sbtn:hover, body.modal .view.modalNav button.sbtn.on { background: var(--chip); }
+    body.modal .view.modalNav .srow { border-top: 0; padding: 8px 10px; flex-wrap: wrap; font-size: .92rem; } body.modal .view.modalNav .slist { margin: 0; }
+    body.modal .view.inModal > .scard:first-child, body.modal .view.inModal > section:first-child { margin-top: 0; }
   }
   .fItem .av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--chip); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
   .fItem .av.me { background: rgba(57,255,20,.15); color: var(--accent-text); } .fItem .av.soon { background: rgba(251,191,36,.15); color: var(--amber); }
@@ -882,9 +956,21 @@
   <button data-go="home" id="tabHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hem</span><i class="count" id="tabCount" hidden></i></button>
   <button data-go="friends" id="goFriends"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.2.2 3.6 1.7 4 4.3"/></g></svg><span>Vänner</span></button>
   <button data-go="share" id="tabShare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dela</span></button>
-  <button data-go="settings" id="moreToggle"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--panel)"/><circle cx="15" cy="12" r="2" fill="var(--panel)"/><circle cx="8" cy="17" r="2" fill="var(--panel)"/></g></svg><span>Inställningar</span></button>
+  <button data-go="settings" id="moreToggle"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--panel)"/><circle cx="15" cy="12" r="2" fill="var(--panel)"/><circle cx="8" cy="17" r="2" fill="var(--panel)"/></g></svg><span>Inställningar</span><i class="uAv" id="uAv"></i><span class="uName" id="uName"></span></button>
 </nav>
 <div id="side"><div id="sideStart"></div><div class="chips" id="sideChips"></div></div>
+<!-- The workspace's eight (docs/SCREEN.md §2.16): the grips, the menu at the bottom left, the settings window's
+     shade and bar, the right-hand panel, the window for search and "Behöver dig", the start page. -->
+<button id="sideGrip" data-grip="side" tabindex="-1" aria-hidden="true"></button>
+<button id="sideHide" data-ws="sideOff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button>
+<button id="sideShow" data-ws="sideOn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button>
+<div id="userMenu"></div>
+<button id="modalShade" data-ws="modalClose" tabindex="-1"></button>
+<div id="modalBar"></div>
+<aside id="panel"><div id="panelTabs"></div><div id="panelBar"></div><div id="panelBody"></div></aside>
+<button id="panelGrip" data-grip="panel" tabindex="-1" aria-hidden="true"></button>
+<div id="wsOver"><button id="wsShade" data-ws="overClose" tabindex="-1"></button><div id="wsBox" role="dialog" aria-modal="true"></div></div>
+<div id="startBox"></div>
 <div class="toast" id="toast"></div>
 <div class="busy" id="busy" role="status" aria-live="polite"></div>
 <div class="scanner" id="scanner">
