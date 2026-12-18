@@ -440,7 +440,8 @@
       "pausad": "paused",
       "Nivå": "Level",
       "Senaste rapporten": "Latest report",
-      "Visa i Finder": "Show in Finder",
+      "Projektets filer": "Project files",
+      "Öppnar projektets mapp med filerna i Finder.": "Opens the project's folder with its files in Finder.",
       "{n} från din vän som väntar på ditt ja": "{n} from your friend that wait for your yes",
       "Skicka också {name}s fil ({n})": "Send {name}'s file too ({n})",
       "Skicka också {name}s filer ({n})": "Send {name}'s files too ({n})",
@@ -2486,7 +2487,7 @@
     const tileOpen = far && FOLDER && typeof p.place === "string" && /^project:[0-9a-f]{16}$/.test(p.place);
     setHtml($("projFiles"), after ? `<div class="projSummary" id="projTile">${tileOpen ? `<button class="quiet" id="projFilesBtn" data-proj="files" data-proj-id="${id}"><b>${tileWord}</b></button>` : `<b>${tileWord}</b>`}`
       + (p.folder ? `<div class="mono">${esc(p.folder)}</div>` : "")
-      + (p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" id="projFolderBtn" data-proj="folder" data-proj-id="${id}" style="margin-top:8px">${esc(tr("Visa i Finder"))}</button>` : "")
+      + (p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" id="projFolderBtn" data-proj="folder" data-proj-id="${id}" style="margin-top:8px" title="${esc(tr("Öppnar projektets mapp med filerna i Finder."))}">${esc(tr("Projektets filer"))}</button>` : "")
       + (p.waiting ? `<div class="small projLine">${esc(tr(p.waiting === 1 ? "1 ändring från {name} väntar på ditt ja" : "{n} ändringar från {name} väntar på ditt ja", { n: p.waiting, name: p.friend_name }))}</div>` : "")
       + (projCan(p, "projects/view") ? (p.html || []).map((f) => `<div class="projFile" data-html="${esc(f.path)}"><span>${esc(f.path)}<span class="small"> · ${esc(kb(f.size || 0))} · ${esc(f.by_me ? tr("från dig") : tr("från {name}, öppnas inte av DAP-Share", { name: p.friend_name }))}</span></span><button class="quiet tiny" data-proj="view" data-proj-id="${id}" data-path="${esc(f.path)}">${esc(tr("Visa"))}</button></div>`).join("") : "")
       + clashes.map((c) => `<div class="projFile" data-clash="${esc(c.path)}"><span>${esc(c.path)} <span class="small">· ${esc(tr("2 versioner"))}</span></span>${projCan(p, "projects/keep_version") ? `<span><button class="quiet tiny" data-proj="keep" data-proj-id="${id}" data-path="${esc(c.path)}" data-sha="${esc(c.sha256)}">${esc(tr("Behåll den här"))} · ${esc(tr("skrivet av {name}", { name: c.by_me ? state.me.display_name : p.friend_name }))}</button> <button class="quiet tiny" data-proj="keep" data-proj-id="${id}" data-path="${esc(c.path)}" data-sha="${esc(c.copy_sha256 || "")}">${esc(tr("Behåll den här"))} · ${esc(tr("skrivet av {name}", { name: c.by_me ? p.friend_name : state.me.display_name }))}</button></span>` : ""}</div>`).join("")
@@ -3146,7 +3147,7 @@
     const life = p.state === "started" && projCan(p, "projects/pause") ? `<button class="quiet tiny" data-proj="pause" data-proj-id="${id}">${esc(tr("Pausa"))}</button>`
       : p.state === "paused" && projCan(p, "projects/resume") ? `<button class="quiet tiny" data-proj="resume" data-proj-id="${id}">${esc(tr("Fortsätt"))}</button>` : "";
     const head = `<div class="talkHead">${side}<div><b>${esc(p.name || "")}</b>${working(p)}<div class="fDetail">${esc(projStateWord(p) + " · " + tr("slut {date}", { date: projDay(p.deadline) }) + (waitAi(p) ? " · " + waitAi(p) : ""))}</div></div>`
-      + `<div class="talkBtns">${life}<button class="quiet tiny" data-proj="go" data-proj-id="${id}">${esc(tr("Öppna projektet"))}</button>${p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" data-proj="folder" data-proj-id="${id}">${esc(tr("Visa i Finder"))}</button>` : ""}</div></div>`;
+      + `<div class="talkBtns">${life}<button class="quiet tiny" data-proj="go" data-proj-id="${id}">${esc(tr("Öppna projektet"))}</button>${p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" data-proj="folder" data-proj-id="${id}" title="${esc(tr("Öppnar projektets mapp med filerna i Finder."))}">${esc(tr("Projektets filer"))}</button>` : ""}</div></div>`;
     let items = [];
     // the newest four pages are shown in place; older ones open large
     let frames = projCan(p, "projects/view") ? 4 : 0;
@@ -3383,7 +3384,7 @@
     const word = [kind, by ? tr("av {who}", { who: talkWho(p, by) }) : "", t.url ? tr("visas i en låst ram") : ""].filter((x) => x).join(" · ");
     setHtml($("panelBar"), `<span class="small" id="panelWord">${esc(word || t.path)}</span>`
       + (projCan(p, "projects/download") ? `<button class="quiet tiny" id="panelDl" data-talk="download" data-path="${path}" data-proj-id="${id}">${esc(tr("Ladda ner"))}</button>` : "")
-      + (p && p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" data-proj="folder" data-proj-id="${id}">${esc(tr("Visa i Finder"))}</button>` : "")
+      + (p && p.folder && projCan(p, "projects/folder") ? `<button class="quiet tiny" data-proj="folder" data-proj-id="${id}" title="${esc(tr("Öppnar projektets mapp med filerna i Finder."))}">${esc(tr("Projektets filer"))}</button>` : "")
       + `<button class="quiet tiny" id="panelClose" data-ws="panelClose" aria-label="${esc(tr("Stäng"))}">✕</button>`);
     if (!t.url && t.kind !== "none" && !t.wait) {
       t.wait = true;
